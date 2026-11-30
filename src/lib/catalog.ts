@@ -53,6 +53,8 @@ export type CatalogVariant = {
    * across >=2 active SKUs. verified: none of the above.
    */
   image_status: "verified" | "needs_shoot" | "needs_recrop" | "variant_shared";
+  /** `image_status !== "needs_shoot"`, computed in the view so it can be sorted on in SQL. */
+  has_image: boolean;
 };
 
 /**
@@ -262,6 +264,10 @@ export async function fetchShop(filters: ShopFilters) {
   if (filters.minDiscount != null) query = query.gte("discount_pct", filters.minDiscount);
   if (filters.q) query = query.ilike("product_name", `%${filters.q}%`);
 
+  // Variants with no usable photo yet sink to the end of every sort, rather
+  // than being scattered through page 1 next to fully-photographed products.
+  query = query.order("has_image", { ascending: false });
+
   switch (filters.sort) {
     case "price_asc":
       query = query.order("selling_price", { ascending: true });
@@ -296,6 +302,8 @@ export async function fetchRail(kind: "deals" | "bestsellers" | "new", limit = 1
     .select(SELECT)
     .eq("is_active", true)
     .gt("stock_qty", 0);
+  // Variants with no usable photo yet sink to the end, same as fetchShop.
+  query = query.order("has_image", { ascending: false });
   if (kind === "deals") query = query.order("discount_pct", { ascending: false });
   else if (kind === "bestsellers") query = query.order("rating_count", { ascending: false });
   else query = query.order("created_at", { ascending: false });
