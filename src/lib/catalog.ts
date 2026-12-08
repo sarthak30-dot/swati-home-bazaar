@@ -1,4 +1,6 @@
 import { supabase } from "@/integrations/supabase/client";
+import { groupCatalogVariants } from "@/lib/variant-grouping";
+import { resolveProductImage } from "@/components/store/ProductImage";
 
 export type CatalogVariant = {
   id: string;
@@ -32,6 +34,60 @@ export type CatalogVariant = {
   /** Real average from `reviews`, rounded to 1 decimal. `null` when the product has no reviews yet. */
   rating: number | null;
   rating_count: number;
+};
+
+/**
+ * Flipkart-style Main FSN + Variant FSN shape, built on top of the flat
+ * `catalog_variants` rows by src/lib/variant-grouping.ts, using the grouping
+ * rules verified by scripts/analyze-variant-groups.mjs's dry run (483 groups
+ * across 756 active SKUs, 2 unresolved collisions — see reports/variant-groups-preview.json).
+ * Additive: fetchShop/fetchProductBySku/fetchSiblings etc. below are untouched,
+ * so the existing storefront keeps working on the flat model until it's wired
+ * over to this one.
+ */
+export type ProductVariant = {
+  id: string; // catalog_variants.id (uuid) — what cart_items/wishlist_items already key on
+  sku: string; // catalog_variants.sku_id — the route param and display code
+  label: string; // e.g. "350 ml", "1.5 L", "200 mm", "1.5 L · Blue"
+  capacity?: string;
+  capacitySortValue?: number;
+  color?: string;
+  packSize: number;
+  pricing: {
+    mrp: number;
+    sellingPrice: number;
+    discountPercent: number;
+    currency: "INR";
+  };
+  inventory: {
+    status: "in_stock" | "low_stock" | "bulk_inquiry" | "out_of_stock";
+    dispatchNote: string;
+  };
+  media: {
+    primaryImage: string | null;
+    gallery: string[];
+  };
+  specs: Record<string, string>;
+};
+
+export type ProductGroup = {
+  groupId: string;
+  slug: string;
+  brand: "Pigeon" | "Yera" | "Dubblin";
+  baseName: string;
+  department: string;
+  category: string;
+  variantAxisLabel: "Capacity" | "Size" | "Pack Size" | "Capacity & Color";
+  defaultVariantId: string;
+  priceRange: {
+    min: number;
+    max: number;
+  };
+  description: {
+    summary: string;
+    highlights: string[];
+  };
+  variants: ProductVariant[];
 };
 
 export type Review = {
@@ -163,6 +219,28 @@ export async function fetchShop(filters: ShopFilters) {
   const { data, error, count } = await query.range(from, from + PAGE_SIZE - 1);
   if (error) throw error;
   return { items: (data ?? []) as CatalogVariant[], total: count ?? 0 };
+}
+
+/**
+ * Full active catalogue, grouped into ProductGroups. A full scan rather than a
+ * filtered query — same precedent as fetchCategoryCounts above: ~756 short
+ * rows is cheap client-side, and the group boundaries (parsed base names) only
+ * make sense computed over the whole catalogue at once.
+ */
+export async function fetchProductGroups(): Promise<ProductGroup[]> {
+  const { data, error } = await supabase
+    .from("catalog_variants")
+    .select(SELECT)
+    .eq("is_active", true);
+  if (error) throw error;
+  return groupCatalogVariants((data ?? []) as CatalogVariant[], {
+    resolveImage: resolveProductImage,
+  });
+}
+
+export async function fetchProductGroupBySlug(slug: string): Promise<ProductGroup | null> {
+  const groups = await fetchProductGroups();
+  return groups.find((g) => g.slug === slug) ?? null;
 }
 
 export async function fetchRail(kind: "deals" | "bestsellers" | "new", limit = 12) {
