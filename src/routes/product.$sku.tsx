@@ -1,6 +1,6 @@
 import { createFileRoute, Link, notFound, useNavigate } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { Check, Heart, Minus, Plus, ShieldCheck, Truck, RotateCcw } from "lucide-react";
 import { toast } from "sonner";
 import {
@@ -9,6 +9,7 @@ import {
   fetchRelated,
   type CatalogVariant,
 } from "@/lib/catalog";
+import { variantCountBySku } from "@/lib/variant-grouping";
 import { ProductImage, brandClass } from "@/components/store/ProductImage";
 import { ProductCard } from "@/components/store/ProductCard";
 import { RatingChip } from "@/components/store/RatingChip";
@@ -63,6 +64,10 @@ function ProductPage() {
     queryFn: fetchProductGroups,
   });
   const group = productGroups?.find((g) => g.variants.some((v) => v.sku === sku));
+  const variantCounts = useMemo(
+    () => (productGroups ? variantCountBySku(productGroups) : {}),
+    [productGroups],
+  );
 
   const { data: related } = useQuery({
     queryKey: ["related", item?.category_slug, item?.product_id],
@@ -337,11 +342,14 @@ function ProductPage() {
           <section className="mt-12">
             <h2 className="font-display text-lg font-bold">You may also like</h2>
             <div className="no-scrollbar mt-4 flex gap-4 overflow-x-auto pb-2">
-              {related.map((r) => (
-                <div key={r.id} className="w-44 shrink-0 sm:w-56">
-                  <ProductCard item={r} />
-                </div>
-              ))}
+              {related.map((r) => {
+                const variantCount = variantCounts[r.sku_id];
+                return (
+                  <div key={r.id} className="w-44 shrink-0 sm:w-56">
+                    <ProductCard item={r} {...(variantCount != null ? { variantCount } : {})} />
+                  </div>
+                );
+              })}
             </div>
           </section>
         )}
