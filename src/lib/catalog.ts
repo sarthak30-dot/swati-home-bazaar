@@ -1,4 +1,6 @@
 import { supabase } from "@/integrations/supabase/client";
+import { groupCatalogVariants } from "@/lib/variant-grouping";
+import { resolveProductImage } from "@/components/store/ProductImage";
 
 export type CatalogVariant = {
   id: string;
@@ -32,6 +34,67 @@ export type CatalogVariant = {
   /** Real average from `reviews`, rounded to 1 decimal. `null` when the product has no reviews yet. */
   rating: number | null;
   rating_count: number;
+};
+
+/**
+ * Flipkart-style Main FSN + Variant FSN shape, built on top of the flat
+ * `catalog_variants` rows by src/lib/variant-grouping.ts, using the grouping
+ * rules verified by scripts/analyze-variant-groups.mjs's dry run (483 groups
+ * across 756 active SKUs, 2 unresolved collisions — see reports/variant-groups-preview.json).
+ * Additive: fetchShop/fetchProductBySku/fetchSiblings etc. below are untouched,
+ * so the existing storefront keeps working on the flat model until it's wired
+ * over to this one.
+ */
+export type ProductVariant = {
+  id: string; // catalog_variants.id (uuid) — what cart_items/wishlist_items already key on
+  sku: string; // catalog_variants.sku_id — the route param and display code
+  label: string; // e.g. "350 ml", "1.5 L", "200 mm", "1.5 L · Blue"
+  capacity?: string;
+  capacitySortValue?: number;
+  color?: string;
+  packSize: number;
+  pricing: {
+    mrp: number;
+    sellingPrice: number;
+    discountPercent: number;
+    currency: "INR";
+  };
+  inventory: {
+    status: "in_stock" | "low_stock" | "bulk_inquiry" | "out_of_stock";
+    dispatchNote: string;
+  };
+  media: {
+    primaryImage: string | null;
+    gallery: string[];
+    /** True when `primaryImage` is a real product photo, not the brand-tinted
+     *  name-tile placeholder ProductImage renders for a null image. */
+    hasVerifiedImage: boolean;
+  };
+  /** Real average from `reviews`, carried through from the underlying row.
+   *  `undefined` when the product has no reviews yet. */
+  rating?: number;
+  ratingCount?: number;
+  specs: Record<string, string>;
+};
+
+export type ProductGroup = {
+  groupId: string;
+  slug: string;
+  brand: "Pigeon" | "Yera" | "Dubblin";
+  baseName: string;
+  department: string;
+  category: string;
+  variantAxisLabel: "Capacity" | "Size" | "Pack Size" | "Capacity & Color";
+  defaultVariantId: string;
+  priceRange: {
+    min: number;
+    max: number;
+  };
+  description: {
+    summary: string;
+    highlights: string[];
+  };
+  variants: ProductVariant[];
 };
 
 export type Review = {
@@ -163,6 +226,89 @@ export async function fetchShop(filters: ShopFilters) {
   const { data, error, count } = await query.range(from, from + PAGE_SIZE - 1);
   if (error) throw error;
   return { items: (data ?? []) as CatalogVariant[], total: count ?? 0 };
+}
+
+/**
+ * Full active catalogue, grouped into ProductGroups. A full scan rather than a
+ * filtered query — same precedent as fetchCategoryCounts above: ~756 short
+ * rows is cheap client-side, and the group boundaries (parsed base names) only
+ * make sense computed over the whole catalogue at once.
+ */
+export async function fetchProductGroups(): Promise<ProductGroup[]> {
+  const { data, error } = await supabase
+    .from("catalog_variants")
+    .select(SELECT)
+    .eq("is_active", true);
+  if (error) throw error;
+  return groupCatalogVariants((data ?? []) as CatalogVariant[], {
+    resolveImage: resolveProductImage,
+  });
+}
+
+export async function fetchProductGroupBySlug(slug: string): Promise<ProductGroup | null> {
+  const groups = await fetchProductGroups();
+  return groups.find((g) => g.slug === slug) ?? null;
+}
+
+/**
+ * Client-side typeahead over an already-fetched `ProductGroup[]` (the header
+ * search box reuses the same `["product-groups"]` cache every grid page
+ * warms, rather than issuing its own query per keystroke).
+ */
+export function searchProductGroups(
+  groups: ProductGroup[],
+  query: string,
+  limit = 6,
+): ProductGroup[] {
+  const q = query.trim().toLowerCase();
+  if (!q) return [];
+  return groups
+    .map((group) => {
+      const haystack = `${group.baseName} ${group.brand} ${group.category}`.toLowerCase();
+      if (!haystack.includes(q)) return null;
+      const rank = group.baseName.toLowerCase().startsWith(q) ? 0 : haystack.startsWith(q) ? 1 : 2;
+      return { group, rank };
+    })
+    .filter((entry): entry is { group: ProductGroup; rank: number } => entry !== null)
+    .sort((a, b) => a.rank - b.rank || a.group.baseName.localeCompare(b.group.baseName))
+    .slice(0, limit)
+    .map((entry) => entry.group);
+}
+
+/**
+ * Curation guardrail for a homepage shelf: keeps only `ProductGroup`s whose
+ * default variant has a real, resolvable photo (`media.hasVerifiedImage`,
+ * not the brand-tinted name-tile placeholder), drops repeats of the same
+ * `primaryImage`, and ranks the rest by real rating data carried through
+ * from the underlying rows — so a shelf never shows a broken box, the same
+ * picture twice, or a worse-rated item ahead of a better one.
+ */
+export function curateGroupsForShelf(groups: ProductGroup[], limit: number): ProductGroup[] {
+  const defaultVariantOf = (g: ProductGroup) =>
+    g.variants.find((v) => v.id === g.defaultVariantId) ?? g.variants[0];
+
+  const ranked = groups
+    .map((g) => ({ group: g, variant: defaultVariantOf(g) }))
+    .filter(
+      (entry): entry is { group: ProductGroup; variant: NonNullable<typeof entry.variant> } =>
+        entry.variant != null && entry.variant.media.hasVerifiedImage === true,
+    )
+    .sort(
+      (a, b) =>
+        (b.variant.rating ?? 0) - (a.variant.rating ?? 0) ||
+        (b.variant.ratingCount ?? 0) - (a.variant.ratingCount ?? 0),
+    );
+
+  const seenImages = new Set<string>();
+  const curated: ProductGroup[] = [];
+  for (const { group, variant } of ranked) {
+    const image = variant.media.primaryImage;
+    if (!image || seenImages.has(image)) continue;
+    seenImages.add(image);
+    curated.push(group);
+    if (curated.length >= limit) break;
+  }
+  return curated;
 }
 
 export async function fetchRail(kind: "deals" | "bestsellers" | "new", limit = 12) {

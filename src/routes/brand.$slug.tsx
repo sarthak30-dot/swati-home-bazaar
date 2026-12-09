@@ -1,6 +1,8 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
-import { fetchBrands, fetchCategories, fetchShop } from "@/lib/catalog";
+import { useMemo } from "react";
+import { fetchBrands, fetchCategories, fetchProductGroups, fetchShop } from "@/lib/catalog";
+import { variantCountBySku } from "@/lib/variant-grouping";
 import { ProductCard, ProductCardSkeleton } from "@/components/store/ProductCard";
 import { brandClass } from "@/components/store/ProductImage";
 import { PRODUCT_GRID_WIDE } from "@/lib/layout";
@@ -33,6 +35,17 @@ function BrandPage() {
     queryKey: ["brand-products", slug],
     queryFn: () => fetchShop({ brands: [slug], sort: "discount" }),
   });
+
+  // Same ["product-groups"] query key the product and shop pages use, so this
+  // is one shared cache entry for the whole app rather than a refetch per route.
+  const { data: productGroups } = useQuery({
+    queryKey: ["product-groups"],
+    queryFn: fetchProductGroups,
+  });
+  const variantCounts = useMemo(
+    () => (productGroups ? variantCountBySku(productGroups) : {}),
+    [productGroups],
+  );
 
   if (brands && !brand) throw notFound();
 
@@ -83,7 +96,16 @@ function BrandPage() {
         <div className={`mt-4 ${PRODUCT_GRID_WIDE}`}>
           {isLoading
             ? Array.from({ length: 8 }).map((_, i) => <ProductCardSkeleton key={i} />)
-            : data?.items.map((item) => <ProductCard key={item.id} item={item} />)}
+            : data?.items.map((item) => {
+                const variantCount = variantCounts[item.sku_id];
+                return (
+                  <ProductCard
+                    key={item.id}
+                    item={item}
+                    {...(variantCount != null ? { variantCount } : {})}
+                  />
+                );
+              })}
         </div>
       </section>
     </div>

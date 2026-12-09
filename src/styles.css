@@ -65,6 +65,26 @@
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-ring: var(--sidebar-ring);
+
+  /* Swati Commerce (Flipkart-inspired) global chrome tokens. Distinct from
+     --color-brand/--color-brand-tint above, which drive the per-product-brand
+     accent system (Pigeon/Dubblin/Yera) and are left untouched. */
+  --color-canvas: var(--bg-canvas);
+  --color-surface: var(--bg-surface);
+  --color-media: var(--bg-media);
+  --color-brand-primary: var(--brand-primary);
+  --color-brand-primary-hover: var(--brand-primary-hover);
+  --color-brand-primary-tint: var(--brand-primary-tint);
+  --color-cta-cart: var(--cta-cart);
+  --color-cta-cart-hover: var(--cta-cart-hover);
+  --color-cta-buy: var(--cta-buy);
+  --color-cta-buy-hover: var(--cta-buy-hover);
+  --color-ink-primary: var(--ink-primary);
+  --color-ink-secondary: var(--ink-secondary);
+  --color-ink-muted: var(--ink-muted);
+  --color-status-savings: var(--status-savings);
+  --color-status-warning: var(--status-warning);
+  --color-border-subtle: var(--border-subtle);
 }
 
 :root {
@@ -134,6 +154,38 @@
   --sidebar-accent-foreground: oklch(0.218 0 89.9);
   --sidebar-border: oklch(0.912 0.01 85);
   --sidebar-ring: var(--gold);
+
+  /* Swati Commerce (Flipkart-inspired) design system: global page chrome
+     (canvas/surface backgrounds, CTA buttons, ink text, status colors).
+     --brand-primary-tint is named apart from --brand-tint above on purpose:
+     the latter still tracks the per-product-brand accent (Pigeon/Dubblin/
+     Yera), re-assigned per .brand-* context, and must not be clobbered. */
+  --bg-canvas: #f1f3f6;
+  --bg-surface: #ffffff;
+  --bg-media: #f8f9fa;
+
+  --brand-primary: #2874f0;
+  --brand-primary-hover: #1b5fd1;
+  --brand-primary-tint: #f0f5ff;
+
+  --cta-cart: #ff9f00;
+  --cta-cart-hover: #f39300;
+  --cta-buy: #fb641b;
+  --cta-buy-hover: #e5550e;
+
+  --ink-primary: #212121;
+  --ink-secondary: #666666;
+  --ink-muted: #878787;
+
+  --status-savings: #388e3c;
+  --status-warning: #d97706;
+  --border-subtle: #e0e0e0;
+
+  /* Subtle elevation for the sticky blue utility header, so it reads above
+     page content once it starts overlapping on scroll. */
+  --shadow-header:
+    0 1px 2px 0 rgb(0 0 0 / 0.12),
+    0 1px 0 0 rgb(0 0 0 / 0.06);
 }
 
 .brand-pigeon {
@@ -200,6 +252,12 @@
   &::-webkit-scrollbar {
     display: none;
   }
+}
+
+/* Tabular figures for prices, MRPs and capacity metrics, so digits don't
+   jitter horizontally as values change. */
+@utility price-num {
+  font-variant-numeric: tabular-nums;
 }
 
 /* ---------------------------------------------------------------------------

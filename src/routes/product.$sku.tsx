@@ -1,9 +1,15 @@
 import { createFileRoute, Link, notFound, useNavigate } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { Check, Heart, Minus, Plus, ShieldCheck, Truck, RotateCcw } from "lucide-react";
 import { toast } from "sonner";
-import { fetchProductBySku, fetchRelated, fetchSiblings, type CatalogVariant } from "@/lib/catalog";
+import {
+  fetchProductBySku,
+  fetchProductGroups,
+  fetchRelated,
+  type CatalogVariant,
+} from "@/lib/catalog";
+import { variantCountBySku } from "@/lib/variant-grouping";
 import { ProductImage, brandClass } from "@/components/store/ProductImage";
 import { ProductCard } from "@/components/store/ProductCard";
 import { RatingChip } from "@/components/store/RatingChip";
@@ -12,6 +18,13 @@ import { rupees, formatCapacity } from "@/lib/format";
 import { useCart } from "@/hooks/useCart";
 import { useWishlist } from "@/hooks/useWishlist";
 import { cn } from "@/lib/utils";
+
+const VARIANT_AXIS_HEADING: Record<string, string> = {
+  Capacity: "Capacity",
+  Size: "Size",
+  "Pack Size": "Pack size",
+  "Capacity & Color": "Capacity & colour",
+};
 
 export const Route = createFileRoute("/product/$sku")({
   head: ({ params }) => ({
@@ -43,11 +56,18 @@ function ProductPage() {
     queryFn: () => fetchProductBySku(sku),
   });
 
-  const { data: siblings } = useQuery({
-    queryKey: ["siblings", item?.product_id],
-    enabled: Boolean(item?.product_id),
-    queryFn: () => fetchSiblings(item!.product_id),
+  // One stable query key for the whole grouped catalogue, not per-sku: clicking
+  // between a family's own variant chips (the main repeat-access pattern on
+  // this page) then reuses the cached groups instead of refetching.
+  const { data: productGroups } = useQuery({
+    queryKey: ["product-groups"],
+    queryFn: fetchProductGroups,
   });
+  const group = productGroups?.find((g) => g.variants.some((v) => v.sku === sku));
+  const variantCounts = useMemo(
+    () => (productGroups ? variantCountBySku(productGroups) : {}),
+    [productGroups],
+  );
 
   const { data: related } = useQuery({
     queryKey: ["related", item?.category_slug, item?.product_id],
@@ -155,26 +175,25 @@ function ProductPage() {
             </div>
             <p className="mt-1 text-xs text-muted-foreground">Inclusive of all taxes</p>
 
-            {siblings && siblings.length > 1 && (
+            {group && group.variants.length > 1 && (
               <div className="mt-5">
-                <p className="mb-2 text-sm font-semibold">Available options</p>
+                <p className="mb-2 text-sm font-semibold">
+                  {VARIANT_AXIS_HEADING[group.variantAxisLabel]}
+                </p>
                 <div className="flex flex-wrap gap-2">
-                  {siblings.map((v) => (
+                  {group.variants.map((v) => (
                     <button
                       key={v.id}
                       type="button"
-                      onClick={() => navigate({ to: "/product/$sku", params: { sku: v.sku_id } })}
+                      onClick={() => navigate({ to: "/product/$sku", params: { sku: v.sku } })}
                       className={cn(
                         "rounded-lg border px-3 py-1.5 text-sm",
-                        v.id === item.id
+                        v.sku === item.sku_id
                           ? "border-brand bg-brand-tint font-semibold text-brand"
                           : "border-border",
                       )}
                     >
-                      {formatCapacity(v.capacity_or_size, v.brand_slug) ??
-                        v.color ??
-                        v.variant_code ??
-                        v.sku_id}
+                      {v.label}
                     </button>
                   ))}
                 </div>
@@ -323,11 +342,14 @@ function ProductPage() {
           <section className="mt-12">
             <h2 className="font-display text-lg font-bold">You may also like</h2>
             <div className="no-scrollbar mt-4 flex gap-4 overflow-x-auto pb-2">
-              {related.map((r) => (
-                <div key={r.id} className="w-44 shrink-0 sm:w-56">
-                  <ProductCard item={r} />
-                </div>
-              ))}
+              {related.map((r) => {
+                const variantCount = variantCounts[r.sku_id];
+                return (
+                  <div key={r.id} className="w-44 shrink-0 sm:w-56">
+                    <ProductCard item={r} {...(variantCount != null ? { variantCount } : {})} />
+                  </div>
+                );
+              })}
             </div>
           </section>
         )}

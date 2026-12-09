@@ -1,7 +1,9 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
+import { useMemo } from "react";
 import { useWishlist } from "@/hooks/useWishlist";
-import { fetchVariantsByIds } from "@/lib/catalog";
+import { fetchProductGroups, fetchVariantsByIds } from "@/lib/catalog";
+import { variantCountBySku } from "@/lib/variant-grouping";
 import { ProductCard, ProductCardSkeleton } from "@/components/store/ProductCard";
 import { PRODUCT_GRID_WIDE } from "@/lib/layout";
 
@@ -17,6 +19,17 @@ function Wishlist() {
     enabled: ids.length > 0,
     queryFn: () => fetchVariantsByIds(ids),
   });
+
+  // Same ["product-groups"] query key every other grid uses, so this is one
+  // shared cache entry for the whole app rather than a refetch per route.
+  const { data: productGroups } = useQuery({
+    queryKey: ["product-groups"],
+    queryFn: fetchProductGroups,
+  });
+  const variantCounts = useMemo(
+    () => (productGroups ? variantCountBySku(productGroups) : {}),
+    [productGroups],
+  );
 
   if (loading || (ids.length > 0 && isLoading)) {
     return (
@@ -44,9 +57,16 @@ function Wishlist() {
 
   return (
     <div className={PRODUCT_GRID_WIDE}>
-      {(data ?? []).map((item) => (
-        <ProductCard key={item.id} item={item} />
-      ))}
+      {(data ?? []).map((item) => {
+        const variantCount = variantCounts[item.sku_id];
+        return (
+          <ProductCard
+            key={item.id}
+            item={item}
+            {...(variantCount != null ? { variantCount } : {})}
+          />
+        );
+      })}
     </div>
   );
 }

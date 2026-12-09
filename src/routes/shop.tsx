@@ -1,12 +1,20 @@
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useQuery, keepPreviousData } from "@tanstack/react-query";
 import { Search, SlidersHorizontal, X } from "lucide-react";
-import { useState } from "react";
-import { fetchBrands, fetchCategories, fetchShop, PAGE_SIZE } from "@/lib/catalog";
+import { useMemo, useState } from "react";
+import {
+  fetchBrands,
+  fetchCategories,
+  fetchProductGroups,
+  fetchShop,
+  PAGE_SIZE,
+} from "@/lib/catalog";
+import { variantCountBySku } from "@/lib/variant-grouping";
 import { ProductCard, ProductCardSkeleton } from "@/components/store/ProductCard";
 import { rupees } from "@/lib/format";
 import { cn } from "@/lib/utils";
 import { DEPARTMENTS } from "@/lib/departments";
+import { railDepartmentBySlug } from "@/lib/rail-departments";
 import { PRODUCT_GRID } from "@/lib/layout";
 
 type ShopSearch = {
@@ -22,17 +30,34 @@ type ShopSearch = {
 };
 
 export const Route = createFileRoute("/shop")({
-  validateSearch: (search: Record<string, unknown>): ShopSearch => ({
-    brands: search["brands"] ? String(search["brands"]) : undefined,
-    categories: search["categories"] ? String(search["categories"]) : undefined,
-    min: search["min"] != null ? Number(search["min"]) : undefined,
-    max: search["max"] != null ? Number(search["max"]) : undefined,
-    rating: search["rating"] != null ? Number(search["rating"]) : undefined,
-    discount: search["discount"] != null ? Number(search["discount"]) : undefined,
-    q: search["q"] ? String(search["q"]) : undefined,
-    sort: search["sort"] ? String(search["sort"]) : undefined,
-    page: search["page"] != null ? Number(search["page"]) : undefined,
-  }),
+  // Accepts both this page's own canonical params (brands/categories/max —
+  // what its own filter UI below writes) and the single-value aliases
+  // (brand/department/maxPrice) that link in from the homepage shelves and
+  // department rail, so both forms of URL actually filter.
+  validateSearch: (search: Record<string, unknown>): ShopSearch => {
+    const rawBrand = search["brand"] ? String(search["brand"]) : undefined;
+    const rawDepartment = search["department"] ? String(search["department"]) : undefined;
+    const rawMaxPrice = search["maxPrice"] != null ? Number(search["maxPrice"]) : undefined;
+    const departmentCategories = rawDepartment
+      ? railDepartmentBySlug(rawDepartment)?.categorySlugs.join(",")
+      : undefined;
+
+    return {
+      brands: search["brands"]
+        ? String(search["brands"])
+        : rawBrand
+          ? rawBrand.toLowerCase()
+          : undefined,
+      categories: search["categories"] ? String(search["categories"]) : departmentCategories,
+      min: search["min"] != null ? Number(search["min"]) : undefined,
+      max: search["max"] != null ? Number(search["max"]) : rawMaxPrice,
+      rating: search["rating"] != null ? Number(search["rating"]) : undefined,
+      discount: search["discount"] != null ? Number(search["discount"]) : undefined,
+      q: search["q"] ? String(search["q"]) : undefined,
+      sort: search["sort"] ? String(search["sort"]) : undefined,
+      page: search["page"] != null ? Number(search["page"]) : undefined,
+    };
+  },
   head: () => ({
     meta: [
       { title: "Shop all products — Swati Enterprises" },
@@ -84,6 +109,17 @@ function Shop() {
 
   const { data: brands } = useQuery({ queryKey: ["brands"], queryFn: fetchBrands });
   const { data: categories } = useQuery({ queryKey: ["categories"], queryFn: fetchCategories });
+
+  // Same ["product-groups"] query key the product page uses, so this is one
+  // shared cache entry for the whole app rather than a refetch per route.
+  const { data: productGroups } = useQuery({
+    queryKey: ["product-groups"],
+    queryFn: fetchProductGroups,
+  });
+  const variantCounts = useMemo(
+    () => (productGroups ? variantCountBySku(productGroups) : {}),
+    [productGroups],
+  );
 
   const { data, isLoading, isFetching } = useQuery({
     queryKey: ["shop", search],
@@ -336,9 +372,16 @@ function Shop() {
           ) : data && data.items.length ? (
             <>
               <div className={cn(PRODUCT_GRID, isFetching && "opacity-60")}>
-                {data.items.map((item) => (
-                  <ProductCard key={item.id} item={item} />
-                ))}
+                {data.items.map((item) => {
+                  const variantCount = variantCounts[item.sku_id];
+                  return (
+                    <ProductCard
+                      key={item.id}
+                      item={item}
+                      {...(variantCount != null ? { variantCount } : {})}
+                    />
+                  );
+                })}
               </div>
               <div className="mt-8 flex items-center justify-center gap-3">
                 <button

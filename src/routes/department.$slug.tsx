@@ -1,6 +1,8 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
-import { fetchCategories, fetchCategoryCounts, fetchShop } from "@/lib/catalog";
+import { useMemo } from "react";
+import { fetchCategories, fetchCategoryCounts, fetchProductGroups, fetchShop } from "@/lib/catalog";
+import { variantCountBySku } from "@/lib/variant-grouping";
 import { ProductCard, ProductCardSkeleton } from "@/components/store/ProductCard";
 import { departmentBySlug, MATERIALS } from "@/lib/departments";
 import { PRODUCT_GRID_WIDE } from "@/lib/layout";
@@ -41,6 +43,18 @@ function DepartmentPage() {
     queryKey: ["department", slug],
     queryFn: () => fetchShop({ categories: dept.categorySlugs, sort: "price_asc" }),
   });
+
+  // Same ["product-groups"] query key the product, shop and brand pages use,
+  // so this is one shared cache entry for the whole app rather than a
+  // refetch per route.
+  const { data: productGroups } = useQuery({
+    queryKey: ["product-groups"],
+    queryFn: fetchProductGroups,
+  });
+  const variantCounts = useMemo(
+    () => (productGroups ? variantCountBySku(productGroups) : {}),
+    [productGroups],
+  );
 
   const categoriesParam = dept.categorySlugs.join(",");
   const total = data?.total ?? 0;
@@ -129,7 +143,16 @@ function DepartmentPage() {
         <div className={`mt-4 ${PRODUCT_GRID_WIDE}`}>
           {isLoading
             ? Array.from({ length: 8 }).map((_, i) => <ProductCardSkeleton key={i} />)
-            : data?.items.map((item) => <ProductCard key={item.id} item={item} />)}
+            : data?.items.map((item) => {
+                const variantCount = variantCounts[item.sku_id];
+                return (
+                  <ProductCard
+                    key={item.id}
+                    item={item}
+                    {...(variantCount != null ? { variantCount } : {})}
+                  />
+                );
+              })}
         </div>
         {!isLoading && total > (data?.items.length ?? 0) && (
           <div className="mt-6 text-center">
