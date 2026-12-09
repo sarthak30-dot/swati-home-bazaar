@@ -1,5 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
+import { useMemo } from "react";
 import {
   CookingPot,
   CupSoda,
@@ -13,7 +14,14 @@ import {
   BadgeIndianRupee,
   type LucideIcon,
 } from "lucide-react";
-import { fetchBrands, fetchCategories, fetchCategoryCounts, fetchRail } from "@/lib/catalog";
+import {
+  fetchBrands,
+  fetchCategories,
+  fetchCategoryCounts,
+  fetchProductGroups,
+  fetchRail,
+} from "@/lib/catalog";
+import { variantCountBySku } from "@/lib/variant-grouping";
 import { ProductCard, ProductCardSkeleton } from "@/components/store/ProductCard";
 import { brandClass } from "@/components/store/ProductImage";
 import { HomeHero } from "@/components/store/HomeHero";
@@ -67,6 +75,17 @@ function Home() {
     queryKey: ["rail", "new"],
     queryFn: () => fetchRail("new", 12),
   });
+
+  // Same ["product-groups"] query key every other grid uses, so this is one
+  // shared cache entry for the whole app rather than a refetch per route.
+  const { data: productGroups } = useQuery({
+    queryKey: ["product-groups"],
+    queryFn: fetchProductGroups,
+  });
+  const variantCounts = useMemo(
+    () => (productGroups ? variantCountBySku(productGroups) : {}),
+    [productGroups],
+  );
 
   // Dev-only guard: warns if the seed adds a category no department claims.
   if (categories) assertCategoriesMapped(categories.map((c) => c.slug));
@@ -169,11 +188,14 @@ function Home() {
                   <ProductCardSkeleton />
                 </div>
               ))
-            : fresh?.map((item) => (
-                <div key={item.id} className="w-44 shrink-0 snap-start sm:w-56">
-                  <ProductCard item={item} />
-                </div>
-              ))}
+            : fresh?.map((item) => {
+                const variantCount = variantCounts[item.sku_id];
+                return (
+                  <div key={item.id} className="w-44 shrink-0 snap-start sm:w-56">
+                    <ProductCard item={item} {...(variantCount != null ? { variantCount } : {})} />
+                  </div>
+                );
+              })}
         </div>
       </section>
 
