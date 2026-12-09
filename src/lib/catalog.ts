@@ -66,7 +66,14 @@ export type ProductVariant = {
   media: {
     primaryImage: string | null;
     gallery: string[];
+    /** True when `primaryImage` is a real product photo, not the brand-tinted
+     *  name-tile placeholder ProductImage renders for a null image. */
+    hasVerifiedImage: boolean;
   };
+  /** Real average from `reviews`, carried through from the underlying row.
+   *  `undefined` when the product has no reviews yet. */
+  rating?: number;
+  ratingCount?: number;
   specs: Record<string, string>;
 };
 
@@ -269,35 +276,39 @@ export function searchProductGroups(
 }
 
 /**
- * Keeps only rows with a real, resolvable photo (not the brand-tinted name
- * placeholder) and drops repeats of the same photo, so a homepage shelf never
- * shows a broken box or the same picture twice.
+ * Curation guardrail for a homepage shelf: keeps only `ProductGroup`s whose
+ * default variant has a real, resolvable photo (`media.hasVerifiedImage`,
+ * not the brand-tinted name-tile placeholder), drops repeats of the same
+ * `primaryImage`, and ranks the rest by real rating data carried through
+ * from the underlying rows — so a shelf never shows a broken box, the same
+ * picture twice, or a worse-rated item ahead of a better one.
  */
-export function curateForShelf(items: CatalogVariant[], limit: number): CatalogVariant[] {
+export function curateGroupsForShelf(groups: ProductGroup[], limit: number): ProductGroup[] {
+  const defaultVariantOf = (g: ProductGroup) =>
+    g.variants.find((v) => v.id === g.defaultVariantId) ?? g.variants[0];
+
+  const ranked = groups
+    .map((g) => ({ group: g, variant: defaultVariantOf(g) }))
+    .filter(
+      (entry): entry is { group: ProductGroup; variant: NonNullable<typeof entry.variant> } =>
+        entry.variant != null && entry.variant.media.hasVerifiedImage === true,
+    )
+    .sort(
+      (a, b) =>
+        (b.variant.rating ?? 0) - (a.variant.rating ?? 0) ||
+        (b.variant.ratingCount ?? 0) - (a.variant.ratingCount ?? 0),
+    );
+
   const seenImages = new Set<string>();
-  const curated: CatalogVariant[] = [];
-  for (const item of items) {
-    const image = resolveProductImage(item.image_url, item.variant_code, item.product_slug);
+  const curated: ProductGroup[] = [];
+  for (const { group, variant } of ranked) {
+    const image = variant.media.primaryImage;
     if (!image || seenImages.has(image)) continue;
     seenImages.add(image);
-    curated.push(item);
+    curated.push(group);
     if (curated.length >= limit) break;
   }
   return curated;
-}
-
-/** Candidate pool for the "Everyday Value Picks" shelf; caller curates it. */
-export async function fetchValuePicks(maxPrice: number, limit = 24): Promise<CatalogVariant[]> {
-  const { data, error } = await supabase
-    .from("catalog_variants")
-    .select(SELECT)
-    .eq("is_active", true)
-    .gt("stock_qty", 0)
-    .lte("selling_price", maxPrice)
-    .order("rating", { ascending: false, nullsFirst: false })
-    .limit(limit);
-  if (error) throw error;
-  return (data ?? []) as CatalogVariant[];
 }
 
 export async function fetchRail(kind: "deals" | "bestsellers" | "new", limit = 12) {

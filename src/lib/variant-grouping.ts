@@ -309,7 +309,10 @@ function toProductVariant(
     media: {
       primaryImage,
       gallery: primaryImage ? [primaryImage] : [],
+      hasVerifiedImage: primaryImage !== null,
     },
+    ...(row.rating != null ? { rating: row.rating } : {}),
+    ...(row.rating_count > 0 ? { ratingCount: row.rating_count } : {}),
     specs: buildSpecs(row, row.variant_code, capacityLabel, sizeLabel),
   };
 }

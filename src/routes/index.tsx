@@ -1,8 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { useMemo } from "react";
-import { curateForShelf, fetchBrandBest, fetchProductGroups, fetchValuePicks } from "@/lib/catalog";
-import { variantCountBySku } from "@/lib/variant-grouping";
+import { curateGroupsForShelf, fetchProductGroups } from "@/lib/catalog";
 import { ProductShelf } from "@/components/store/ProductShelf";
 
 export const Route = createFileRoute("/")({
@@ -25,57 +24,51 @@ export const Route = createFileRoute("/")({
 });
 
 const SHELF_SIZE = 10;
+const VALUE_PICK_MAX_PRICE = 499;
 
 function Home() {
   // Same ["product-groups"] query key every grid page uses, so this is one
   // shared cache entry for the whole app rather than a refetch per route.
-  const { data: productGroups } = useQuery({
+  const { data: productGroups, isLoading } = useQuery({
     queryKey: ["product-groups"],
     queryFn: fetchProductGroups,
   });
-  const variantCounts = useMemo(
-    () => (productGroups ? variantCountBySku(productGroups) : {}),
-    [productGroups],
-  );
   const totalSkus = useMemo(
     () => (productGroups ?? []).reduce((n, g) => n + g.variants.length, 0),
     [productGroups],
   );
 
-  const { data: pigeonPool, isLoading: pigeonLoading } = useQuery({
-    queryKey: ["brand-best", "pigeon"],
-    queryFn: () => fetchBrandBest("pigeon"),
-  });
-  const { data: yeraPool, isLoading: yeraLoading } = useQuery({
-    queryKey: ["brand-best", "yera"],
-    queryFn: () => fetchBrandBest("yera"),
-  });
-  const { data: dubblinPool, isLoading: dubblinLoading } = useQuery({
-    queryKey: ["brand-best", "dubblin"],
-    queryFn: () => fetchBrandBest("dubblin"),
-  });
-  const { data: valuePool, isLoading: valueLoading } = useQuery({
-    queryKey: ["value-picks", 499],
-    queryFn: () => fetchValuePicks(499),
-  });
-
-  // Curation guardrail: only rows with a real, resolvable photo, deduped by
-  // that photo, so no broken boxes or repeated pictures reach the homepage.
-  const pigeonItems = useMemo(
-    () => (pigeonPool ? curateForShelf(pigeonPool, SHELF_SIZE) : []),
-    [pigeonPool],
+  const pigeonShelf = useMemo(
+    () =>
+      curateGroupsForShelf(
+        (productGroups ?? []).filter((g) => g.brand === "Pigeon"),
+        SHELF_SIZE,
+      ),
+    [productGroups],
   );
-  const yeraItems = useMemo(
-    () => (yeraPool ? curateForShelf(yeraPool, SHELF_SIZE) : []),
-    [yeraPool],
+  const yeraShelf = useMemo(
+    () =>
+      curateGroupsForShelf(
+        (productGroups ?? []).filter((g) => g.brand === "Yera"),
+        SHELF_SIZE,
+      ),
+    [productGroups],
   );
-  const dubblinItems = useMemo(
-    () => (dubblinPool ? curateForShelf(dubblinPool, SHELF_SIZE) : []),
-    [dubblinPool],
+  const dubblinShelf = useMemo(
+    () =>
+      curateGroupsForShelf(
+        (productGroups ?? []).filter((g) => g.brand === "Dubblin"),
+        SHELF_SIZE,
+      ),
+    [productGroups],
   );
-  const valueItems = useMemo(
-    () => (valuePool ? curateForShelf(valuePool, SHELF_SIZE) : []),
-    [valuePool],
+  const valueShelf = useMemo(
+    () =>
+      curateGroupsForShelf(
+        (productGroups ?? []).filter((g) => g.priceRange.min <= VALUE_PICK_MAX_PRICE),
+        SHELF_SIZE,
+      ),
+    [productGroups],
   );
 
   return (
@@ -109,31 +102,27 @@ function Home() {
 
       <ProductShelf
         title="Best of Pigeon Cookware & Appliances"
-        viewAllSearch={{ brands: "pigeon" }}
-        items={pigeonItems}
-        variantCounts={variantCounts}
-        loading={pigeonLoading}
+        viewAllHref="/shop?brand=Pigeon"
+        groups={pigeonShelf}
+        loading={isLoading}
       />
       <ProductShelf
         title="Yera Glassware & Serving Bowls"
-        viewAllSearch={{ brands: "yera" }}
-        items={yeraItems}
-        variantCounts={variantCounts}
-        loading={yeraLoading}
+        viewAllHref="/shop?brand=Yera"
+        groups={yeraShelf}
+        loading={isLoading}
       />
       <ProductShelf
         title="Dubblin Bottles, Flasks & Lunch Boxes"
-        viewAllSearch={{ brands: "dubblin" }}
-        items={dubblinItems}
-        variantCounts={variantCounts}
-        loading={dubblinLoading}
+        viewAllHref="/shop?brand=Dubblin"
+        groups={dubblinShelf}
+        loading={isLoading}
       />
       <ProductShelf
         title="Everyday Value Picks Under ₹499"
-        viewAllSearch={{ max: 499 }}
-        items={valueItems}
-        variantCounts={variantCounts}
-        loading={valueLoading}
+        viewAllHref="/shop?maxPrice=499"
+        groups={valueShelf}
+        loading={isLoading}
       />
     </div>
   );

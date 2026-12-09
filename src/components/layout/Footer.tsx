@@ -8,9 +8,12 @@ const TRUST_POINTS = [
   { icon: BadgeIndianRupee, text: "Bulk orders shipped pan-India" },
 ];
 
-// Falls back to the store's published number so the footer never goes blank
-// in an environment where this var hasn't been set yet.
-const STORE_PHONE = (import.meta.env["VITE_STORE_PHONE"] as string | undefined) || "+911145678900";
+// Strictly sourced from VITE_STORE_PHONE (Vite's client-env equivalent of
+// Next's NEXT_PUBLIC_* — this app has no process.env at runtime in the
+// browser): no fallback. The var is committed in .env and .env.example, so
+// it's present in every build, local and deployed, but the phone line below
+// still renders nothing rather than a wrong number if it's ever unset.
+const STORE_PHONE = import.meta.env["VITE_STORE_PHONE"] as string | undefined;
 
 function formatPhone(e164: string): string {
   // "+911145678900" -> "+91 11 4567 8900"; falls back to the raw value for
@@ -107,11 +110,13 @@ export function Footer() {
           <address className="mt-3 space-y-1 text-sm not-italic text-white/70">
             <p>Swati Enterprises</p>
             <p>Chandni Chowk, Delhi 110006</p>
-            <p>
-              <a href={`tel:${STORE_PHONE}`} className="hover:text-white">
-                {formatPhone(STORE_PHONE)}
-              </a>
-            </p>
+            {STORE_PHONE && (
+              <p>
+                <a href={`tel:${STORE_PHONE}`} className="hover:text-white">
+                  {formatPhone(STORE_PHONE)}
+                </a>
+              </p>
+            )}
             <p>
               <a href="mailto:care@swatienterprises.in" className="hover:text-white">
                 care@swatienterprises.in

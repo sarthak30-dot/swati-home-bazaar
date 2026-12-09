@@ -216,3 +216,28 @@ test("variantCountBySku reports the group size for every sku in it, including si
   assert.equal(counts["200"], 2);
   assert.equal(counts["SOLO"], 1);
 });
+
+test("media.hasVerifiedImage reflects whether resolveImage found a real photo", () => {
+  const withImage = groupCatalogVariants([row({ sku_id: "HAS-IMG" })], {
+    resolveImage: () => "https://example.com/photo.jpg",
+  });
+  const without = groupCatalogVariants([row({ sku_id: "NO-IMG" })], noImage);
+
+  assert.equal(withImage[0]!.variants[0]!.media.hasVerifiedImage, true);
+  assert.equal(withImage[0]!.variants[0]!.media.primaryImage, "https://example.com/photo.jpg");
+  assert.equal(without[0]!.variants[0]!.media.hasVerifiedImage, false);
+  assert.equal(without[0]!.variants[0]!.media.primaryImage, null);
+});
+
+test("rating and ratingCount pass through from the row when present, omitted when not", () => {
+  const rated = groupCatalogVariants(
+    [row({ sku_id: "RATED", rating: 4.6, rating_count: 120 })],
+    noImage,
+  );
+  const unrated = groupCatalogVariants([row({ sku_id: "UNRATED" })], noImage);
+
+  assert.equal(rated[0]!.variants[0]!.rating, 4.6);
+  assert.equal(rated[0]!.variants[0]!.ratingCount, 120);
+  assert.equal("rating" in unrated[0]!.variants[0]!, false);
+  assert.equal("ratingCount" in unrated[0]!.variants[0]!, false);
+});

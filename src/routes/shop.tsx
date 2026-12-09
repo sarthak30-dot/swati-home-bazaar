@@ -14,6 +14,7 @@ import { ProductCard, ProductCardSkeleton } from "@/components/store/ProductCard
 import { rupees } from "@/lib/format";
 import { cn } from "@/lib/utils";
 import { DEPARTMENTS } from "@/lib/departments";
+import { railDepartmentBySlug } from "@/lib/rail-departments";
 import { PRODUCT_GRID } from "@/lib/layout";
 
 type ShopSearch = {
@@ -29,17 +30,34 @@ type ShopSearch = {
 };
 
 export const Route = createFileRoute("/shop")({
-  validateSearch: (search: Record<string, unknown>): ShopSearch => ({
-    brands: search["brands"] ? String(search["brands"]) : undefined,
-    categories: search["categories"] ? String(search["categories"]) : undefined,
-    min: search["min"] != null ? Number(search["min"]) : undefined,
-    max: search["max"] != null ? Number(search["max"]) : undefined,
-    rating: search["rating"] != null ? Number(search["rating"]) : undefined,
-    discount: search["discount"] != null ? Number(search["discount"]) : undefined,
-    q: search["q"] ? String(search["q"]) : undefined,
-    sort: search["sort"] ? String(search["sort"]) : undefined,
-    page: search["page"] != null ? Number(search["page"]) : undefined,
-  }),
+  // Accepts both this page's own canonical params (brands/categories/max —
+  // what its own filter UI below writes) and the single-value aliases
+  // (brand/department/maxPrice) that link in from the homepage shelves and
+  // department rail, so both forms of URL actually filter.
+  validateSearch: (search: Record<string, unknown>): ShopSearch => {
+    const rawBrand = search["brand"] ? String(search["brand"]) : undefined;
+    const rawDepartment = search["department"] ? String(search["department"]) : undefined;
+    const rawMaxPrice = search["maxPrice"] != null ? Number(search["maxPrice"]) : undefined;
+    const departmentCategories = rawDepartment
+      ? railDepartmentBySlug(rawDepartment)?.categorySlugs.join(",")
+      : undefined;
+
+    return {
+      brands: search["brands"]
+        ? String(search["brands"])
+        : rawBrand
+          ? rawBrand.toLowerCase()
+          : undefined,
+      categories: search["categories"] ? String(search["categories"]) : departmentCategories,
+      min: search["min"] != null ? Number(search["min"]) : undefined,
+      max: search["max"] != null ? Number(search["max"]) : rawMaxPrice,
+      rating: search["rating"] != null ? Number(search["rating"]) : undefined,
+      discount: search["discount"] != null ? Number(search["discount"]) : undefined,
+      q: search["q"] ? String(search["q"]) : undefined,
+      sort: search["sort"] ? String(search["sort"]) : undefined,
+      page: search["page"] != null ? Number(search["page"]) : undefined,
+    };
+  },
   head: () => ({
     meta: [
       { title: "Shop all products — Swati Enterprises" },
