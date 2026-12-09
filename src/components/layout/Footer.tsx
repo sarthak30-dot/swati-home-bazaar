@@ -8,12 +8,15 @@ const TRUST_POINTS = [
   { icon: BadgeIndianRupee, text: "Bulk orders shipped pan-India" },
 ];
 
-// Strictly sourced from VITE_STORE_PHONE (Vite's client-env equivalent of
-// Next's NEXT_PUBLIC_* — this app has no process.env at runtime in the
-// browser): no fallback. The var is committed in .env and .env.example, so
-// it's present in every build, local and deployed, but the phone line below
-// still renders nothing rather than a wrong number if it's ever unset.
-const STORE_PHONE = import.meta.env["VITE_STORE_PHONE"] as string | undefined;
+// Strictly sourced from process.env.NEXT_PUBLIC_STORE_PHONE — statically
+// inlined at build time by vite.config.ts's `define` (see there for why:
+// this app has no real `process` global in the browser, so the literal
+// expression below is substituted for its value before the bundle ships,
+// the same mechanism Next.js uses for NEXT_PUBLIC_* vars). No fallback: the
+// var is committed in .env and .env.example, so it's present in every
+// build, but the phone line still renders nothing rather than a wrong
+// number if it's ever unset.
+const STORE_PHONE = process.env.NEXT_PUBLIC_STORE_PHONE || undefined;
 
 function formatPhone(e164: string): string {
   // "+911145678900" -> "+91 11 4567 8900"; falls back to the raw value for
