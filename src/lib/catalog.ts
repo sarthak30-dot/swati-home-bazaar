@@ -243,6 +243,63 @@ export async function fetchProductGroupBySlug(slug: string): Promise<ProductGrou
   return groups.find((g) => g.slug === slug) ?? null;
 }
 
+/**
+ * Client-side typeahead over an already-fetched `ProductGroup[]` (the header
+ * search box reuses the same `["product-groups"]` cache every grid page
+ * warms, rather than issuing its own query per keystroke).
+ */
+export function searchProductGroups(
+  groups: ProductGroup[],
+  query: string,
+  limit = 6,
+): ProductGroup[] {
+  const q = query.trim().toLowerCase();
+  if (!q) return [];
+  return groups
+    .map((group) => {
+      const haystack = `${group.baseName} ${group.brand} ${group.category}`.toLowerCase();
+      if (!haystack.includes(q)) return null;
+      const rank = group.baseName.toLowerCase().startsWith(q) ? 0 : haystack.startsWith(q) ? 1 : 2;
+      return { group, rank };
+    })
+    .filter((entry): entry is { group: ProductGroup; rank: number } => entry !== null)
+    .sort((a, b) => a.rank - b.rank || a.group.baseName.localeCompare(b.group.baseName))
+    .slice(0, limit)
+    .map((entry) => entry.group);
+}
+
+/**
+ * Keeps only rows with a real, resolvable photo (not the brand-tinted name
+ * placeholder) and drops repeats of the same photo, so a homepage shelf never
+ * shows a broken box or the same picture twice.
+ */
+export function curateForShelf(items: CatalogVariant[], limit: number): CatalogVariant[] {
+  const seenImages = new Set<string>();
+  const curated: CatalogVariant[] = [];
+  for (const item of items) {
+    const image = resolveProductImage(item.image_url, item.variant_code, item.product_slug);
+    if (!image || seenImages.has(image)) continue;
+    seenImages.add(image);
+    curated.push(item);
+    if (curated.length >= limit) break;
+  }
+  return curated;
+}
+
+/** Candidate pool for the "Everyday Value Picks" shelf; caller curates it. */
+export async function fetchValuePicks(maxPrice: number, limit = 24): Promise<CatalogVariant[]> {
+  const { data, error } = await supabase
+    .from("catalog_variants")
+    .select(SELECT)
+    .eq("is_active", true)
+    .gt("stock_qty", 0)
+    .lte("selling_price", maxPrice)
+    .order("rating", { ascending: false, nullsFirst: false })
+    .limit(limit);
+  if (error) throw error;
+  return (data ?? []) as CatalogVariant[];
+}
+
 export async function fetchRail(kind: "deals" | "bestsellers" | "new", limit = 12) {
   let query = supabase
     .from("catalog_variants")

@@ -180,6 +180,12 @@
   --status-savings: #388e3c;
   --status-warning: #d97706;
   --border-subtle: #e0e0e0;
+
+  /* Subtle elevation for the sticky blue utility header, so it reads above
+     page content once it starts overlapping on scroll. */
+  --shadow-header:
+    0 1px 2px 0 rgb(0 0 0 / 0.12),
+    0 1px 0 0 rgb(0 0 0 / 0.06);
 }
 
 .brand-pigeon {
