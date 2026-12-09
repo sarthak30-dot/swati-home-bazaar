@@ -8,8 +8,8 @@ import {
   fetchProductGroups,
   fetchRelated,
   type CatalogVariant,
+  type ProductGroup,
 } from "@/lib/catalog";
-import { variantCountBySku } from "@/lib/variant-grouping";
 import { ProductImage, brandClass } from "@/components/store/ProductImage";
 import { ProductCard } from "@/components/store/ProductCard";
 import { RatingChip } from "@/components/store/RatingChip";
@@ -64,16 +64,24 @@ function ProductPage() {
     queryFn: fetchProductGroups,
   });
   const group = productGroups?.find((g) => g.variants.some((v) => v.sku === sku));
-  const variantCounts = useMemo(
-    () => (productGroups ? variantCountBySku(productGroups) : {}),
-    [productGroups],
-  );
 
   const { data: related } = useQuery({
     queryKey: ["related", item?.category_slug, item?.product_id],
     enabled: Boolean(item?.product_id),
     queryFn: () => fetchRelated(item!.category_slug, item!.product_id),
   });
+  // Each related row is one variant of a different product; resolve it to its
+  // own ProductGroup so this rail renders the same grouped-family card as
+  // every other grid, rather than a one-off flat-row adapter.
+  const relatedGroups = useMemo(() => {
+    if (!related || !productGroups) return [];
+    return related
+      .map((r) => {
+        const g = productGroups.find((pg) => pg.variants.some((v) => v.sku === r.sku_id));
+        return g ? { group: g, variantId: g.variants.find((v) => v.sku === r.sku_id)!.id } : null;
+      })
+      .filter((e): e is { group: ProductGroup; variantId: string } => e !== null);
+  }, [related, productGroups]);
 
   if (isLoading) {
     return (
@@ -120,7 +128,7 @@ function ProductPage() {
               <span>/</span>
               <Link
                 to="/shop"
-                search={{ categories: item.category_slug }}
+                search={{ category: item.category_slug }}
                 className="hover:text-gold"
               >
                 {item.category_name}
@@ -338,18 +346,15 @@ function ProductPage() {
           </section>
         </div>
 
-        {related && related.length > 0 && (
+        {relatedGroups.length > 0 && (
           <section className="mt-12">
             <h2 className="font-display text-lg font-bold">You may also like</h2>
             <div className="no-scrollbar mt-4 flex gap-4 overflow-x-auto pb-2">
-              {related.map((r) => {
-                const variantCount = variantCounts[r.sku_id];
-                return (
-                  <div key={r.id} className="w-44 shrink-0 sm:w-56">
-                    <ProductCard item={r} {...(variantCount != null ? { variantCount } : {})} />
-                  </div>
-                );
-              })}
+              {relatedGroups.map(({ group, variantId }) => (
+                <div key={variantId} className="w-44 shrink-0 sm:w-56">
+                  <ProductCard group={group} initialVariantId={variantId} />
+                </div>
+              ))}
             </div>
           </section>
         )}

@@ -16,6 +16,10 @@ const buttonVariants = cva(
         secondary: "bg-secondary text-secondary-foreground shadow-sm hover:bg-secondary/80",
         ghost: "hover:bg-accent hover:text-accent-foreground",
         link: "text-primary underline-offset-4 hover:underline",
+        // Swati Commerce's "add to cart" action (--cta-cart), distinct from
+        // the primary/brand button so Add to Cart never reads as the same
+        // weight as a brand-colored "Buy now" CTA.
+        cart: "bg-cta-cart text-white shadow-sm hover:bg-cta-cart-hover",
       },
       size: {
         default: "h-9 px-4 py-2",

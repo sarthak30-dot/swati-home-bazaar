@@ -186,6 +186,10 @@
   --shadow-header:
     0 1px 2px 0 rgb(0 0 0 / 0.12),
     0 1px 0 0 rgb(0 0 0 / 0.06);
+
+  /* Lift for a product card on hover, lighter than --shadow-header since it
+     fires on every card in a grid at once rather than one fixed bar. */
+  --shadow-card-hover: 0 4px 12px 0 rgb(0 0 0 / 0.1);
 }
 
 .brand-pigeon {
