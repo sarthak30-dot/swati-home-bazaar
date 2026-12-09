@@ -1,8 +1,15 @@
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useQuery, keepPreviousData } from "@tanstack/react-query";
 import { Search, SlidersHorizontal, X } from "lucide-react";
-import { useState } from "react";
-import { fetchBrands, fetchCategories, fetchShop, PAGE_SIZE } from "@/lib/catalog";
+import { useMemo, useState } from "react";
+import {
+  fetchBrands,
+  fetchCategories,
+  fetchProductGroups,
+  fetchShop,
+  PAGE_SIZE,
+} from "@/lib/catalog";
+import { variantCountBySku } from "@/lib/variant-grouping";
 import { ProductCard, ProductCardSkeleton } from "@/components/store/ProductCard";
 import { rupees } from "@/lib/format";
 import { cn } from "@/lib/utils";
@@ -84,6 +91,17 @@ function Shop() {
 
   const { data: brands } = useQuery({ queryKey: ["brands"], queryFn: fetchBrands });
   const { data: categories } = useQuery({ queryKey: ["categories"], queryFn: fetchCategories });
+
+  // Same ["product-groups"] query key the product page uses, so this is one
+  // shared cache entry for the whole app rather than a refetch per route.
+  const { data: productGroups } = useQuery({
+    queryKey: ["product-groups"],
+    queryFn: fetchProductGroups,
+  });
+  const variantCounts = useMemo(
+    () => (productGroups ? variantCountBySku(productGroups) : {}),
+    [productGroups],
+  );
 
   const { data, isLoading, isFetching } = useQuery({
     queryKey: ["shop", search],
@@ -336,9 +354,16 @@ function Shop() {
           ) : data && data.items.length ? (
             <>
               <div className={cn(PRODUCT_GRID, isFetching && "opacity-60")}>
-                {data.items.map((item) => (
-                  <ProductCard key={item.id} item={item} />
-                ))}
+                {data.items.map((item) => {
+                  const variantCount = variantCounts[item.sku_id];
+                  return (
+                    <ProductCard
+                      key={item.id}
+                      item={item}
+                      {...(variantCount != null ? { variantCount } : {})}
+                    />
+                  );
+                })}
               </div>
               <div className="mt-8 flex items-center justify-center gap-3">
                 <button

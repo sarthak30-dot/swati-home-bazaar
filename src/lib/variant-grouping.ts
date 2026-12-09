@@ -412,3 +412,14 @@ export function groupCatalogVariants(rows: CatalogVariant[], deps: GroupDeps): P
 
   return groups;
 }
+
+/** sku -> how many variants share its ProductGroup, for the grid's "+N sizes" badge. */
+export function variantCountBySku(groups: ProductGroup[]): Record<string, number> {
+  const counts: Record<string, number> = {};
+  for (const group of groups) {
+    for (const variant of group.variants) {
+      counts[variant.sku] = group.variants.length;
+    }
+  }
+  return counts;
+}

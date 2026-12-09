@@ -7,7 +7,12 @@
 import { strict as assert } from "node:assert";
 import { test } from "node:test";
 import type { CatalogVariant } from "./catalog.ts";
-import { deriveBaseName, extractCapacityToken, groupCatalogVariants } from "./variant-grouping.ts";
+import {
+  deriveBaseName,
+  extractCapacityToken,
+  groupCatalogVariants,
+  variantCountBySku,
+} from "./variant-grouping.ts";
 
 const noImage = { resolveImage: () => null };
 
@@ -187,4 +192,27 @@ test("discount percent, pack size and inventory status follow the documented rul
   assert.equal(bySku.get("BULK")!.inventory.status, "bulk_inquiry");
   assert.equal(bySku.get("BULK")!.packSize, 1); // carton qty is not a retail pack
   assert.equal(bySku.get("OUT")!.inventory.status, "out_of_stock");
+});
+
+test("variantCountBySku reports the group size for every sku in it, including singles", () => {
+  const groups = groupCatalogVariants(
+    [
+      row({
+        sku_id: "175",
+        product_name: "Storm Fry Pan 175",
+        category_slug: "pigeon-non-stick-cookware-storm",
+      }),
+      row({
+        sku_id: "200",
+        product_name: "Storm Fry Pan 200",
+        category_slug: "pigeon-non-stick-cookware-storm",
+      }),
+      row({ sku_id: "SOLO", product_name: "One-Off Gift Set" }),
+    ],
+    noImage,
+  );
+  const counts = variantCountBySku(groups);
+  assert.equal(counts["175"], 2);
+  assert.equal(counts["200"], 2);
+  assert.equal(counts["SOLO"], 1);
 });
