@@ -66,7 +66,7 @@ export function BrandSpotlight() {
               key={brand.slug}
               className={`${brandClass(brand.slug)} group relative overflow-hidden rounded-3xl border border-border bg-card transition-all duration-300 hover:-translate-y-1 hover:border-brand hover:shadow-2xl`}
             >
-              <Link to="/product/$sku" params={{ sku: item.sku_id }} className="block">
+              <Link to="/product/$slug" params={{ slug: item.sku_id }} className="block">
                 <div className="relative aspect-[4/3] overflow-hidden bg-brand-tint">
                   <ProductImage
                     name={item.product_name}

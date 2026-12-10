@@ -47,7 +47,11 @@ export function HeaderSearch({
     if (!variant) return;
     setOpen(false);
     setTerm("");
-    void navigate({ to: "/product/$sku", params: { sku: variant.sku } });
+    void navigate({
+      to: "/product/$slug",
+      params: { slug: group.slug },
+      search: { variant: variant.sku },
+    });
   };
 
   const submitSearch = () => {

@@ -36,7 +36,7 @@ import { Route as AdminProductsRouteImport } from './routes/admin.products'
 import { Route as BrandSlugRouteImport } from './routes/brand.$slug'
 import { Route as DepartmentSlugRouteImport } from './routes/department.$slug'
 import { Route as OrderOrderNumberRouteImport } from './routes/order.$orderNumber'
-import { Route as ProductSkuRouteImport } from './routes/product.$sku'
+import { Route as ProductSlugRouteImport } from './routes/product.$slug'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -173,9 +173,9 @@ const OrderOrderNumberRoute = OrderOrderNumberRouteImport.update({
   path: '/order/$orderNumber',
   getParentRoute: () => rootRouteImport,
 } as any)
-const ProductSkuRoute = ProductSkuRouteImport.update({
-  id: '/product/$sku',
-  path: '/product/$sku',
+const ProductSlugRoute = ProductSlugRouteImport.update({
+  id: '/product/$slug',
+  path: '/product/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
 
@@ -205,7 +205,7 @@ export interface FileRoutesByFullPath {
   '/brand/$slug': typeof BrandSlugRoute
   '/department/$slug': typeof DepartmentSlugRoute
   '/order/$orderNumber': typeof OrderOrderNumberRoute
-  '/product/$sku': typeof ProductSkuRoute
+  '/product/$slug': typeof ProductSlugRoute
   '/account/': typeof AccountIndexRoute
   '/admin/': typeof AdminIndexRoute
 }
@@ -233,7 +233,7 @@ export interface FileRoutesByTo {
   '/brand/$slug': typeof BrandSlugRoute
   '/department/$slug': typeof DepartmentSlugRoute
   '/order/$orderNumber': typeof OrderOrderNumberRoute
-  '/product/$sku': typeof ProductSkuRoute
+  '/product/$slug': typeof ProductSlugRoute
   '/account': typeof AccountIndexRoute
   '/admin': typeof AdminIndexRoute
 }
@@ -264,7 +264,7 @@ export interface FileRoutesById {
   '/brand/$slug': typeof BrandSlugRoute
   '/department/$slug': typeof DepartmentSlugRoute
   '/order/$orderNumber': typeof OrderOrderNumberRoute
-  '/product/$sku': typeof ProductSkuRoute
+  '/product/$slug': typeof ProductSlugRoute
   '/account/': typeof AccountIndexRoute
   '/admin/': typeof AdminIndexRoute
 }
@@ -296,7 +296,7 @@ export interface FileRouteTypes {
     | '/brand/$slug'
     | '/department/$slug'
     | '/order/$orderNumber'
-    | '/product/$sku'
+    | '/product/$slug'
     | '/account/'
     | '/admin/'
   fileRoutesByTo: FileRoutesByTo
@@ -324,7 +324,7 @@ export interface FileRouteTypes {
     | '/brand/$slug'
     | '/department/$slug'
     | '/order/$orderNumber'
-    | '/product/$sku'
+    | '/product/$slug'
     | '/account'
     | '/admin'
   id:
@@ -354,7 +354,7 @@ export interface FileRouteTypes {
     | '/brand/$slug'
     | '/department/$slug'
     | '/order/$orderNumber'
-    | '/product/$sku'
+    | '/product/$slug'
     | '/account/'
     | '/admin/'
   fileRoutesById: FileRoutesById
@@ -377,7 +377,7 @@ export interface RootRouteChildren {
   BrandSlugRoute: typeof BrandSlugRoute
   DepartmentSlugRoute: typeof DepartmentSlugRoute
   OrderOrderNumberRoute: typeof OrderOrderNumberRoute
-  ProductSkuRoute: typeof ProductSkuRoute
+  ProductSlugRoute: typeof ProductSlugRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -571,11 +571,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof OrderOrderNumberRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/product/$sku': {
-      id: '/product/$sku'
-      path: '/product/$sku'
-      fullPath: '/product/$sku'
-      preLoaderRoute: typeof ProductSkuRouteImport
+    '/product/$slug': {
+      id: '/product/$slug'
+      path: '/product/$slug'
+      fullPath: '/product/$slug'
+      preLoaderRoute: typeof ProductSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
   }
@@ -636,7 +636,7 @@ const rootRouteChildren: RootRouteChildren = {
   BrandSlugRoute: BrandSlugRoute,
   DepartmentSlugRoute: DepartmentSlugRoute,
   OrderOrderNumberRoute: OrderOrderNumberRoute,
-  ProductSkuRoute: ProductSkuRoute,
+  ProductSlugRoute: ProductSlugRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

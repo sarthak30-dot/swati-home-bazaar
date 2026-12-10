@@ -91,8 +91,8 @@ function Orders() {
                     <span className="text-xs text-muted-foreground">Qty {line.qty}</span>
                     {order.status === "delivered" && line.sku_id && (
                       <Link
-                        to="/product/$sku"
-                        params={{ sku: line.sku_id }}
+                        to="/product/$slug"
+                        params={{ slug: line.sku_id }}
                         className="block text-xs font-semibold text-gold hover:underline"
                       >
                         Write a review

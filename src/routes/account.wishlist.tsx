@@ -2,8 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { useMemo } from "react";
 import { useWishlist } from "@/hooks/useWishlist";
-import { fetchProductGroups, fetchVariantsByIds } from "@/lib/catalog";
-import { variantCountBySku } from "@/lib/variant-grouping";
+import { fetchProductGroups } from "@/lib/catalog";
 import { ProductCard, ProductCardSkeleton } from "@/components/store/ProductCard";
 import { PRODUCT_GRID_WIDE } from "@/lib/layout";
 
@@ -14,22 +13,25 @@ export const Route = createFileRoute("/account/wishlist")({
 function Wishlist() {
   const { ids, loading } = useWishlist();
 
-  const { data, isLoading } = useQuery({
-    queryKey: ["wishlist-items", ids.join(",")],
-    enabled: ids.length > 0,
-    queryFn: () => fetchVariantsByIds(ids),
-  });
-
   // Same ["product-groups"] query key every other grid uses, so this is one
   // shared cache entry for the whole app rather than a refetch per route.
-  const { data: productGroups } = useQuery({
+  const { data: productGroups, isLoading } = useQuery({
     queryKey: ["product-groups"],
     queryFn: fetchProductGroups,
   });
-  const variantCounts = useMemo(
-    () => (productGroups ? variantCountBySku(productGroups) : {}),
-    [productGroups],
-  );
+
+  // Each wishlisted id is a specific variant, not a family — resolve each to
+  // its containing ProductGroup, pinned via initialVariantId so the card
+  // shows exactly the size the shopper saved, not the family's own default.
+  const entries = useMemo(() => {
+    if (!productGroups) return [];
+    return ids
+      .map((id) => {
+        const group = productGroups.find((g) => g.variants.some((v) => v.id === id));
+        return group ? { group, variantId: id } : null;
+      })
+      .filter((e): e is { group: (typeof productGroups)[number]; variantId: string } => e !== null);
+  }, [productGroups, ids]);
 
   if (loading || (ids.length > 0 && isLoading)) {
     return (
@@ -57,16 +59,9 @@ function Wishlist() {
 
   return (
     <div className={PRODUCT_GRID_WIDE}>
-      {(data ?? []).map((item) => {
-        const variantCount = variantCounts[item.sku_id];
-        return (
-          <ProductCard
-            key={item.id}
-            item={item}
-            {...(variantCount != null ? { variantCount } : {})}
-          />
-        );
-      })}
+      {entries.map(({ group, variantId }) => (
+        <ProductCard key={variantId} group={group} initialVariantId={variantId} />
+      ))}
     </div>
   );
 }

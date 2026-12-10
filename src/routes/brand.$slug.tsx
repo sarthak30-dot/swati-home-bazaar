@@ -1,11 +1,10 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { useMemo } from "react";
-import { fetchBrands, fetchCategories, fetchProductGroups, fetchShop } from "@/lib/catalog";
-import { variantCountBySku } from "@/lib/variant-grouping";
-import { ProductCard, ProductCardSkeleton } from "@/components/store/ProductCard";
+import { fetchBrands, fetchCategories, fetchProductGroups } from "@/lib/catalog";
+import { sortGroups } from "@/lib/shop-facets";
+import { ProductGroupGrid } from "@/components/store/ProductGroupGrid";
 import { brandClass } from "@/components/store/ProductImage";
-import { PRODUCT_GRID_WIDE } from "@/lib/layout";
 
 export const Route = createFileRoute("/brand/$slug")({
   head: ({ params }) => {
@@ -31,21 +30,16 @@ function BrandPage() {
   const { data: categories } = useQuery({ queryKey: ["categories"], queryFn: fetchCategories });
   const brand = brands?.find((b) => b.slug === slug);
 
-  const { data, isLoading } = useQuery({
-    queryKey: ["brand-products", slug],
-    queryFn: () => fetchShop({ brands: [slug], sort: "discount" }),
-  });
-
   // Same ["product-groups"] query key the product and shop pages use, so this
   // is one shared cache entry for the whole app rather than a refetch per route.
-  const { data: productGroups } = useQuery({
+  const { data: productGroups, isLoading } = useQuery({
     queryKey: ["product-groups"],
     queryFn: fetchProductGroups,
   });
-  const variantCounts = useMemo(
-    () => (productGroups ? variantCountBySku(productGroups) : {}),
-    [productGroups],
-  );
+  const groups = useMemo(() => {
+    const brandGroups = (productGroups ?? []).filter((g) => g.brand.toLowerCase() === slug);
+    return sortGroups(brandGroups, "discount", "");
+  }, [productGroups, slug]);
 
   if (brands && !brand) throw notFound();
 
@@ -72,7 +66,7 @@ function BrandPage() {
               <Link
                 key={c.id}
                 to="/shop"
-                search={{ brands: slug, categories: c.slug }}
+                search={{ brand: slug, category: c.slug }}
                 className="shrink-0 rounded-full border border-brand/40 bg-background px-4 py-1.5 text-sm font-medium text-brand"
               >
                 {c.name}
@@ -87,26 +81,13 @@ function BrandPage() {
           <h2 className="truncate font-display text-lg font-bold">Top picks</h2>
           <Link
             to="/shop"
-            search={{ brands: slug }}
+            search={{ brand: slug }}
             className="shrink-0 text-sm font-semibold text-brand hover:underline"
           >
             View all
           </Link>
         </div>
-        <div className={`mt-4 ${PRODUCT_GRID_WIDE}`}>
-          {isLoading
-            ? Array.from({ length: 8 }).map((_, i) => <ProductCardSkeleton key={i} />)
-            : data?.items.map((item) => {
-                const variantCount = variantCounts[item.sku_id];
-                return (
-                  <ProductCard
-                    key={item.id}
-                    item={item}
-                    {...(variantCount != null ? { variantCount } : {})}
-                  />
-                );
-              })}
-        </div>
+        <ProductGroupGrid groups={groups} loading={isLoading} className="mt-4" />
       </section>
     </div>
   );

@@ -27,8 +27,9 @@ function ShelfProductCard({ group }: { group: ProductGroup }) {
   return (
     <div className={cn(brandClass(brandSlug), "group relative")}>
       <Link
-        to="/product/$sku"
-        params={{ sku: variant.sku }}
+        to="/product/$slug"
+        params={{ slug: group.slug }}
+        search={{ variant: variant.sku }}
         className="flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-card transition-shadow hover:shadow-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
       >
         <div className="relative block aspect-square overflow-hidden">
