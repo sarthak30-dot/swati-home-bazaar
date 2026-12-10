@@ -15,7 +15,10 @@ export const Route = createFileRoute("/privacy-policy")({
     ],
   }),
   component: () => (
-    <StaticPage title="Privacy policy" intro="What we collect, why we collect it, and your choices.">
+    <StaticPage
+      title="Privacy policy"
+      intro="What we collect, why we collect it, and your choices."
+    >
       <section>
         <h2>Information we collect</h2>
         <ul>

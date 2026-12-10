@@ -11,7 +11,10 @@ export const Route = createFileRoute("/about")({
           "Swati Enterprises has supplied Delhi homes with Pigeon, Dubblin and Yera kitchenware since 2005. Learn about our store and service.",
       },
       { property: "og:title", content: "About Swati Enterprises" },
-      { property: "og:description", content: "Delhi's trusted Pigeon, Dubblin and Yera retailer since 2005." },
+      {
+        property: "og:description",
+        content: "Delhi's trusted Pigeon, Dubblin and Yera retailer since 2005.",
+      },
     ],
   }),
   component: () => (

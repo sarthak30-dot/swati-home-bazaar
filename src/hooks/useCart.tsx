@@ -1,4 +1,12 @@
-import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
+import {
+  createContext,
+  useCallback,
+  useContext,
+  useEffect,
+  useMemo,
+  useState,
+  type ReactNode,
+} from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/hooks/useAuth";
@@ -54,7 +62,10 @@ export function CartProvider({ children }: { children: ReactNode }) {
     queryFn: async (): Promise<CartLine[]> => {
       const { data, error } = await supabase.from("cart_items").select("product_variant_id, qty");
       if (error) throw error;
-      return (data ?? []).map((r) => ({ variantId: r.product_variant_id as string, qty: r.qty as number }));
+      return (data ?? []).map((r) => ({
+        variantId: r.product_variant_id as string,
+        qty: r.qty as number,
+      }));
     },
   });
 
@@ -78,10 +89,19 @@ export function CartProvider({ children }: { children: ReactNode }) {
     })();
   }, [user, hydrated, queryClient]);
 
-  const lines = user ? (dbCart.data ?? []) : guestLines;
+  const lines = useMemo(
+    () => (user ? (dbCart.data ?? []) : guestLines),
+    [user, dbCart.data, guestLines],
+  );
 
   const variantsQuery = useQuery({
-    queryKey: ["cart-variants", lines.map((l) => l.variantId).sort().join(",")],
+    queryKey: [
+      "cart-variants",
+      lines
+        .map((l) => l.variantId)
+        .sort()
+        .join(","),
+    ],
     enabled: lines.length > 0,
     queryFn: () => fetchVariantsByIds(lines.map((l) => l.variantId)),
   });

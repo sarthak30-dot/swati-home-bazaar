@@ -12,7 +12,10 @@ export const Route = createFileRoute("/account/")({
 
 const schema = z.object({
   full_name: z.string().trim().max(100).optional(),
-  phone: z.string().trim().regex(/^$|^[6-9]\d{9}$/, "Enter a valid 10-digit mobile number"),
+  phone: z
+    .string()
+    .trim()
+    .regex(/^$|^[6-9]\d{9}$/, "Enter a valid 10-digit mobile number"),
   gst_number: z.string().trim().max(20).optional(),
 });
 
@@ -53,15 +56,13 @@ function Profile() {
       return;
     }
     setBusy(true);
-    const { error } = await supabase
-      .from("customers")
-      .upsert({
-        id: user!.id,
-        email: user!.email ?? null,
-        full_name: form.full_name || null,
-        phone: form.phone || null,
-        gst_number: form.gst_number || null,
-      });
+    const { error } = await supabase.from("customers").upsert({
+      id: user!.id,
+      email: user!.email ?? null,
+      full_name: form.full_name || null,
+      phone: form.phone || null,
+      gst_number: form.gst_number || null,
+    });
     setBusy(false);
     if (error) toast.error("Could not save your profile");
     else {

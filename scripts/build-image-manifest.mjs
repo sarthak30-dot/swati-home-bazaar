@@ -20,7 +20,10 @@ const env = Object.fromEntries(
     .map((l) => [
       l.slice(0, l.indexOf("=")).trim(),
       // values in this .env are quoted
-      l.slice(l.indexOf("=") + 1).trim().replace(/^["']|["']$/g, ""),
+      l
+        .slice(l.indexOf("=") + 1)
+        .trim()
+        .replace(/^["']|["']$/g, ""),
     ]),
 );
 
@@ -112,7 +115,9 @@ for (const v of variants) {
     (slugTail && files[brand].get(slugTail)) ||
     // Dubblin/Pigeon files sometimes carry a suffix: "bold-1200" for "bold".
     (slugTail &&
-      [...files[brand].entries()].find(([k]) => k.startsWith(slugTail) && k.length - slugTail.length <= 5)?.[1]) ||
+      [...files[brand].entries()].find(
+        ([k]) => k.startsWith(slugTail) && k.length - slugTail.length <= 5,
+      )?.[1]) ||
     headIndex[brand].get(head(rawTail));
 
   if (!hit) {
@@ -147,9 +152,13 @@ export const DECORATIVE_IMAGES: Record<string, string[]> = ${JSON.stringify(deco
 writeFileSync(join(root, "src/lib/product-images.generated.ts"), out);
 
 // --- 5. report --------------------------------------------------------------
-let t = 0, h = 0, m = 0;
+let t = 0,
+  h = 0,
+  m = 0;
 for (const [brand, s] of Object.entries(stats)) {
-  t += s.total; h += s.had; m += s.matched;
+  t += s.total;
+  h += s.had;
+  m += s.matched;
   const cov = (((s.had + s.matched) / s.total) * 100).toFixed(0);
   console.log(
     `${brand.padEnd(8)} ${String(s.total).padStart(4)} variants | ` +
@@ -161,4 +170,6 @@ console.log(
   `\nTOTAL    ${t} variants | ${h} before (${((h / t) * 100).toFixed(0)}%) -> ` +
     `${h + m} after (${(((h + m) / t) * 100).toFixed(0)}%)  [+${m} newly showing a photo]`,
 );
-console.log(`keys: ${Object.keys(byVariant).length} by variant, ${Object.keys(bySlug).length} by slug`);
+console.log(
+  `keys: ${Object.keys(byVariant).length} by variant, ${Object.keys(bySlug).length} by slug`,
+);
