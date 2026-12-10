@@ -10,15 +10,55 @@ import { cn } from "@/lib/utils";
  */
 export function VariantChip({
   label,
+  sublabel,
   active,
+  disabled,
   onClick,
   size = "default",
 }: {
   label: string;
+  /** Second line for size="detailed" — the live price, or "Out of stock" when disabled. */
+  sublabel?: string;
   active?: boolean;
+  disabled?: boolean;
   onClick: (e: React.MouseEvent<HTMLButtonElement>) => void;
-  size?: "default" | "compact";
+  size?: "default" | "compact" | "detailed";
 }) {
+  if (size === "detailed") {
+    return (
+      <button
+        type="button"
+        aria-pressed={active}
+        disabled={disabled}
+        onClick={onClick}
+        className={cn(
+          "price-num flex min-w-[88px] flex-col items-center gap-0.5 rounded-[2px] border px-3 py-2 text-center transition-colors",
+          disabled
+            ? "cursor-not-allowed border-border-subtle bg-canvas text-ink-muted opacity-60"
+            : active
+              ? "border-brand-primary bg-brand-primary-tint"
+              : "border-border-subtle text-ink-secondary hover:border-brand-primary",
+        )}
+      >
+        <span
+          className={cn("text-sm font-semibold", active && !disabled ? "text-brand-primary" : "")}
+        >
+          {label}
+        </span>
+        {sublabel && (
+          <span
+            className={cn(
+              "text-xs",
+              disabled ? "text-ink-muted" : active ? "text-brand-primary" : "text-ink-muted",
+            )}
+          >
+            {sublabel}
+          </span>
+        )}
+      </button>
+    );
+  }
+
   return (
     <button
       type="button"

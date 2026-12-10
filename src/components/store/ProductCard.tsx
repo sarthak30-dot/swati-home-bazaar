@@ -78,8 +78,9 @@ export function ProductCard({
       )}
     >
       <Link
-        to="/product/$sku"
-        params={{ sku: activeVariant.sku }}
+        to="/product/$slug"
+        params={{ slug: group.slug }}
+        search={{ variant: activeVariant.sku }}
         className="block focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary"
       >
         <div className="relative aspect-square overflow-hidden rounded-[4px] bg-media">
@@ -132,8 +133,9 @@ export function ProductCard({
             ))}
             {overflow > 0 && (
               <Link
-                to="/product/$sku"
-                params={{ sku: activeVariant.sku }}
+                to="/product/$slug"
+                params={{ slug: group.slug }}
+                search={{ variant: activeVariant.sku }}
                 className="px-1 text-[11px] font-semibold text-brand-primary hover:underline"
               >
                 +{overflow}

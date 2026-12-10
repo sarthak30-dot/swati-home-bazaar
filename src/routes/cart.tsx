@@ -8,9 +8,15 @@ export const Route = createFileRoute("/cart")({
   head: () => ({
     meta: [
       { title: "Your cart — Swati Enterprises" },
-      { name: "description", content: "Review the items in your Swati Enterprises cart before checkout." },
+      {
+        name: "description",
+        content: "Review the items in your Swati Enterprises cart before checkout.",
+      },
       { property: "og:title", content: "Your cart — Swati Enterprises" },
-      { property: "og:description", content: "Review your kitchen and home essentials before checkout." },
+      {
+        property: "og:description",
+        content: "Review your kitchen and home essentials before checkout.",
+      },
     ],
   }),
   component: CartPage,
@@ -21,7 +27,11 @@ function CartPage() {
   const shipping = shippingFor(subtotal);
 
   if (loading) {
-    return <div className="mx-auto max-w-7xl px-4 py-16 text-sm text-muted-foreground">Loading cart...</div>;
+    return (
+      <div className="mx-auto max-w-7xl px-4 py-16 text-sm text-muted-foreground">
+        Loading cart...
+      </div>
+    );
   }
 
   if (!items.length) {
@@ -53,8 +63,8 @@ function CartPage() {
               className="grid grid-cols-[80px_minmax(0,1fr)] gap-4 rounded-2xl border border-border p-3 sm:grid-cols-[100px_minmax(0,1fr)]"
             >
               <Link
-                to="/product/$sku"
-                params={{ sku: variant.sku_id }}
+                to="/product/$slug"
+                params={{ slug: variant.sku_id }}
                 className="aspect-square overflow-hidden rounded-xl"
               >
                 <ProductImage
@@ -67,7 +77,7 @@ function CartPage() {
                 />
               </Link>
               <div className="min-w-0">
-                <Link to="/product/$sku" params={{ sku: variant.sku_id }}>
+                <Link to="/product/$slug" params={{ slug: variant.sku_id }}>
                   <h2 className="line-clamp-2 text-sm font-semibold">{variant.product_name}</h2>
                 </Link>
                 <p className="text-xs text-muted-foreground">

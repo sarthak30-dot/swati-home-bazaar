@@ -20,6 +20,10 @@ const buttonVariants = cva(
         // the primary/brand button so Add to Cart never reads as the same
         // weight as a brand-colored "Buy now" CTA.
         cart: "bg-cta-cart text-white shadow-sm hover:bg-cta-cart-hover",
+        // The PDP's other pinned action — "Buy now" / bulk quote — distinct
+        // again from both default and cart so the two CTAs read as separate
+        // actions, matching the reference's #FF9F00 / #FB641B split.
+        buy: "bg-cta-buy text-white shadow-sm hover:bg-cta-buy-hover",
       },
       size: {
         default: "h-9 px-4 py-2",
