@@ -1,5 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { ShieldCheck, Truck, BadgeIndianRupee, Store } from "lucide-react";
+import { COMPANY } from "@/lib/company-profile";
 
 const TRUST_POINTS = [
   { icon: Store, text: "Authorised Pigeon, Dubblin & Yera retailer" },
@@ -8,21 +9,20 @@ const TRUST_POINTS = [
   { icon: BadgeIndianRupee, text: "Bulk orders shipped pan-India" },
 ];
 
-// Strictly sourced from process.env.NEXT_PUBLIC_STORE_PHONE — statically
-// inlined at build time by vite.config.ts's `define` (see there for why:
-// this app has no real `process` global in the browser, so the literal
-// expression below is substituted for its value before the bundle ships,
-// the same mechanism Next.js uses for NEXT_PUBLIC_* vars). No fallback: the
-// var is committed in .env and .env.example, so it's present in every
-// build, but the phone line still renders nothing rather than a wrong
-// number if it's ever unset.
-const STORE_PHONE = process.env.NEXT_PUBLIC_STORE_PHONE || undefined;
+// Sourced from process.env.NEXT_PUBLIC_STORE_PHONE — statically inlined at
+// build time by vite.config.ts's `define` (see there for why: this app has
+// no real `process` global in the browser, so the literal expression below
+// is substituted for its value before the bundle ships, the same mechanism
+// Next.js uses for NEXT_PUBLIC_* vars). Falls back to the company's real
+// published number (COMPANY.phoneE164) if the env var is ever unset, rather
+// than rendering no phone line at all.
+const STORE_PHONE = process.env.NEXT_PUBLIC_STORE_PHONE || COMPANY.phoneE164;
 
 function formatPhone(e164: string): string {
-  // "+911145678900" -> "+91 11 4567 8900"; falls back to the raw value for
-  // any number that doesn't match the expected Delhi landline shape.
-  const match = /^\+91(\d{2})(\d{4})(\d{4})$/.exec(e164);
-  return match ? `+91 ${match[1]} ${match[2]} ${match[3]}` : e164;
+  // "+919810035356" -> "+91 98100 35356" (standard Indian mobile grouping);
+  // falls back to the raw value for any number that isn't a 10-digit +91 number.
+  const match = /^\+91(\d{5})(\d{5})$/.exec(e164);
+  return match ? `+91 ${match[1]} ${match[2]}` : e164;
 }
 
 export function Footer() {
@@ -41,8 +41,8 @@ export function Footer() {
         <div>
           <span className="font-display text-sm font-bold text-white">Swati Enterprises</span>
           <p className="mt-3 text-sm text-white/70">
-            Authorised retailer of Pigeon, Dubblin and Yera Glassware. Serving Delhi homes and
-            kitchens since 2005.
+            Distributors of kitchen and household appliances — Pigeon, Dubblin and Yera Glassware —
+            from our Gazipur, East Delhi headquarters.
           </p>
         </div>
 
@@ -81,6 +81,11 @@ export function Footer() {
               </Link>
             </li>
             <li>
+              <Link to="/about" className="hover:text-white">
+                About Us
+              </Link>
+            </li>
+            <li>
               <Link to="/contact" className="hover:text-white">
                 Contact us
               </Link>
@@ -112,7 +117,9 @@ export function Footer() {
           <h2 className="text-sm font-semibold text-white">Visit us</h2>
           <address className="mt-3 space-y-1 text-sm not-italic text-white/70">
             <p>Swati Enterprises</p>
-            <p>Chandni Chowk, Delhi 110006</p>
+            <p>
+              {COMPANY.hqLine} {COMPANY.pincode}
+            </p>
             {STORE_PHONE && (
               <p>
                 <a href={`tel:${STORE_PHONE}`} className="hover:text-white">
@@ -121,8 +128,8 @@ export function Footer() {
               </p>
             )}
             <p>
-              <a href="mailto:care@swatienterprises.in" className="hover:text-white">
-                care@swatienterprises.in
+              <a href={`mailto:${COMPANY.email}`} className="hover:text-white">
+                {COMPANY.email}
               </a>
             </p>
             <p className="pt-2 text-xs">Mon&ndash;Sat, 10:00 AM &ndash; 8:00 PM</p>

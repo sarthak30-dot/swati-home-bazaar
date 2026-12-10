@@ -33,7 +33,7 @@ export function Header() {
         <Link to="/" className="flex min-h-11 shrink-0 flex-col justify-center leading-tight">
           <span className="font-display text-base font-bold sm:text-lg">Swati Enterprises</span>
           <span className="hidden text-[11px] text-white/80 sm:block">
-            Chandni Chowk &middot; Home &amp; Kitchen
+            Gazipur, East Delhi &middot; Home &amp; Kitchen
           </span>
         </Link>
 
@@ -55,6 +55,12 @@ export function Header() {
           >
             <Package className="h-4 w-4" aria-hidden="true" />
             Bulk orders
+          </Link>
+          <Link
+            to="/about"
+            className="hidden whitespace-nowrap rounded-lg px-3 py-2 text-sm font-semibold hover:bg-white/10 lg:block"
+          >
+            About Us
           </Link>
           {isAdmin && (
             <Link
@@ -150,7 +156,7 @@ export function Header() {
               {user ? "Account" : "Sign in"}
             </Link>
             <Link to="/about" onClick={() => setMenuOpen(false)}>
-              About
+              About Us
             </Link>
             <Link to="/contact" onClick={() => setMenuOpen(false)}>
               Contact

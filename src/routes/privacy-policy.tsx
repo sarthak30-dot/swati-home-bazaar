@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { StaticPage } from "@/components/layout/StaticPage";
+import { COMPANY } from "@/lib/company-profile";
 
 export const Route = createFileRoute("/privacy-policy")({
   head: () => ({
@@ -44,8 +45,8 @@ export const Route = createFileRoute("/privacy-policy")({
       <section>
         <h2>Your rights</h2>
         <p>
-          You can update your profile and addresses at any time from your account, or write to
-          care@swatienterprises.in to request deletion of your account and associated data.
+          You can update your profile and addresses at any time from your account, or write to{" "}
+          {COMPANY.email} to request deletion of your account and associated data.
         </p>
       </section>
     </StaticPage>

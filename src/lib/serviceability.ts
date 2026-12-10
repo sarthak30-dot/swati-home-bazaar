@@ -25,7 +25,7 @@ export type Serviceability =
  * used on first paint before the async fetch resolves.
  */
 export const SERVICEABLE_PINS: string[] = [
-  "110006", // Chandni Chowk — warehouse
+  "110096", // Gazipur, East Delhi — warehouse
 ];
 
 /** Fetch live serviceable PINs from the database. Falls back silently on error. */

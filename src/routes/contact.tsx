@@ -1,14 +1,15 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { StaticPage } from "@/components/layout/StaticPage";
+import { COMPANY } from "@/lib/company-profile";
 
 export const Route = createFileRoute("/contact")({
   head: () => ({
     meta: [
-      { title: "Contact Swati Enterprises — Delhi store & support" },
+      { title: "Contact Swati Enterprises — East Delhi store & support" },
       {
         name: "description",
         content:
-          "Call, email or visit Swati Enterprises in Chandni Chowk, Delhi for orders, bulk enquiries and warranty support.",
+          "Call, email or visit Swati Enterprises in Gazipur, East Delhi for orders, bulk enquiries and warranty support.",
       },
       { property: "og:title", content: "Contact Swati Enterprises" },
       { property: "og:description", content: "Store address, phone, email and business hours." },
@@ -24,18 +25,18 @@ export const Route = createFileRoute("/contact")({
         <p>
           Swati Enterprises
           <br />
-          Chandni Chowk, Delhi 110006
+          {COMPANY.hqLine} {COMPANY.pincode}
         </p>
       </section>
       <section>
         <h2>Phone &amp; email</h2>
         <p>
-          <a className="text-gold underline" href="tel:+911145678900">
-            +91 11 4567 8900
+          <a className="text-gold underline" href={`tel:${COMPANY.phoneE164}`}>
+            {COMPANY.phoneDisplay}
           </a>
           <br />
-          <a className="text-gold underline" href="mailto:care@swatienterprises.in">
-            care@swatienterprises.in
+          <a className="text-gold underline" href={`mailto:${COMPANY.email}`}>
+            {COMPANY.email}
           </a>
         </p>
       </section>

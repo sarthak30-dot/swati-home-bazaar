@@ -107,7 +107,7 @@ export function HomeHero() {
             style={{ animationDelay: "0.05s" }}
           >
             <Sparkles className="h-3.5 w-3.5" />
-            Chandni Chowk, Delhi
+            Gazipur, East Delhi
           </span>
 
           <h1
