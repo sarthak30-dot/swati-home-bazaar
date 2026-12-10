@@ -3,6 +3,7 @@ import { useQuery } from "@tanstack/react-query";
 import { useMemo } from "react";
 import { curateGroupsForShelf, fetchProductGroups } from "@/lib/catalog";
 import { ProductShelf } from "@/components/store/ProductShelf";
+import { HomeAboutSection } from "@/components/store/HomeAboutSection";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -75,7 +76,7 @@ function Home() {
     <div className="mx-auto max-w-7xl space-y-3 px-2 pb-10 pt-3 md:px-4">
       <section className="overflow-hidden rounded-[4px] bg-brand-primary px-6 py-8 text-white md:px-10 md:py-10">
         <p className="text-xs font-semibold uppercase tracking-wide text-white/70">
-          Chandni Chowk, Delhi
+          Gazipur, East Delhi
         </p>
         <h1 className="mt-2 max-w-2xl font-display text-2xl font-bold sm:text-3xl">
           Genuine Pigeon, Yera &amp; Dubblin — wholesale and retail pricing
@@ -124,6 +125,8 @@ function Home() {
         groups={valueShelf}
         loading={isLoading}
       />
+
+      <HomeAboutSection />
     </div>
   );
 }

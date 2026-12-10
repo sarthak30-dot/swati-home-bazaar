@@ -6,6 +6,7 @@ import { fetchProductGroups, searchProductGroups, type ProductGroup } from "@/li
 import { ProductImage } from "@/components/store/ProductImage";
 import { PriceBlock } from "@/components/store/PriceBlock";
 import { cn } from "@/lib/utils";
+import { matchBulkOnlyBrands } from "@/lib/company-profile";
 
 const DEBOUNCE_MS = 150;
 
@@ -41,6 +42,7 @@ export function HeaderSearch({
   }, [term]);
 
   const results = debounced.trim() && groups ? searchProductGroups(groups, debounced, 6) : [];
+  const bulkOnlyMatches = matchBulkOnlyBrands(debounced);
 
   const goToGroup = (group: ProductGroup) => {
     const variant = defaultVariant(group);
@@ -111,12 +113,33 @@ export function HeaderSearch({
         />
       </form>
 
-      {open && results.length > 0 && (
+      {open && (results.length > 0 || bulkOnlyMatches.length > 0) && (
         <ul
           id={`${inputId}-listbox`}
           role="listbox"
           className="absolute left-0 right-0 top-full z-50 mt-1 max-h-[70vh] overflow-y-auto rounded-[2px] border border-border-subtle bg-surface py-1 text-left shadow-lg"
         >
+          {bulkOnlyMatches.map((brand) => (
+            <li key={brand.slug} role="option" aria-selected={false}>
+              <button
+                type="button"
+                onMouseDown={(e) => {
+                  e.preventDefault();
+                  setOpen(false);
+                  setTerm("");
+                  void navigate({ to: "/bulk-orders", search: { brand: brand.name } });
+                }}
+                className="flex w-full items-center gap-3 border-b border-border-subtle bg-status-warning/5 px-3 py-2 text-left hover:bg-status-warning/10"
+              >
+                <span className="shrink-0 rounded-[2px] bg-status-warning/15 px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wide text-status-warning">
+                  Bulk order only
+                </span>
+                <span className="min-w-0 flex-1 truncate text-sm font-medium text-ink-primary">
+                  {brand.name}
+                </span>
+              </button>
+            </li>
+          ))}
           {results.map((group, index) => {
             const variant = defaultVariant(group);
             if (!variant) return null;

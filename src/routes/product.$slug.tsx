@@ -200,7 +200,10 @@ function ProductPage() {
 
   const handleBuyNow = async () => {
     if (bulkOnly) {
-      void navigate({ to: "/bulk-orders" });
+      void navigate({
+        to: "/bulk-orders",
+        search: { sku: activeVariant.sku, capacity: activeVariant.label },
+      });
       return;
     }
     if (unavailable) return;
@@ -315,12 +318,13 @@ function ProductPage() {
                   BUY NOW / BULK QUOTE
                 </Button>
               </div>
-              <a
-                href={`/bulk-orders?sku=${encodeURIComponent(activeVariant.sku)}&capacity=${encodeURIComponent(activeVariant.label)}`}
+              <Link
+                to="/bulk-orders"
+                search={{ sku: activeVariant.sku, capacity: activeVariant.label }}
                 className="mt-3 hidden text-center text-xs font-medium text-ink-muted hover:text-brand-primary hover:underline lg:block"
               >
                 Request Wholesale / Bulk Quote
-              </a>
+              </Link>
             </div>
           </div>
 

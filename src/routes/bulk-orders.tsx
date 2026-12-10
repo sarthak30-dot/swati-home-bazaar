@@ -1,22 +1,32 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import { Building2, Gift, Store, Truck } from "lucide-react";
 import { toast } from "sonner";
 import { DEPARTMENTS } from "@/lib/departments";
 import { supabase } from "@/integrations/supabase/client";
+import { BULK_ONLY_BRANDS, COMPANY } from "@/lib/company-profile";
 
-/** Ops contact points. Update both if the store number or inbox changes. */
-const BULK_EMAIL = "care@swatienterprises.in";
-const BULK_WHATSAPP = "911145678900";
+type BulkOrdersSearch = {
+  sku?: string | undefined;
+  capacity?: string | undefined;
+  brand?: string | undefined;
+  category?: string | undefined;
+};
 
 export const Route = createFileRoute("/bulk-orders")({
+  validateSearch: (search: Record<string, unknown>): BulkOrdersSearch => ({
+    sku: search["sku"] ? String(search["sku"]) : undefined,
+    capacity: search["capacity"] ? String(search["capacity"]) : undefined,
+    brand: search["brand"] ? String(search["brand"]) : undefined,
+    category: search["category"] ? String(search["category"]) : undefined,
+  }),
   head: () => ({
     meta: [
       { title: "Bulk & wholesale orders, shipped pan-India — Swati Enterprises" },
       {
         name: "description",
         content:
-          "Bulk and corporate orders for Pigeon, Dubblin and Yera shipped across India. Send your requirement and receive a quotation from Swati Enterprises, Delhi.",
+          "Bulk and corporate orders for Pigeon, Dubblin, Yera, La Opala and Cello World shipped across India. Send your requirement and receive a quotation from Swati Enterprises, Gazipur, East Delhi.",
       },
       { property: "og:title", content: "Bulk orders shipped pan-India — Swati Enterprises" },
       {
@@ -32,7 +42,7 @@ const AUDIENCES = [
   {
     icon: Store,
     title: "Retailers & distributors",
-    text: "Carton-quantity supply across our three brands",
+    text: "Carton-quantity supply across our partner brands",
   },
   { icon: Gift, title: "Corporate gifting", text: "Diwali, onboarding and milestone gift sets" },
   {
@@ -47,8 +57,22 @@ const AUDIENCES = [
   },
 ];
 
+function initialMessage(search: BulkOrdersSearch): string {
+  if (search.sku)
+    return `Product: ${search.capacity ? `${search.capacity} ` : ""}(SKU: ${search.sku})\n\n`;
+  if (search.brand) {
+    const bulkOnly = BULK_ONLY_BRANDS.find((b) => b.name === search.brand);
+    const category = search.category ? ` — ${search.category}` : "";
+    return `Interested in: ${search.brand}${category}${bulkOnly ? " (bulk order only)" : ""}\n\n`;
+  }
+  return "";
+}
+
 function BulkOrders() {
-  const [form, setForm] = useState({
+  const search = Route.useSearch();
+  const formRef = useRef<HTMLDivElement>(null);
+
+  const [form, setForm] = useState(() => ({
     name: "",
     company: "",
     phone: "",
@@ -57,8 +81,8 @@ function BulkOrders() {
     pin: "",
     department: "",
     quantity: "",
-    message: "",
-  });
+    message: initialMessage(search),
+  }));
 
   const set =
     (k: keyof typeof form) =>
@@ -67,6 +91,16 @@ function BulkOrders() {
 
   const [saving, setSaving] = useState(false);
   const [sent, setSent] = useState(false);
+
+  const applyBrandChip = (brandName: string, category?: string) => {
+    const bulkOnly = BULK_ONLY_BRANDS.find((b) => b.name === brandName);
+    const line = `Interested in: ${brandName}${category ? ` — ${category}` : ""}${bulkOnly ? " (bulk order only)" : ""}\n\n`;
+    setForm((f) => ({
+      ...f,
+      message: f.message.startsWith("Interested in:") ? line : line + f.message,
+    }));
+    formRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+  };
 
   // Email and WhatsApp remain available as secondary routes, so the prefilled
   // message is still composed regardless of whether the enquiry was saved.
@@ -83,11 +117,11 @@ function BulkOrders() {
     form.message,
   ].join("\n");
 
-  const mailto = `mailto:${BULK_EMAIL}?subject=${encodeURIComponent(
+  const mailto = `mailto:${COMPANY.email}?subject=${encodeURIComponent(
     `Bulk order enquiry${form.company ? ` — ${form.company}` : ""}`,
   )}&body=${encodeURIComponent(enquiryBody)}`;
 
-  const whatsapp = `https://wa.me/${BULK_WHATSAPP}?text=${encodeURIComponent(
+  const whatsapp = `https://wa.me/${COMPANY.whatsapp}?text=${encodeURIComponent(
     `Bulk order enquiry\n\n${enquiryBody}`,
   )}`;
 
@@ -151,9 +185,9 @@ function BulkOrders() {
             Bulk and wholesale orders, shipped anywhere in India.
           </h1>
           <p className="mt-4 max-w-2xl text-sm text-foreground/80 sm:text-base">
-            Retail delivery from our Chandni Chowk store is currently limited to Delhi. Bulk orders
-            are not &mdash; tell us what you need and we will send a quotation with freight to your
-            pincode.
+            Retail delivery from our Gazipur, East Delhi headquarters is currently limited to Delhi.
+            Bulk orders are not &mdash; tell us what you need and we will send a quotation with
+            freight to your pincode.
           </p>
         </div>
       </section>
@@ -172,7 +206,80 @@ function BulkOrders() {
         </div>
       </section>
 
-      <section className="mx-auto max-w-3xl px-4 py-10">
+      <section className="border-b border-border bg-canvas">
+        <div className="mx-auto max-w-7xl px-4 py-10">
+          <h2 className="font-display text-xl font-bold text-ink-primary">
+            Bulk order only brands
+          </h2>
+          <p className="mt-1 text-sm text-ink-secondary">
+            These lines are distributed on a wholesale basis only — no retail SKUs or online
+            checkout, quotation by enquiry.
+          </p>
+
+          <div className="mt-5 grid gap-5 md:grid-cols-2">
+            {BULK_ONLY_BRANDS.map((brand) => (
+              <div
+                key={brand.slug}
+                className="rounded-[4px] border border-border-subtle bg-white p-5"
+              >
+                <div className="flex items-start justify-between gap-3">
+                  <div>
+                    <span className="inline-block rounded-[2px] bg-status-warning/15 px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wide text-status-warning">
+                      Bulk order only
+                    </span>
+                    <h3 className="mt-1.5 font-display text-lg font-bold text-ink-primary">
+                      {brand.name}
+                    </h3>
+                  </div>
+                </div>
+                <p className="mt-2 text-sm leading-relaxed text-ink-secondary">
+                  {brand.description}
+                </p>
+                <dl className="mt-3 grid grid-cols-3 gap-2 border-y border-border-subtle py-3 text-center">
+                  {brand.stats.map((s) => (
+                    <div key={s.label}>
+                      <dd className="price-num text-xs font-bold text-ink-primary">{s.value}</dd>
+                      <dt className="text-[10px] text-ink-muted">{s.label}</dt>
+                    </div>
+                  ))}
+                </dl>
+                <p className="mt-3 text-xs font-semibold uppercase tracking-wide text-ink-muted">
+                  Product lines
+                </p>
+                <div className="mt-1.5 flex flex-wrap gap-1.5">
+                  {brand.lines.map((line) => (
+                    <button
+                      key={line}
+                      type="button"
+                      onClick={() => applyBrandChip(brand.name, line)}
+                      className="rounded-[2px] border border-border-subtle bg-canvas px-2 py-1 text-xs font-medium text-ink-secondary hover:border-brand-primary hover:text-brand-primary"
+                    >
+                      {line}
+                    </button>
+                  ))}
+                </div>
+                {brand.accolade && (
+                  <p className="mt-3 text-xs italic text-ink-muted">{brand.accolade}</p>
+                )}
+                <button
+                  type="button"
+                  onClick={() => applyBrandChip(brand.name)}
+                  className="mt-4 w-full rounded-[2px] bg-brand-primary py-2 text-sm font-bold text-white hover:bg-brand-primary-hover"
+                >
+                  Request a quote for {brand.name}
+                </button>
+              </div>
+            ))}
+          </div>
+
+          <p className="mt-5 text-sm text-ink-secondary">
+            <strong className="text-ink-primary">Pigeon, Dubblin and Yera</strong> also take bulk
+            orders — use the same form below, or pick a department.
+          </p>
+        </div>
+      </section>
+
+      <section ref={formRef} className="mx-auto max-w-3xl px-4 py-10">
         <h2 className="font-display text-xl font-bold">Send us your requirement</h2>
         <p className="mt-1 text-sm text-muted-foreground">
           Fill this in and send it across &mdash; we will come back with a quotation. Name and phone
@@ -228,6 +335,11 @@ function BulkOrders() {
               {DEPARTMENTS.map((d) => (
                 <option key={d.slug} value={d.name}>
                   {d.name}
+                </option>
+              ))}
+              {BULK_ONLY_BRANDS.map((b) => (
+                <option key={b.slug} value={b.name}>
+                  {b.name}
                 </option>
               ))}
               <option value="Mixed / multiple categories">Mixed / multiple categories</option>
@@ -300,8 +412,8 @@ function BulkOrders() {
 
         <p className="mt-4 text-xs text-muted-foreground">
           Prefer to talk? Call{" "}
-          <a className="font-semibold text-gold underline" href={`tel:+${BULK_WHATSAPP}`}>
-            +91 11 4567 8900
+          <a className="font-semibold text-gold underline" href={`tel:${COMPANY.phoneE164}`}>
+            {COMPANY.phoneDisplay}
           </a>
           , Monday to Saturday, 10:00 AM to 8:00 PM.
         </p>

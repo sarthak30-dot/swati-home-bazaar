@@ -11,7 +11,12 @@ export const Route = createFileRoute("/admin/coupons")({
 });
 
 const schema = z.object({
-  code: z.string().trim().min(3).max(24).regex(/^[A-Z0-9]+$/, "Use A-Z and 0-9 only"),
+  code: z
+    .string()
+    .trim()
+    .min(3)
+    .max(24)
+    .regex(/^[A-Z0-9]+$/, "Use A-Z and 0-9 only"),
   type: z.enum(["percent", "flat"]),
   value: z.number().positive("Value must be greater than zero"),
   min_order_value: z.number().min(0),
@@ -62,7 +67,10 @@ function AdminCoupons() {
 
   return (
     <div className="space-y-6">
-      <form onSubmit={create} className="grid gap-3 rounded-2xl border border-border p-5 sm:grid-cols-5 sm:items-end">
+      <form
+        onSubmit={create}
+        className="grid gap-3 rounded-2xl border border-border p-5 sm:grid-cols-5 sm:items-end"
+      >
         <div className="sm:col-span-1">
           <label className="text-sm font-medium" htmlFor="code">
             Code
@@ -113,7 +121,10 @@ function AdminCoupons() {
             className="mt-1 w-full rounded-xl border border-border px-3 py-2.5 text-sm"
           />
         </div>
-        <button type="submit" className="rounded-xl bg-gold px-5 py-2.5 text-sm font-semibold text-white">
+        <button
+          type="submit"
+          className="rounded-xl bg-gold px-5 py-2.5 text-sm font-semibold text-white"
+        >
           Create coupon
         </button>
       </form>
@@ -148,7 +159,9 @@ function AdminCoupons() {
                     type="button"
                     onClick={() => toggle(c.id, !c.is_active)}
                     className={`rounded-lg px-3 py-1.5 text-xs font-semibold ${
-                      c.is_active ? "bg-success text-success-foreground" : "bg-muted text-muted-foreground"
+                      c.is_active
+                        ? "bg-success text-success-foreground"
+                        : "bg-muted text-muted-foreground"
                     }`}
                   >
                     {c.is_active ? "Active" : "Paused"}

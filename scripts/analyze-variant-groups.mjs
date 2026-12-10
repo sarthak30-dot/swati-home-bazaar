@@ -68,7 +68,9 @@ async function fetchActiveCatalog() {
       headers: { apikey: SUPABASE_KEY, Authorization: `Bearer ${SUPABASE_KEY}` },
     });
     if (!res.ok) {
-      throw new Error(`Supabase fetch failed: ${res.status} ${res.statusText} — ${await res.text()}`);
+      throw new Error(
+        `Supabase fetch failed: ${res.status} ${res.statusText} — ${await res.text()}`,
+      );
     }
     const page = await res.json();
     rows.push(...page);
@@ -164,8 +166,22 @@ function extractToken(productName, capacityOrSize, categorySlug) {
   if (capacityOrSize && BARE_NUMBER_RE.test(capacityOrSize.trim())) {
     const n = Number(capacityOrSize.trim());
     return isDimensionCategory
-      ? { raw: capacityOrSize.trim(), kind: "size", sortValue: n, unit: "mm", confidence: "inferred-category", source: "variant.capacity_or_size (bare number)" }
-      : { raw: capacityOrSize.trim(), kind: "volume", sortValue: n, unit: "ml", confidence: "inferred-category", source: "variant.capacity_or_size (bare number)" };
+      ? {
+          raw: capacityOrSize.trim(),
+          kind: "size",
+          sortValue: n,
+          unit: "mm",
+          confidence: "inferred-category",
+          source: "variant.capacity_or_size (bare number)",
+        }
+      : {
+          raw: capacityOrSize.trim(),
+          kind: "volume",
+          sortValue: n,
+          unit: "ml",
+          confidence: "inferred-category",
+          source: "variant.capacity_or_size (bare number)",
+        };
   }
 
   const trailing = TRAILING_BARE_NUMBER_RE.exec(productName ?? "");
@@ -192,7 +208,11 @@ function escapeRegex(s) {
 }
 
 function stripToken(name, token) {
-  if (!token || token.source === "variant.capacity_or_size" || token.source === "variant.capacity_or_size (bare number)") {
+  if (
+    !token ||
+    token.source === "variant.capacity_or_size" ||
+    token.source === "variant.capacity_or_size (bare number)"
+  ) {
     return name;
   }
   return name.replace(token.raw, " ");
@@ -254,7 +274,9 @@ function buildGroups(rows) {
   }
 
   for (const group of groups.values()) {
-    group.children.sort((a, b) => (a.token?.sortValue ?? Infinity) - (b.token?.sortValue ?? Infinity));
+    group.children.sort(
+      (a, b) => (a.token?.sortValue ?? Infinity) - (b.token?.sortValue ?? Infinity),
+    );
     group.variantCount = group.children.length;
     group.priceRange = {
       min: Math.min(...group.children.map((c) => c.sellingPrice)),
@@ -309,7 +331,8 @@ async function main() {
 
   const multiVariantGroups = groups.filter((g) => g.variantCount > 1);
   const singleVariantGroups = groups.filter((g) => g.variantCount === 1);
-  const unparsedSkus = rows.length - groups.reduce((n, g) => n + g.children.filter((c) => c.token).length, 0);
+  const unparsedSkus =
+    rows.length - groups.reduce((n, g) => n + g.children.filter((c) => c.token).length, 0);
   const unresolvedCollisions = groups.flatMap((g) => g.collisions.filter((c) => c.needsReview));
 
   const report = {
@@ -332,14 +355,19 @@ async function main() {
   };
 
   mkdirSync(join(ROOT, "reports"), { recursive: true });
-  writeFileSync(join(ROOT, "reports", "variant-groups-preview.json"), JSON.stringify(report, null, 2));
+  writeFileSync(
+    join(ROOT, "reports", "variant-groups-preview.json"),
+    JSON.stringify(report, null, 2),
+  );
 
   console.log(`Total raw SKUs (active):     ${rows.length}`);
   console.log(`Total grouped ProductGroups: ${groups.length}`);
   console.log(`  multi-variant groups:      ${multiVariantGroups.length}`);
   console.log(`  single-variant groups:     ${singleVariantGroups.length}`);
   console.log(`Unparsed capacity/size:      ${unparsedSkus} SKU(s)`);
-  console.log(`Unresolved collisions:       ${unresolvedCollisions.length} (same size, no color to tell children apart)`);
+  console.log(
+    `Unresolved collisions:       ${unresolvedCollisions.length} (same size, no color to tell children apart)`,
+  );
   console.log();
   console.log("Top 20 grouped families:");
   for (const g of groups.slice(0, 20)) {

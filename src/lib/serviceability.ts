@@ -25,7 +25,7 @@ export type Serviceability =
  * used on first paint before the async fetch resolves.
  */
 export const SERVICEABLE_PINS: string[] = [
-  "110006", // Chandni Chowk — warehouse
+  "110096", // Gazipur, East Delhi — warehouse
 ];
 
 /** Fetch live serviceable PINs from the database. Falls back silently on error. */
@@ -33,9 +33,7 @@ export async function fetchServiceablePins(): Promise<string[]> {
   try {
     // Lazy import so SSR and non-Supabase contexts are not affected.
     const { supabase } = await import("@/integrations/supabase/client");
-    const { data, error } = await supabase
-      .from("serviceable_pins")
-      .select("pin");
+    const { data, error } = await supabase.from("serviceable_pins").select("pin");
     if (error) return SERVICEABLE_PINS;
     return (data ?? []).map((r: { pin: string }) => r.pin);
   } catch {
@@ -60,7 +58,10 @@ export function isWellFormedPin(raw: string): boolean {
  * This is accurate to what ops can actually fulfil today; it will under-serve
  * nearby customers until `SERVICEABLE_PINS` is filled in with the real list.
  */
-export function checkServiceability(raw: string, pins: string[] = SERVICEABLE_PINS): Serviceability {
+export function checkServiceability(
+  raw: string,
+  pins: string[] = SERVICEABLE_PINS,
+): Serviceability {
   const pin = raw.trim();
 
   if (!isWellFormedPin(pin)) {

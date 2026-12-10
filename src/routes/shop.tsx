@@ -1,4 +1,4 @@
-import { createFileRoute, useNavigate } from "@tanstack/react-router";
+import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { useMemo } from "react";
 import { fetchCategories, fetchProductGroups } from "@/lib/catalog";
@@ -21,6 +21,7 @@ import {
   type SortId,
 } from "@/lib/shop-facets";
 import { RAIL_DEPARTMENTS, type RailDepartmentSlug } from "@/lib/rail-departments";
+import { matchBulkOnlyBrands } from "@/lib/company-profile";
 import { ShopFilterSidebar, type ActivePill } from "@/components/store/ShopFilterSidebar";
 import { ShopSortBar } from "@/components/store/ShopSortBar";
 import { ProductGroupGrid } from "@/components/store/ProductGroupGrid";
@@ -195,6 +196,7 @@ function Shop() {
 
   const activeCount = activeFilterCount(filters);
   const totalVariants = sorted.reduce((n, g) => n + g.variants.length, 0);
+  const bulkOnlyMatches = matchBulkOnlyBrands(search.q ?? "");
 
   const selectedBrandNames = filters.brands
     .map((b) => BRAND_OPTIONS.find((o) => o.slug === b)?.name)
@@ -260,6 +262,29 @@ function Shop() {
               className="mt-1 border-t border-[#E0E0E0]"
             />
           </div>
+
+          {bulkOnlyMatches.length > 0 && (
+            <div className="mt-3 grid gap-3 sm:grid-cols-2">
+              {bulkOnlyMatches.map((brand) => (
+                <Link
+                  key={brand.slug}
+                  to="/bulk-orders"
+                  search={{ brand: brand.name }}
+                  className="rounded-[4px] border border-border-subtle bg-white p-4 hover:border-brand-primary"
+                >
+                  <span className="inline-block rounded-[2px] bg-status-warning/15 px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wide text-status-warning">
+                    Bulk order only
+                  </span>
+                  <p className="mt-1.5 font-display text-base font-bold text-ink-primary">
+                    {brand.name}
+                  </p>
+                  <p className="mt-1 text-xs text-ink-secondary">
+                    No retail SKUs — wholesale enquiry only. Tap to send your requirement.
+                  </p>
+                </Link>
+              ))}
+            </div>
+          )}
 
           <ProductGroupGrid
             groups={sorted}

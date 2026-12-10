@@ -37,8 +37,7 @@ export function PinCheck({ className }: { className?: string }) {
       setPin(existing);
       setResult(checkServiceability(existing, livePins));
     }
-  // Re-check when live pins load so saved result reflects current DB state.
-  // eslint-disable-next-line react-hooks/exhaustive-deps
+    // Re-check when live pins load so saved result reflects current DB state.
   }, [livePins]);
 
   // Close on outside click — the panel overlays page content while open.
