@@ -9,7 +9,13 @@ import { supabase } from "@/integrations/supabase/client";
 const BULK_EMAIL = "care@swatienterprises.in";
 const BULK_WHATSAPP = "911145678900";
 
+type BulkOrdersSearch = { sku?: string | undefined; capacity?: string | undefined };
+
 export const Route = createFileRoute("/bulk-orders")({
+  validateSearch: (search: Record<string, unknown>): BulkOrdersSearch => ({
+    sku: search["sku"] ? String(search["sku"]) : undefined,
+    capacity: search["capacity"] ? String(search["capacity"]) : undefined,
+  }),
   head: () => ({
     meta: [
       { title: "Bulk & wholesale orders, shipped pan-India — Swati Enterprises" },
@@ -48,7 +54,9 @@ const AUDIENCES = [
 ];
 
 function BulkOrders() {
-  const [form, setForm] = useState({
+  const { sku, capacity } = Route.useSearch();
+
+  const [form, setForm] = useState(() => ({
     name: "",
     company: "",
     phone: "",
@@ -57,8 +65,8 @@ function BulkOrders() {
     pin: "",
     department: "",
     quantity: "",
-    message: "",
-  });
+    message: sku ? `Product: ${capacity ? `${capacity} ` : ""}(SKU: ${sku})\n\n` : "",
+  }));
 
   const set =
     (k: keyof typeof form) =>
