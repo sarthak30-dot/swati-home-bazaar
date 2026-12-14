@@ -421,10 +421,7 @@ function ProductPage() {
                 <span aria-hidden="true" className="h-2 w-2 shrink-0 rounded-full bg-[#388E3C]" />
                 <p className="text-sm text-ink-secondary">{activeVariant.inventory.dispatchNote}</p>
               </div>
-              <Badge
-                variant="outline"
-                className="mt-2 border-border-subtle text-[11px] font-medium text-ink-secondary"
-              >
+              <Badge variant="tag" className="mt-2 text-[11px]">
                 100% Genuine {group.brand} Product
               </Badge>
 

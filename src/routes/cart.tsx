@@ -198,10 +198,7 @@ function CartLineCard({
         </Link>
         <div className="mt-1 flex items-center gap-1.5">
           {capacityLabel && (
-            <Badge
-              variant="outline"
-              className="border-border-subtle px-1.5 py-0 text-[10px] font-medium text-ink-secondary"
-            >
+            <Badge variant="tag" className="px-1.5 py-0 text-[10px]">
               {capacityLabel}
             </Badge>
           )}
