@@ -1,16 +1,22 @@
 import { useState } from "react";
 import { Link } from "@tanstack/react-router";
-import { Heart, Menu, ShoppingCart, Star, User, X, Package } from "lucide-react";
+import { ChevronDown, Heart, Menu, PackageSearch, ShoppingCart, Star, User, X, Package } from "lucide-react";
 import { useAuth } from "@/hooks/useAuth";
 import { useCart } from "@/hooks/useCart";
 import { DEPARTMENTS } from "@/lib/departments";
 import { HeaderSearch } from "@/components/layout/HeaderSearch";
 import { COMPANY } from "@/lib/company-profile";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
 
 const BRAND_LINKS = [
-  { slug: "pigeon", name: "Pigeon" },
-  { slug: "dubblin", name: "Dubblin" },
-  { slug: "yera", name: "Yera" },
+  { slug: "pigeon", name: "Pigeon", navLabel: "Pigeon Cookware" },
+  { slug: "yera", name: "Yera", navLabel: "Yera Glassware" },
+  { slug: "dubblin", name: "Dubblin", navLabel: "Dubblin Flasks" },
 ];
 
 export function Header() {
@@ -38,7 +44,7 @@ export function Header() {
             type="button"
             aria-label="Menu"
             aria-expanded={menuOpen}
-            className="-ml-2 grid h-11 w-11 shrink-0 place-items-center rounded-lg text-ink-primary hover:bg-canvas lg:hidden"
+            className="-ml-2 grid h-11 w-11 shrink-0 place-items-center rounded-lg text-ink-primary hover:bg-canvas xl:hidden"
             onClick={() => setMenuOpen((v) => !v)}
           >
             {menuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
@@ -61,30 +67,72 @@ export function Header() {
             </span>
           </Link>
 
-          <HeaderSearch className="hidden min-w-0 flex-1 md:block" />
+          <nav
+            aria-label="Categories and brands"
+            className="hidden shrink-0 items-center gap-1 xl:flex"
+          >
+            <DropdownMenu>
+              <DropdownMenuTrigger className="flex items-center gap-1 whitespace-nowrap rounded-lg px-3 py-2 text-sm font-semibold text-ink-primary hover:bg-canvas focus:outline-none">
+                Categories
+                <ChevronDown className="h-3.5 w-3.5" aria-hidden="true" />
+              </DropdownMenuTrigger>
+              <DropdownMenuContent align="start" className="w-56">
+                {DEPARTMENTS.map((d) => (
+                  <DropdownMenuItem key={d.slug} asChild>
+                    <Link to="/department/$slug" params={{ slug: d.slug }}>
+                      {d.name}
+                    </Link>
+                  </DropdownMenuItem>
+                ))}
+                <DropdownMenuItem asChild>
+                  <Link to="/shop">All products</Link>
+                </DropdownMenuItem>
+              </DropdownMenuContent>
+            </DropdownMenu>
+            {BRAND_LINKS.map((b) => (
+              <Link
+                key={b.slug}
+                to="/brand/$slug"
+                params={{ slug: b.slug }}
+                className="whitespace-nowrap rounded-lg px-3 py-2 text-sm font-semibold text-ink-primary hover:bg-canvas"
+              >
+                {b.navLabel}
+              </Link>
+            ))}
+          </nav>
+
+          <HeaderSearch className="hidden min-w-[140px] flex-1 md:block" />
 
           <nav
             aria-label="Shop and account"
-            className="ml-auto flex shrink-0 items-center gap-1 md:gap-3"
+            className="ml-auto flex shrink-0 items-center gap-1 md:gap-2"
           >
-            <Link
-              to="/shop"
-              className="hidden whitespace-nowrap rounded-lg px-3 py-2 text-sm font-semibold text-ink-primary hover:bg-canvas lg:block"
-            >
-              Shop all
-            </Link>
             <Link
               to="/bulk-orders"
               className="hidden items-center gap-1 whitespace-nowrap rounded-lg px-3 py-2 text-sm font-semibold text-ink-primary hover:bg-canvas lg:flex"
             >
               <Package className="h-4 w-4" aria-hidden="true" />
-              Bulk orders
+              Bulk Quote
             </Link>
             <Link
               to="/about"
-              className="hidden whitespace-nowrap rounded-lg px-3 py-2 text-sm font-semibold text-ink-primary hover:bg-canvas lg:block"
+              className="hidden whitespace-nowrap rounded-lg px-3 py-2 text-sm font-semibold text-ink-primary hover:bg-canvas 2xl:block"
             >
               About Us
+            </Link>
+            <Link
+              to="/contact"
+              className="hidden whitespace-nowrap rounded-lg px-3 py-2 text-sm font-semibold text-ink-primary hover:bg-canvas 2xl:block"
+            >
+              Contact
+            </Link>
+            <Link
+              to="/account/orders"
+              aria-label="Track order"
+              className="hidden items-center gap-1 whitespace-nowrap rounded-lg px-2 py-2 text-sm font-semibold text-ink-primary hover:bg-canvas lg:flex xl:px-3"
+            >
+              <PackageSearch className="h-4 w-4 shrink-0" aria-hidden="true" />
+              <span className="hidden xl:inline">Track Order</span>
             </Link>
             {isAdmin && (
               <Link
@@ -131,7 +179,7 @@ export function Header() {
       </div>
 
       {menuOpen && (
-        <div className="space-y-3 border-t border-border-subtle bg-surface px-4 py-4 text-ink-primary lg:hidden">
+        <div className="space-y-3 border-t border-border-subtle bg-surface px-4 py-4 text-ink-primary xl:hidden">
           <div className="grid gap-2 text-sm font-medium">
             <p className="pt-1 text-[11px] font-semibold uppercase tracking-wide text-ink-muted">
               Shop by category
@@ -173,6 +221,9 @@ export function Header() {
               className="font-semibold text-brand-primary"
             >
               Bulk orders (pan-India)
+            </Link>
+            <Link to="/account/orders" onClick={() => setMenuOpen(false)}>
+              Track Order
             </Link>
             <Link to="/account/wishlist" onClick={() => setMenuOpen(false)}>
               Wishlist

@@ -107,7 +107,7 @@ export function HeaderSearch({
           aria-label="Search products"
           autoComplete="off"
           className={cn(
-            "h-9 w-full rounded-button bg-surface pl-9 pr-3 text-sm text-ink-primary placeholder:text-ink-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-primary md:h-10",
+            "h-9 w-full rounded-pill border border-border-subtle bg-surface pl-9 pr-3 text-sm text-ink-primary placeholder:text-ink-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-primary md:h-10",
             inputClassName,
           )}
         />
