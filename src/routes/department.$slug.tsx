@@ -1,7 +1,7 @@
 import { createFileRoute, Link, notFound, useNavigate } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { useMemo } from "react";
-import { fetchCategories, fetchProductGroups } from "@/lib/catalog";
+import { fetchCategories, fetchProductGroups, filterListableGroups } from "@/lib/catalog";
 import { departmentBySlug } from "@/lib/departments";
 import {
   BRAND_OPTIONS,
@@ -117,7 +117,10 @@ function DepartmentPage() {
   // the page's scope, so it never shows as a removable pill or a sidebar
   // section (ShopFilterSidebar's showDepartment={false} below).
   const scopedGroups = useMemo(
-    () => (productGroups ?? []).filter((g) => dept.categorySlugs.includes(g.category)),
+    () =>
+      filterListableGroups(productGroups ?? []).filter((g) =>
+        dept.categorySlugs.includes(g.category),
+      ),
     [productGroups, dept],
   );
 

@@ -2,7 +2,12 @@ import { useEffect, useId, useState } from "react";
 import { useNavigate } from "@tanstack/react-router";
 import { Search } from "lucide-react";
 import { useQuery } from "@tanstack/react-query";
-import { fetchProductGroups, searchProductGroups, type ProductGroup } from "@/lib/catalog";
+import {
+  fetchProductGroups,
+  filterListableGroups,
+  searchProductGroups,
+  type ProductGroup,
+} from "@/lib/catalog";
 import { ProductImage } from "@/components/store/ProductImage";
 import { PriceBlock } from "@/components/store/PriceBlock";
 import { cn } from "@/lib/utils";
@@ -41,7 +46,10 @@ export function HeaderSearch({
     return () => clearTimeout(id);
   }, [term]);
 
-  const results = debounced.trim() && groups ? searchProductGroups(groups, debounced, 6) : [];
+  const results =
+    debounced.trim() && groups
+      ? searchProductGroups(filterListableGroups(groups), debounced, 6)
+      : [];
   const bulkOnlyMatches = matchBulkOnlyBrands(debounced);
 
   const goToGroup = (group: ProductGroup) => {
@@ -107,7 +115,7 @@ export function HeaderSearch({
           aria-label="Search products"
           autoComplete="off"
           className={cn(
-            "h-9 w-full rounded-button bg-surface pl-9 pr-3 text-sm text-ink-primary placeholder:text-ink-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-primary md:h-10",
+            "h-9 w-full rounded-pill border border-border-subtle bg-surface pl-9 pr-3 text-sm text-ink-primary placeholder:text-ink-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-primary md:h-10",
             inputClassName,
           )}
         />

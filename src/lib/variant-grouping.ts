@@ -250,19 +250,24 @@ function inventoryFor(
 
 function buildSpecs(
   row: CatalogVariant,
-  variantCode: string | null,
   capacityLabel: string | undefined,
   sizeLabel: string | undefined,
 ): Record<string, string> {
   const raw = row.specifications ?? {};
   const specs: Record<string, string> = {};
   for (const [k, v] of Object.entries(raw)) {
-    if (k === "features" || Array.isArray(v)) continue;
+    // "section" is Yera's internal catalogue-section taxonomy (e.g.
+    // "TUMBLERS — Classic"), which just restates "series" plus the category
+    // already shown in the PDP's breadcrumb — dropped here so the spec table
+    // doesn't show two overlapping rows for the same thing.
+    if (k === "features" || k === "section" || Array.isArray(v)) continue;
     specs[k] = String(v);
   }
   if (capacityLabel) specs["Capacity"] = capacityLabel;
   if (sizeLabel) specs["Dimensions"] = sizeLabel;
-  if (variantCode) specs["Model Code"] = variantCode;
+  // No "Model Code" row here: variant_code and sku_id are the same value in
+  // this catalogue, and the PDP already renders it once as "Model / SKU"
+  // (src/routes/product.$slug.tsx) — adding it here just duplicated the row.
   return specs;
 }
 
@@ -313,7 +318,7 @@ function toProductVariant(
     },
     ...(row.rating != null ? { rating: row.rating } : {}),
     ...(row.rating_count > 0 ? { ratingCount: row.rating_count } : {}),
-    specs: buildSpecs(row, row.variant_code, capacityLabel, sizeLabel),
+    specs: buildSpecs(row, capacityLabel, sizeLabel),
   };
 }
 

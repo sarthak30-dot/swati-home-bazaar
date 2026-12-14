@@ -1,7 +1,7 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { useMemo } from "react";
-import { fetchCategories, fetchProductGroups } from "@/lib/catalog";
+import { fetchCategories, fetchProductGroups, filterListableGroups } from "@/lib/catalog";
 import {
   BRAND_OPTIONS,
   CAPACITY_BANDS,
@@ -113,7 +113,7 @@ function Shop() {
     queryKey: ["product-groups"],
     queryFn: fetchProductGroups,
   });
-  const allGroups = useMemo(() => productGroups ?? [], [productGroups]);
+  const allGroups = useMemo(() => filterListableGroups(productGroups ?? []), [productGroups]);
 
   const filtered = useMemo(() => filterGroups(allGroups, filters), [allGroups, filters]);
   const sorted = useMemo(

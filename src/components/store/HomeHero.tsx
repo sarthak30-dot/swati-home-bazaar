@@ -1,9 +1,8 @@
+import { useEffect, useRef } from "react";
 import { Link } from "@tanstack/react-router";
 import { Star, CheckCircle2 } from "lucide-react";
 import type { ProductGroup } from "@/lib/catalog";
 import { ProductImage, brandClass } from "@/components/store/ProductImage";
-import { BrandPill } from "@/components/store/BrandPill";
-import { rupees } from "@/lib/format";
 
 const TRUST_ITEMS = [
   "100% Genuine Products",
@@ -22,9 +21,20 @@ function defaultVariant(group: ProductGroup) {
 }
 
 const SLOT_STYLE: Record<HeroPick["slot"], string> = {
-  upper: "left-0 top-0 z-10 w-36 animate-float sm:w-40",
-  center: "left-1/2 top-1/3 z-20 w-44 -translate-x-1/2 animate-float sm:w-52",
-  lower: "bottom-0 right-0 z-30 w-32 animate-float sm:w-36",
+  upper: "left-0 top-0 z-10 w-32 sm:w-40",
+  center: "left-1/2 top-1/3 z-20 w-40 sm:w-52",
+  lower: "bottom-0 right-0 z-30 w-28 sm:w-36",
+};
+
+// Each slot's static transform, composed with the pointer-parallax
+// translate (set via --hero-parallax) as a second transform function —
+// the center slot needs its -50% recentring to survive the composition,
+// which a Tailwind `-translate-x-1/2` utility can't do once this element
+// also carries an inline `transform`.
+const SLOT_BASE_TRANSFORM: Record<HeroPick["slot"], string> = {
+  upper: "",
+  center: "translateX(-50%) ",
+  lower: "",
 };
 
 const SLOT_DELAY: Record<HeroPick["slot"], string> = {
@@ -39,64 +49,90 @@ const SLOT_DURATION: Record<HeroPick["slot"], string> = {
   lower: "6.5s",
 };
 
-/** One floating product tile in the hero's orbit — real catalogue data only. */
+/** Desktop-only pointer depth: upper/center/lower track the cursor at
+ *  increasing offsets so the trio reads as floating at different heights.
+ *  `data-depth` is consumed by the parallax effect below. */
+const SLOT_DEPTH: Record<HeroPick["slot"], number> = {
+  upper: 6,
+  center: 12,
+  lower: 18,
+};
+
+/** One floating product tile in the hero's orbit — image only, no name,
+ *  price or rating on the tile itself.
+ *
+ *  Two layers: the outer div carries the slot position and the pointer-
+ *  parallax translate (set imperatively via --hero-parallax, see the effect
+ *  in HomeHero below); the inner Link carries the `animate-float` bob.
+ *  They can't share one element because a CSS animation's `transform`
+ *  overrides any inline `transform` on the same property every frame. */
 function HeroProductCard({ pick }: { pick: HeroPick }) {
   const variant = defaultVariant(pick.group);
-  const hasDiscount =
-    variant.pricing.discountPercent > 0 && variant.pricing.mrp > variant.pricing.sellingPrice;
 
+  return (
+    <div
+      data-depth={SLOT_DEPTH[pick.slot]}
+      className={`hero-parallax-card absolute transition-transform ${SLOT_STYLE[pick.slot]}`}
+      style={{
+        transform: `${SLOT_BASE_TRANSFORM[pick.slot]}var(--hero-parallax, translate3d(0,0,0))`,
+      }}
+    >
+      <Link
+        to="/product/$slug"
+        params={{ slug: pick.group.slug }}
+        search={{ variant: variant.sku }}
+        aria-label={pick.group.baseName}
+        className="animate-float block overflow-hidden rounded-card border border-border-subtle bg-surface-card p-2 shadow-xl transition-transform hover:-translate-y-1"
+        style={{
+          animationDelay: SLOT_DELAY[pick.slot],
+          animationDuration: SLOT_DURATION[pick.slot],
+        }}
+      >
+        <div className="flex aspect-square w-full items-center justify-center overflow-hidden rounded-media bg-surface-media p-2">
+          <ProductImage
+            name={pick.group.baseName}
+            brandSlug={pick.group.brand.toLowerCase()}
+            imageUrl={variant.media.primaryImage}
+            {...(variant.capacity !== undefined ? { capacity: variant.capacity } : {})}
+            className="h-full max-h-full w-full max-w-full object-contain"
+          />
+        </div>
+      </Link>
+    </div>
+  );
+}
+
+/** Mobile/tablet (< lg): same three tiles, laid out in a plain responsive
+ *  row instead of absolute floating slots, so nothing clips on narrow
+ *  screens. */
+function HeroMobileTile({ pick }: { pick: HeroPick }) {
+  const variant = defaultVariant(pick.group);
   return (
     <Link
       to="/product/$slug"
       params={{ slug: pick.group.slug }}
       search={{ variant: variant.sku }}
-      className={`absolute rounded-card border border-border-subtle bg-surface-card p-3 shadow-xl transition-transform hover:-translate-y-1 ${SLOT_STYLE[pick.slot]}`}
-      style={
-        {
-          "--tilt": "0deg",
-          animationDelay: SLOT_DELAY[pick.slot],
-          animationDuration: SLOT_DURATION[pick.slot],
-        } as React.CSSProperties
-      }
+      aria-label={pick.group.baseName}
+      className="flex aspect-square w-full items-center justify-center rounded-media border border-border-subtle bg-surface-media p-2"
     >
-      <div className="aspect-square overflow-hidden rounded-media bg-surface-media">
-        <ProductImage
-          name={pick.group.baseName}
-          brandSlug={pick.group.brand.toLowerCase()}
-          imageUrl={variant.media.primaryImage}
-          {...(variant.capacity !== undefined ? { capacity: variant.capacity } : {})}
-        />
-      </div>
-      <BrandPill brand={pick.group.brand} className="mt-2" />
-      <p className="line-clamp-1 text-xs font-semibold text-ink-primary">{pick.group.baseName}</p>
-      {variant.rating != null && (
-        <p className="mt-0.5 flex items-center gap-1 text-[11px] text-ink-muted">
-          <Star className="h-3 w-3 fill-action-primary text-action-primary" />
-          {variant.rating.toFixed(1)}
-          {variant.ratingCount ? ` (${variant.ratingCount.toLocaleString("en-IN")} reviews)` : null}
-        </p>
-      )}
-      <p className="price-num mt-1 flex items-baseline gap-1.5">
-        <span className="text-sm font-bold text-ink-primary">
-          {rupees(variant.pricing.sellingPrice)}
-        </span>
-        {hasDiscount && (
-          <span className="rounded bg-action-primary/10 px-1 text-[10px] font-bold text-action-primary">
-            {variant.pricing.discountPercent}% OFF
-          </span>
-        )}
-      </p>
+      <ProductImage
+        name={pick.group.baseName}
+        brandSlug={pick.group.brand.toLowerCase()}
+        imageUrl={variant.media.primaryImage}
+        {...(variant.capacity !== undefined ? { capacity: variant.capacity } : {})}
+        className="max-h-full max-w-full w-auto h-auto object-contain"
+      />
     </Link>
   );
 }
 
 /**
- * Split hero: copy + trust signals on the left, three real floating product
- * cards orbiting over a slowly rotating ring motif on the right.
+ * Split hero: copy + trust signals on the left, three real product photos
+ * floating over a slowly rotating ring motif on the right (desktop), or a
+ * plain 3-up row (mobile/tablet) — no name, price or rating on the tiles.
  *
  * Picks are the best-rated, photographed product from each brand shelf
- * (already curated by `curateGroupsForShelf`) — no invented prices, ratings
- * or review counts, unlike a generic mock.
+ * (already curated by `curateGroupsForShelf`).
  */
 export function HomeHero({
   pigeon,
@@ -117,6 +153,46 @@ export function HomeHero({
     ...(dubblin ? [{ group: dubblin, slot: "lower" as const }] : []),
   ];
 
+  const orbitRef = useRef<HTMLDivElement>(null);
+
+  // Desktop-only pointer parallax: nudges each floating card by its
+  // data-depth (6/12/18px) toward the cursor. Skipped entirely for touch
+  // pointers and for prefers-reduced-motion.
+  useEffect(() => {
+    const container = orbitRef.current;
+    if (!container) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+
+    const cards = Array.from(
+      container.querySelectorAll<HTMLElement>(".hero-parallax-card"),
+    );
+
+    function handleMove(e: PointerEvent) {
+      const rect = container!.getBoundingClientRect();
+      const relX = (e.clientX - rect.left) / rect.width - 0.5;
+      const relY = (e.clientY - rect.top) / rect.height - 0.5;
+      for (const card of cards) {
+        const depth = Number(card.dataset["depth"] ?? 0);
+        card.style.setProperty(
+          "--hero-parallax",
+          `translate3d(${(relX * depth).toFixed(1)}px, ${(relY * depth).toFixed(1)}px, 0)`,
+        );
+      }
+    }
+
+    function reset() {
+      for (const card of cards) card.style.setProperty("--hero-parallax", "translate3d(0,0,0)");
+    }
+
+    container.addEventListener("pointermove", handleMove);
+    container.addEventListener("pointerleave", reset);
+    return () => {
+      container.removeEventListener("pointermove", handleMove);
+      container.removeEventListener("pointerleave", reset);
+    };
+  }, []);
+
   return (
     <section className="relative overflow-hidden border-b border-border-subtle bg-surface-canvas">
       <div className="mx-auto grid max-w-7xl items-center gap-10 px-4 py-10 lg:grid-cols-12 lg:py-16">
@@ -130,7 +206,7 @@ export function HomeHero({
               className="h-3.5 w-3.5 fill-action-primary text-action-primary"
               aria-hidden="true"
             />
-            Authorised Distributor
+            Authorised Pan-India Distributor
           </span>
 
           <h1
@@ -175,7 +251,7 @@ export function HomeHero({
               to="/shop"
               className="rounded-button bg-action-primary px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-action-primary/25 transition hover:-translate-y-0.5 hover:bg-action-primary-hover"
             >
-              Shop all products
+              Shop all products →
             </Link>
             <Link
               to="/bulk-orders"
@@ -198,36 +274,55 @@ export function HomeHero({
           </ul>
         </div>
 
-        {/* ---- orbit ---- */}
-        <div
-          className="animate-rise relative min-h-[320px] lg:col-span-7 lg:min-h-[440px]"
-          style={{ animationDelay: "0.3s" }}
-        >
-          <svg
-            aria-hidden="true"
-            viewBox="0 0 400 400"
-            className="animate-orbit absolute left-1/2 top-1/2 h-[26rem] w-[26rem] -translate-x-1/2 -translate-y-1/2 text-border-subtle sm:h-[32rem] sm:w-[32rem]"
-          >
-            <circle cx="200" cy="200" r="190" stroke="currentColor" strokeWidth="1" fill="none" />
-            <circle cx="200" cy="200" r="150" stroke="currentColor" strokeWidth="1" fill="none" />
-            <circle cx="200" cy="200" r="110" stroke="currentColor" strokeWidth="1" fill="none" />
-            <path
-              d="M200 10 A190 190 0 0 1 390 200"
-              stroke="var(--cta-cart)"
-              strokeOpacity="0.45"
-              strokeWidth="2"
-              fill="none"
-            />
-          </svg>
+        {/* ---- right column: orbit (lg+) / plain 3-up row (mobile) ---- */}
+        {picks.length > 0 ? (
+          <>
+            {/* Mobile & tablet: no absolute positioning, no orbit rings — a
+                clean 3-up row so no PNG is ever cropped on a narrow screen. */}
+            <div className="grid grid-cols-3 gap-2.5 lg:hidden">
+              {picks.map((pick) => (
+                <HeroMobileTile key={pick.group.groupId} pick={pick} />
+              ))}
+            </div>
 
-          {picks.length > 0 ? (
-            picks.map((pick) => <HeroProductCard key={pick.group.groupId} pick={pick} />)
-          ) : (
+            {/* Desktop: orbital rings + 3D floating trio with pointer parallax. */}
             <div
-              className={`${brandClass("")} absolute left-1/2 top-1/2 h-40 w-40 -translate-x-1/2 -translate-y-1/2 rounded-card border border-border-subtle bg-surface-card`}
-            />
-          )}
-        </div>
+              ref={orbitRef}
+              className="animate-rise relative hidden min-h-[440px] lg:col-span-7 lg:block"
+              style={{ animationDelay: "0.3s" }}
+            >
+              <svg
+                aria-hidden="true"
+                viewBox="0 0 400 400"
+                className="animate-orbit pointer-events-none absolute left-1/2 top-1/2 h-[32rem] w-[32rem] -translate-x-1/2 -translate-y-1/2 text-border-subtle"
+              >
+                <circle cx="200" cy="200" r="190" stroke="currentColor" strokeWidth="1" fill="none" />
+                <circle cx="200" cy="200" r="150" stroke="currentColor" strokeWidth="1" fill="none" />
+                <circle cx="200" cy="200" r="110" stroke="currentColor" strokeWidth="1" fill="none" />
+                <path
+                  d="M200 10 A190 190 0 0 1 390 200"
+                  stroke="var(--cta-cart)"
+                  strokeOpacity="0.45"
+                  strokeWidth="2"
+                  fill="none"
+                />
+                <circle cx="200" cy="10" r="4" fill="var(--cta-cart)" fillOpacity="0.6" />
+                <circle cx="390" cy="200" r="4" fill="var(--cta-cart)" fillOpacity="0.6" />
+                <circle cx="200" cy="390" r="4" fill="var(--cta-cart)" fillOpacity="0.35" />
+              </svg>
+
+              {picks.map((pick) => (
+                <HeroProductCard key={pick.group.groupId} pick={pick} />
+              ))}
+            </div>
+          </>
+        ) : (
+          <div
+            className={`${brandClass("")} relative hidden min-h-[320px] lg:col-span-7 lg:block`}
+          >
+            <div className="absolute left-1/2 top-1/2 h-40 w-40 -translate-x-1/2 -translate-y-1/2 rounded-card border border-border-subtle bg-surface-card" />
+          </div>
+        )}
       </div>
     </section>
   );

@@ -97,6 +97,29 @@ export type ProductGroup = {
   variants: ProductVariant[];
 };
 
+/**
+ * True when at least one variant in the group resolves to a real product
+ * photo (not the brand-tinted name-tile placeholder). Used to keep the
+ * catalogue JSON/TS data intact (nothing is deleted) while excluding
+ * unphotographed products from customer-facing listings, counts and search —
+ * see `filterListableGroups` below for where this actually gets applied.
+ */
+export function hasValidProductImage(group: ProductGroup): boolean {
+  return group.variants.some((v) => v.media.hasVerifiedImage);
+}
+
+/**
+ * Listing-surface guard: homepage, /shop grid (and its facet counts),
+ * /department and /brand pages, and header search all read through this
+ * before rendering, so an unphotographed product never shows a broken/
+ * placeholder block on any of them. Product detail pages, cart and
+ * wishlist deliberately do NOT filter through this — a product already in
+ * someone's cart must still resolve.
+ */
+export function filterListableGroups(groups: ProductGroup[]): ProductGroup[] {
+  return groups.filter(hasValidProductImage);
+}
+
 export type Review = {
   id: string;
   customer_id: string;
