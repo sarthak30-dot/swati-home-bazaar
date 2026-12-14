@@ -218,13 +218,10 @@ function BulkOrders() {
 
           <div className="mt-5 grid gap-5 md:grid-cols-2">
             {BULK_ONLY_BRANDS.map((brand) => (
-              <div
-                key={brand.slug}
-                className="rounded-[4px] border border-border-subtle bg-white p-5"
-              >
+              <div key={brand.slug} className="rounded-xl border border-border-subtle bg-white p-5">
                 <div className="flex items-start justify-between gap-3">
                   <div>
-                    <span className="inline-block rounded-[2px] bg-status-warning/15 px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wide text-status-warning">
+                    <span className="inline-block rounded-button bg-status-warning/15 px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wide text-status-warning">
                       Bulk order only
                     </span>
                     <h3 className="mt-1.5 font-display text-lg font-bold text-ink-primary">
@@ -252,7 +249,7 @@ function BulkOrders() {
                       key={line}
                       type="button"
                       onClick={() => applyBrandChip(brand.name, line)}
-                      className="rounded-[2px] border border-border-subtle bg-canvas px-2 py-1 text-xs font-medium text-ink-secondary hover:border-brand-primary hover:text-brand-primary"
+                      className="rounded-button border border-border-subtle bg-canvas px-2 py-1 text-xs font-medium text-ink-secondary hover:border-brand-primary hover:text-brand-primary"
                     >
                       {line}
                     </button>
@@ -264,7 +261,7 @@ function BulkOrders() {
                 <button
                   type="button"
                   onClick={() => applyBrandChip(brand.name)}
-                  className="mt-4 w-full rounded-[2px] bg-brand-primary py-2 text-sm font-bold text-white hover:bg-brand-primary-hover"
+                  className="mt-4 w-full rounded-button bg-brand-primary py-2 text-sm font-bold text-white hover:bg-brand-primary-hover"
                 >
                   Request a quote for {brand.name}
                 </button>

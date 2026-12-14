@@ -58,13 +58,13 @@ function About() {
           <div className="mt-6 flex flex-wrap gap-3">
             <Link
               to="/shop"
-              className="rounded-[2px] bg-white px-5 py-2.5 text-sm font-bold text-brand-primary hover:bg-white/90"
+              className="rounded-button bg-white px-5 py-2.5 text-sm font-bold text-brand-primary hover:bg-white/90"
             >
               Shop all products
             </Link>
             <Link
               to="/bulk-orders"
-              className="rounded-[2px] border border-white/40 px-5 py-2.5 text-sm font-bold hover:bg-white/10"
+              className="rounded-button border border-white/40 px-5 py-2.5 text-sm font-bold hover:bg-white/10"
             >
               Enquire about bulk orders
             </Link>
@@ -77,7 +77,7 @@ function About() {
           {STAT_TILES.map((s) => (
             <div
               key={s.label}
-              className="rounded-[4px] border border-border-subtle bg-white p-4 text-center shadow-sm"
+              className="rounded-xl border border-border-subtle bg-white p-4 text-center shadow-sm"
             >
               <p className="price-num font-display text-xl font-bold text-ink-primary sm:text-2xl">
                 {s.value}
@@ -88,7 +88,7 @@ function About() {
         </div>
 
         {/* 2. About + Founder */}
-        <section className="mt-10 rounded-[4px] border border-border-subtle bg-white p-5 md:p-8">
+        <section className="mt-10 rounded-xl border border-border-subtle bg-white p-5 md:p-8">
           <div className="grid gap-8 lg:grid-cols-[1fr_1.3fr]">
             <div>
               <p className="text-xs font-semibold uppercase tracking-wide text-ink-muted">
@@ -110,7 +110,7 @@ function About() {
               </p>
             </div>
 
-            <div className="flex gap-5 rounded-[4px] border border-border-subtle bg-canvas p-5">
+            <div className="flex gap-5 rounded-xl border border-border-subtle bg-canvas p-5">
               <div
                 aria-hidden="true"
                 className="flex h-16 w-16 shrink-0 items-center justify-center rounded-full bg-brand-primary font-display text-xl font-bold text-white"
@@ -137,10 +137,7 @@ function About() {
           </h2>
           <div className="mt-4 grid gap-4 md:grid-cols-2">
             {RETAIL_BRANDS.map((brand) => (
-              <div
-                key={brand.slug}
-                className="rounded-[4px] border border-border-subtle bg-white p-5"
-              >
+              <div key={brand.slug} className="rounded-xl border border-border-subtle bg-white p-5">
                 <h3 className="font-display text-lg font-bold text-ink-primary">{brand.name}</h3>
                 <p className="text-xs text-ink-secondary">
                   {brand.company} &middot; Est. {brand.founded}
@@ -162,11 +159,8 @@ function About() {
               </div>
             ))}
             {BULK_ONLY_BRANDS.map((brand) => (
-              <div
-                key={brand.slug}
-                className="rounded-[4px] border border-border-subtle bg-white p-5"
-              >
-                <span className="inline-block rounded-[2px] bg-status-warning/15 px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wide text-status-warning">
+              <div key={brand.slug} className="rounded-xl border border-border-subtle bg-white p-5">
+                <span className="inline-block rounded-button bg-status-warning/15 px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wide text-status-warning">
                   Bulk order only
                 </span>
                 <h3 className="mt-1.5 font-display text-lg font-bold text-ink-primary">
@@ -192,13 +186,13 @@ function About() {
         </section>
 
         {/* 4. Role + Clients + Vision */}
-        <section className="mt-6 rounded-[4px] border border-border-subtle bg-white p-5 md:p-8">
+        <section className="mt-6 rounded-xl border border-border-subtle bg-white p-5 md:p-8">
           <h2 className="font-display text-xl font-bold text-ink-primary sm:text-2xl">
             Our role as a distributor
           </h2>
           <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {ROLE_POINTS.map((p) => (
-              <div key={p.title} className="rounded-[4px] border border-border-subtle p-4">
+              <div key={p.title} className="rounded-xl border border-border-subtle p-4">
                 <p className="text-sm font-bold text-ink-primary">{p.title}</p>
                 <p className="mt-1 text-xs leading-relaxed text-ink-secondary">{p.text}</p>
               </div>
@@ -216,7 +210,7 @@ function About() {
             {CLIENTS.map((c) => (
               <span
                 key={c}
-                className="rounded-[2px] border border-border-subtle bg-canvas px-3 py-1.5 text-sm font-medium text-ink-primary"
+                className="rounded-button border border-border-subtle bg-canvas px-3 py-1.5 text-sm font-medium text-ink-primary"
               >
                 {c}
               </span>
@@ -228,7 +222,7 @@ function About() {
           </h2>
           <ol className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {VISION_STEPS.map((step, i) => (
-              <li key={step.title} className="rounded-[4px] border border-border-subtle p-4">
+              <li key={step.title} className="rounded-xl border border-border-subtle p-4">
                 <span className="price-num font-display text-2xl font-bold text-brand-primary/30">
                   {String(i + 1).padStart(2, "0")}
                 </span>
@@ -240,7 +234,7 @@ function About() {
         </section>
 
         {/* 5. Financials */}
-        <section className="mt-6 rounded-[4px] border border-border-subtle bg-white p-5 md:p-8">
+        <section className="mt-6 rounded-xl border border-border-subtle bg-white p-5 md:p-8">
           <h2 className="font-display text-xl font-bold text-ink-primary sm:text-2xl">
             Financial overview
           </h2>
@@ -310,14 +304,14 @@ function About() {
           <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
             <a
               href={`tel:${COMPANY.phoneE164}`}
-              className="flex items-center gap-2 rounded-[2px] bg-white px-5 py-2.5 text-sm font-bold text-[#172337] hover:bg-white/90"
+              className="flex items-center gap-2 rounded-button bg-white px-5 py-2.5 text-sm font-bold text-[#172337] hover:bg-white/90"
             >
               <Phone className="h-4 w-4" aria-hidden="true" />
               {COMPANY.phoneDisplay}
             </a>
             <a
               href={`mailto:${COMPANY.email}`}
-              className="flex items-center gap-2 rounded-[2px] border border-white/30 px-5 py-2.5 text-sm font-bold hover:bg-white/10"
+              className="flex items-center gap-2 rounded-button border border-white/30 px-5 py-2.5 text-sm font-bold hover:bg-white/10"
             >
               <Mail className="h-4 w-4" aria-hidden="true" />
               {COMPANY.email}
@@ -325,7 +319,7 @@ function About() {
             <a
               href="/docs/swati-enterprises-business-profile.pdf"
               download
-              className="flex items-center gap-2 rounded-[2px] border border-white/30 px-5 py-2.5 text-sm font-bold hover:bg-white/10"
+              className="flex items-center gap-2 rounded-button border border-white/30 px-5 py-2.5 text-sm font-bold hover:bg-white/10"
             >
               <Download className="h-4 w-4" aria-hidden="true" />
               Download company profile

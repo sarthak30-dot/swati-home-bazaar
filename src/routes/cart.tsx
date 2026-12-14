@@ -97,7 +97,7 @@ function CartPage() {
           ))}
         </div>
 
-        <aside className="h-fit rounded-[4px] border border-[#E0E0E0] bg-white p-5 lg:sticky lg:top-28">
+        <aside className="h-fit rounded-xl border border-border-subtle bg-white p-5 lg:sticky lg:top-28">
           <h2 className="border-b border-border-subtle pb-3 text-sm font-bold uppercase tracking-wide text-ink-muted">
             Price Details
           </h2>
@@ -128,7 +128,7 @@ function CartPage() {
             </div>
           </dl>
           {discountTotal > 0 && (
-            <p className="mt-3 rounded-[4px] bg-status-savings/10 px-3 py-2 text-xs font-semibold text-status-savings">
+            <p className="mt-3 rounded-xl bg-status-savings/10 px-3 py-2 text-xs font-semibold text-status-savings">
               You will save {rupees(discountTotal)} on this order
             </p>
           )}

@@ -2,7 +2,8 @@ import { ProductCard, ProductCardSkeleton } from "@/components/store/ProductCard
 import type { ProductGroup } from "@/lib/catalog";
 import { cn } from "@/lib/utils";
 
-export const PRODUCT_GRID_PLP = "grid grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-3";
+export const PRODUCT_GRID_PLP =
+  "grid grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-3 items-stretch";
 
 /** Grouped-family grid shared by /shop and /department/$slug: one card per
  *  ProductGroup, a loading skeleton row, and a "no results" empty state with
@@ -30,7 +31,7 @@ export function ProductGroupGrid({
 
   if (groups.length === 0) {
     return (
-      <div className="rounded-[4px] border border-dashed border-[#E0E0E0] bg-white py-20 text-center">
+      <div className="rounded-xl border border-dashed border-border-subtle bg-white py-20 text-center">
         <p className="font-display text-lg font-semibold text-ink-primary">
           No products match these filters
         </p>
@@ -41,7 +42,7 @@ export function ProductGroupGrid({
           <button
             type="button"
             onClick={onResetFilters}
-            className="mt-4 rounded-[2px] border border-brand-primary px-5 py-2 text-sm font-semibold text-brand-primary hover:bg-brand-primary-tint"
+            className="mt-4 rounded-button border border-brand-primary px-5 py-2 text-sm font-semibold text-brand-primary hover:bg-brand-primary-tint"
           >
             Reset Filters
           </button>

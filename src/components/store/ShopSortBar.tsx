@@ -1,8 +1,8 @@
 import { SORTS, type SortId } from "@/lib/shop-facets";
 import { cn } from "@/lib/utils";
 
-/** Flipkart-style horizontal sort bar: each option is a plain text button,
- *  the active one underlined in brand blue — no dropdown. */
+/** Horizontal sort bar: each option is a plain text button, the active one
+ *  underlined in the brand accent — no dropdown. */
 export function ShopSortBar({
   value,
   onChange,
@@ -24,7 +24,7 @@ export function ShopSortBar({
             className={cn(
               "shrink-0 whitespace-nowrap border-b-2 py-3 text-sm font-medium transition-colors",
               active
-                ? "border-[#2874F0] font-semibold text-[#2874F0]"
+                ? "border-brand-primary font-semibold text-brand-primary"
                 : "border-transparent text-ink-secondary hover:text-ink-primary",
             )}
           >

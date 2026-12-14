@@ -63,14 +63,14 @@ export function ShopFilterSidebar({
     : ["brand", "category", "capacity", "price"];
 
   return (
-    <div className={cn("bg-white border border-[#E0E0E0] rounded-[4px]", className)}>
-      <div className="flex items-center justify-between gap-2 border-b border-[#E0E0E0] px-4 py-3">
-        <h2 className="text-sm font-bold text-[#212121]">Filters</h2>
+    <div className={cn("bg-white border border-border-subtle rounded-xl", className)}>
+      <div className="flex items-center justify-between gap-2 border-b border-border-subtle px-4 py-3">
+        <h2 className="text-sm font-bold text-ink-primary">Filters</h2>
         {activePills.length > 0 && (
           <button
             type="button"
             onClick={onClearAll}
-            className="text-xs font-bold tracking-wide text-[#2874F0] hover:underline"
+            className="text-xs font-bold tracking-wide text-brand-primary hover:underline"
           >
             CLEAR ALL
           </button>
@@ -78,7 +78,7 @@ export function ShopFilterSidebar({
       </div>
 
       {activePills.length > 0 && (
-        <div className="flex flex-wrap gap-1.5 border-b border-[#E0E0E0] px-4 py-3">
+        <div className="flex flex-wrap gap-1.5 border-b border-border-subtle px-4 py-3">
           {activePills.map((pill) => (
             <button
               key={pill.key}
@@ -95,7 +95,7 @@ export function ShopFilterSidebar({
 
       <Accordion type="multiple" defaultValue={defaultOpen} className="px-4">
         <AccordionItem value="brand">
-          <AccordionTrigger className="text-sm font-semibold text-[#212121]">
+          <AccordionTrigger className="text-sm font-semibold text-ink-primary">
             Brand
           </AccordionTrigger>
           <AccordionContent>
@@ -116,7 +116,7 @@ export function ShopFilterSidebar({
 
         {showDepartment && (
           <AccordionItem value="department">
-            <AccordionTrigger className="text-sm font-semibold text-[#212121]">
+            <AccordionTrigger className="text-sm font-semibold text-ink-primary">
               Department
             </AccordionTrigger>
             <AccordionContent>
@@ -137,7 +137,7 @@ export function ShopFilterSidebar({
         )}
 
         <AccordionItem value="category">
-          <AccordionTrigger className="text-sm font-semibold text-[#212121]">
+          <AccordionTrigger className="text-sm font-semibold text-ink-primary">
             Category
           </AccordionTrigger>
           <AccordionContent>
@@ -157,7 +157,7 @@ export function ShopFilterSidebar({
         </AccordionItem>
 
         <AccordionItem value="capacity">
-          <AccordionTrigger className="text-sm font-semibold text-[#212121]">
+          <AccordionTrigger className="text-sm font-semibold text-ink-primary">
             Capacity / Size
           </AccordionTrigger>
           <AccordionContent>
@@ -170,7 +170,7 @@ export function ShopFilterSidebar({
                     type="button"
                     onClick={() => onSetCapacity(active ? undefined : opt.value)}
                     className={cn(
-                      "flex w-full items-center justify-between rounded-[2px] border px-3 py-1.5 text-left text-sm",
+                      "flex w-full items-center justify-between rounded-button border px-3 py-1.5 text-left text-sm",
                       active
                         ? "border-brand-primary bg-brand-primary-tint font-semibold text-brand-primary"
                         : "border-border-subtle text-ink-secondary",
@@ -186,7 +186,7 @@ export function ShopFilterSidebar({
         </AccordionItem>
 
         <AccordionItem value="price" className="border-b-0">
-          <AccordionTrigger className="text-sm font-semibold text-[#212121]">
+          <AccordionTrigger className="text-sm font-semibold text-ink-primary">
             Price
           </AccordionTrigger>
           <AccordionContent>
@@ -199,7 +199,7 @@ export function ShopFilterSidebar({
                     type="button"
                     onClick={() => onSetPriceBand(active ? undefined : opt.value)}
                     className={cn(
-                      "flex w-full items-center justify-between rounded-[2px] border px-3 py-1.5 text-left text-sm",
+                      "flex w-full items-center justify-between rounded-button border px-3 py-1.5 text-left text-sm",
                       active
                         ? "border-brand-primary bg-brand-primary-tint font-semibold text-brand-primary"
                         : "border-border-subtle text-ink-secondary",

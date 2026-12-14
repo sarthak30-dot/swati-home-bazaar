@@ -238,7 +238,7 @@ function DepartmentPage() {
           <aside className="hidden lg:block lg:sticky lg:top-20 lg:self-start">{sidebar}</aside>
 
           <div>
-            <div className="rounded-[4px] border border-[#E0E0E0] bg-white px-4 py-3">
+            <div className="rounded-xl border border-border-subtle bg-white px-4 py-3">
               <h2 className="truncate font-display text-lg font-bold text-ink-primary sm:text-xl">
                 All {dept.name}
               </h2>
@@ -250,7 +250,7 @@ function DepartmentPage() {
               <ShopSortBar
                 value={filters.sort}
                 onChange={(sort) => setSearch({ sort })}
-                className="mt-1 border-t border-[#E0E0E0]"
+                className="mt-1 border-t border-border-subtle"
               />
             </div>
 

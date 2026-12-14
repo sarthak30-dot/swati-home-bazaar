@@ -17,8 +17,13 @@
   --radius-xl: calc(var(--radius) + 4px);
   --radius-2xl: calc(var(--radius) + 8px);
   --radius-3xl: calc(var(--radius) + 12px);
-  --font-display: "Poppins", ui-sans-serif, system-ui, sans-serif;
-  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  /* Swati Commerce card chrome — distinct scale from the shadcn --radius-*
+     tokens above, used by the locked-height product grid and hero cards. */
+  --radius-card: 16px;
+  --radius-media: 12px;
+  --radius-button: 8px;
+  --font-display: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);
@@ -75,6 +80,9 @@
   --color-brand-primary: var(--brand-primary);
   --color-brand-primary-hover: var(--brand-primary-hover);
   --color-brand-primary-tint: var(--brand-primary-tint);
+  --color-brand-emerald-accent: var(--brand-emerald-accent);
+  --color-action-primary: var(--cta-cart);
+  --color-action-primary-hover: var(--cta-cart-hover);
   --color-cta-cart: var(--cta-cart);
   --color-cta-cart-hover: var(--cta-cart-hover);
   --color-cta-buy: var(--cta-buy);
@@ -155,31 +163,33 @@
   --sidebar-border: oklch(0.912 0.01 85);
   --sidebar-ring: var(--gold);
 
-  /* Swati Commerce (Flipkart-inspired) design system: global page chrome
-     (canvas/surface backgrounds, CTA buttons, ink text, status colors).
-     --brand-primary-tint is named apart from --brand-tint above on purpose:
-     the latter still tracks the per-product-brand accent (Pigeon/Dubblin/
-     Yera), re-assigned per .brand-* context, and must not be clobbered. */
-  --bg-canvas: #f1f3f6;
+  /* Swati Commerce design system: global page chrome (canvas/surface
+     backgrounds, CTA buttons, ink text, status colors) — Forest Emerald &
+     Warm Brass. --brand-primary-tint is named apart from --brand-tint above
+     on purpose: the latter still tracks the per-product-brand accent
+     (Pigeon/Dubblin/Yera), re-assigned per .brand-* context, and must not be
+     clobbered. */
+  --bg-canvas: #f6f7f4;
   --bg-surface: #ffffff;
-  --bg-media: #f8f9fa;
+  --bg-media: #f7f8f5;
 
-  --brand-primary: #2874f0;
-  --brand-primary-hover: #1b5fd1;
-  --brand-primary-tint: #f0f5ff;
+  --brand-primary: #14362b;
+  --brand-primary-hover: #0e271f;
+  --brand-primary-tint: #e8f3ee;
+  --brand-emerald-accent: #1f6f54;
 
-  --cta-cart: #ff9f00;
-  --cta-cart-hover: #f39300;
-  --cta-buy: #fb641b;
-  --cta-buy-hover: #e5550e;
+  --cta-cart: #b87d2b;
+  --cta-cart-hover: #9a6620;
+  --cta-buy: #1f6f54;
+  --cta-buy-hover: #175943;
 
-  --ink-primary: #212121;
-  --ink-secondary: #666666;
-  --ink-muted: #878787;
+  --ink-primary: #14362b;
+  --ink-secondary: #2d3b35;
+  --ink-muted: #5f6b66;
 
-  --status-savings: #388e3c;
-  --status-warning: #d97706;
-  --border-subtle: #e0e0e0;
+  --status-savings: #1f6f54;
+  --status-warning: #9a6620;
+  --border-subtle: #e5e7e2;
 
   /* Subtle elevation for the sticky blue utility header, so it reads above
      page content once it starts overlapping on scroll. */
@@ -247,7 +257,7 @@
   h4,
   .font-display {
     font-family: var(--font-display);
-    letter-spacing: -0.015em;
+    letter-spacing: -0.02em;
   }
 }
 
@@ -297,40 +307,13 @@
   }
 }
 
-/* Rotating tagline. Three words share one 9s cycle, offset by 3s each.
-   The visible window is deliberately wider than one third (5%->36%) so the
-   incoming word reaches full opacity before the outgoing one has finished
-   leaving. A window of exactly a third leaves a gap where the headline reads
-   "Built for" followed by nothing. */
-@keyframes se-word {
-  0% {
-    opacity: 0;
-    transform: translateY(0.55em);
+/* Slow rotation of the hero's concentric orbital rings. */
+@keyframes se-orbit {
+  from {
+    transform: rotate(0deg);
   }
-  6%,
-  30% {
-    opacity: 1;
-    transform: translateY(0);
-  }
-  36%,
-  100% {
-    opacity: 0;
-    transform: translateY(-0.55em);
-  }
-}
-
-/* Very slow drift of the hero's radial gradients. */
-@keyframes se-mesh {
-  0%,
-  100% {
-    background-position:
-      0% 0%,
-      100% 100%;
-  }
-  50% {
-    background-position:
-      100% 20%,
-      0% 80%;
+  to {
+    transform: rotate(360deg);
   }
 }
 
@@ -342,21 +325,8 @@
   animation: se-rise 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
-@utility animate-word {
-  /* backwards: before an offset word's animation-delay elapses, it renders
-     at the 0% keyframe (hidden) instead of falling back to default styles
-     (fully opaque, untransformed) — without this, every delayed word sits
-     visible on top of the current one until its own cycle starts. */
-  animation: se-word 9s ease-in-out infinite backwards;
-}
-
-/* Two soft gold blooms behind the hero copy. */
-@utility hero-mesh {
-  background-image:
-    radial-gradient(38rem 22rem at 12% 18%, var(--gold-tint), transparent 65%),
-    radial-gradient(32rem 20rem at 88% 82%, oklch(0.93 0.05 60), transparent 70%);
-  background-size: 160% 160%;
-  animation: se-mesh 22s ease-in-out infinite;
+@utility animate-orbit {
+  animation: se-orbit 70s linear infinite;
 }
 
 /* Respect the OS setting: hold every animation on its final frame so nothing
@@ -364,22 +334,10 @@
 @media (prefers-reduced-motion: reduce) {
   .animate-float,
   .animate-rise,
-  .animate-word,
-  .hero-mesh {
+  .animate-orbit {
     animation: none !important;
   }
   .animate-rise {
-    opacity: 1;
-    transform: none;
-  }
-  /* The rotator stacks its words on top of each other and relies on the
-     animation to reveal one at a time. With animation off, collapse it to the
-     first word instead of showing all three at once. */
-  .word-rotator > .animate-word {
-    display: none;
-  }
-  .word-rotator > .animate-word:first-child {
-    display: block;
     opacity: 1;
     transform: none;
   }

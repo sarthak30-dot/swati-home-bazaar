@@ -73,7 +73,7 @@ export function ProductCard({
     <div
       className={cn(
         brandClass(group.brand.toLowerCase()),
-        "flex h-full flex-col rounded-[4px] border border-[#E0E0E0] bg-white p-3 transition-shadow hover:shadow-[var(--shadow-card-hover)]",
+        "flex h-full flex-col rounded-card border border-border-subtle bg-surface p-3.5 transition-shadow hover:shadow-[var(--shadow-card-hover)]",
         className,
       )}
     >
@@ -83,7 +83,7 @@ export function ProductCard({
         search={{ variant: activeVariant.sku }}
         className="block focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary"
       >
-        <div className="relative aspect-square overflow-hidden rounded-[4px] bg-media">
+        <div className="relative aspect-[4/3] overflow-hidden rounded-media border border-border-subtle bg-media p-3">
           <ProductImage
             name={group.baseName}
             brandSlug={group.brand.toLowerCase()}
@@ -110,7 +110,7 @@ export function ProductCard({
             </Badge>
           )}
         </div>
-        <h3 className="line-clamp-2 min-h-[2.5rem] text-sm font-medium text-[#212121] hover:text-[#2874F0]">
+        <h3 className="line-clamp-2 min-h-[2.5rem] text-sm font-medium text-ink-primary hover:text-brand-primary">
           {group.baseName}
         </h3>
       </Link>
@@ -196,8 +196,8 @@ export function ProductCard({
 
 export function ProductCardSkeleton() {
   return (
-    <div className="flex h-full flex-col rounded-[4px] border border-[#E0E0E0] bg-white p-3">
-      <div className="aspect-square animate-pulse rounded-[4px] bg-muted" />
+    <div className="flex h-full flex-col rounded-card border border-border-subtle bg-surface p-3.5">
+      <div className="aspect-[4/3] animate-pulse rounded-media bg-muted" />
       <div className="mt-2 space-y-2">
         <div className="h-3 w-1/3 animate-pulse rounded bg-muted" />
         <div className="h-3 w-4/5 animate-pulse rounded bg-muted" />

@@ -247,7 +247,7 @@ function Shop() {
         <aside className="hidden lg:block lg:sticky lg:top-20 lg:self-start">{sidebar}</aside>
 
         <div>
-          <div className="rounded-[4px] border border-[#E0E0E0] bg-white px-4 py-3">
+          <div className="rounded-xl border border-border-subtle bg-white px-4 py-3">
             <h1 className="truncate font-display text-lg font-bold text-ink-primary sm:text-xl">
               {heading}
             </h1>
@@ -259,7 +259,7 @@ function Shop() {
             <ShopSortBar
               value={filters.sort}
               onChange={(sort) => setSearch({ sort })}
-              className="mt-1 border-t border-[#E0E0E0]"
+              className="mt-1 border-t border-border-subtle"
             />
           </div>
 
@@ -270,9 +270,9 @@ function Shop() {
                   key={brand.slug}
                   to="/bulk-orders"
                   search={{ brand: brand.name }}
-                  className="rounded-[4px] border border-border-subtle bg-white p-4 hover:border-brand-primary"
+                  className="rounded-xl border border-border-subtle bg-white p-4 hover:border-brand-primary"
                 >
-                  <span className="inline-block rounded-[2px] bg-status-warning/15 px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wide text-status-warning">
+                  <span className="inline-block rounded-button bg-status-warning/15 px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wide text-status-warning">
                     Bulk order only
                   </span>
                   <p className="mt-1.5 font-display text-base font-bold text-ink-primary">

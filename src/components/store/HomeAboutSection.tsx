@@ -7,7 +7,7 @@ import { BULK_ONLY_BRANDS, COMPANY, FOUNDER, STATS } from "@/lib/company-profile
  *  the full founder bio, financials and vision live on /about itself. */
 export function HomeAboutSection() {
   return (
-    <section className="rounded-[4px] border border-border-subtle bg-white p-5 md:p-8">
+    <section className="rounded-xl border border-border-subtle bg-white p-5 md:p-8">
       <div className="grid gap-6 lg:grid-cols-[1.1fr_1fr] lg:gap-10">
         <div>
           <p className="text-xs font-semibold uppercase tracking-wide text-ink-muted">
@@ -39,9 +39,9 @@ export function HomeAboutSection() {
                 key={brand.slug}
                 to="/bulk-orders"
                 search={{ brand: brand.name }}
-                className="rounded-[4px] border border-border-subtle bg-canvas p-3 hover:border-brand-primary"
+                className="rounded-xl border border-border-subtle bg-canvas p-3 hover:border-brand-primary"
               >
-                <span className="inline-block rounded-[2px] bg-status-warning/15 px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wide text-status-warning">
+                <span className="inline-block rounded-button bg-status-warning/15 px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wide text-status-warning">
                   Bulk order only
                 </span>
                 <p className="mt-1.5 text-sm font-bold text-ink-primary">{brand.name}</p>

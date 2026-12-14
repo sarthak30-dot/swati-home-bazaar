@@ -27,7 +27,7 @@ export function MobileShopBar({
 
   return (
     <div className="lg:hidden">
-      <div className="fixed inset-x-0 bottom-0 z-40 flex border-t border-[#E0E0E0] bg-white">
+      <div className="fixed inset-x-0 bottom-0 z-40 flex border-t border-border-subtle bg-white">
         <button
           type="button"
           onClick={() => setSortOpen(true)}
@@ -36,7 +36,7 @@ export function MobileShopBar({
           <ListFilter className="h-4 w-4" />
           Sort
         </button>
-        <div className="w-px bg-[#E0E0E0]" />
+        <div className="w-px bg-border-subtle" />
         <button
           type="button"
           onClick={() => setFilterOpen(true)}
@@ -83,11 +83,11 @@ export function MobileShopBar({
           className="flex max-h-[85vh] flex-col gap-0 overflow-hidden rounded-t-2xl p-0"
         >
           <div className="flex-1 overflow-y-auto">{filterContent}</div>
-          <div className="border-t border-[#E0E0E0] bg-white p-3">
+          <div className="border-t border-border-subtle bg-white p-3">
             <button
               type="button"
               onClick={() => setFilterOpen(false)}
-              className="w-full rounded-[2px] bg-brand-primary py-3 text-sm font-bold text-white"
+              className="w-full rounded-button bg-brand-primary py-3 text-sm font-bold text-white"
             >
               Show {resultCount.toLocaleString("en-IN")} products
             </button>

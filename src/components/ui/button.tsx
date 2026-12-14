@@ -22,7 +22,7 @@ const buttonVariants = cva(
         cart: "bg-cta-cart text-white shadow-sm hover:bg-cta-cart-hover",
         // The PDP's other pinned action — "Buy now" / bulk quote — distinct
         // again from both default and cart so the two CTAs read as separate
-        // actions, matching the reference's #FF9F00 / #FB641B split.
+        // actions: brass for Add to Cart, emerald for Buy now.
         buy: "bg-cta-buy text-white shadow-sm hover:bg-cta-buy-hover",
       },
       size: {
