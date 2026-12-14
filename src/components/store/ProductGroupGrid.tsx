@@ -1,4 +1,5 @@
-import { ProductCard, ProductCardSkeleton } from "@/components/store/ProductCard";
+import { ProductCard } from "@/components/store/ProductCard";
+import { ProductCardSkeleton } from "@/components/store/ProductCardSkeleton";
 import type { ProductGroup } from "@/lib/catalog";
 import { cn } from "@/lib/utils";
 
@@ -31,11 +32,11 @@ export function ProductGroupGrid({
 
   if (groups.length === 0) {
     return (
-      <div className="rounded-xl border border-dashed border-border-subtle bg-white py-20 text-center">
+      <div className="rounded-xl border border-dashed border-border-subtle bg-surface-card py-20 text-center">
         <p className="font-display text-lg font-semibold text-ink-primary">
           No products match these filters
         </p>
-        <p className="mt-1 text-sm text-ink-secondary">
+        <p className="mt-1 text-sm text-ink-body">
           Try widening your price range or clearing a filter.
         </p>
         {onResetFilters && (
