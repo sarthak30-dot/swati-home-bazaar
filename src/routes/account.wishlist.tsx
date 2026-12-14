@@ -3,7 +3,8 @@ import { useQuery } from "@tanstack/react-query";
 import { useMemo } from "react";
 import { useWishlist } from "@/hooks/useWishlist";
 import { fetchProductGroups } from "@/lib/catalog";
-import { ProductCard, ProductCardSkeleton } from "@/components/store/ProductCard";
+import { ProductCard } from "@/components/store/ProductCard";
+import { ProductCardSkeleton } from "@/components/store/ProductCardSkeleton";
 import { PRODUCT_GRID_WIDE } from "@/lib/layout";
 
 export const Route = createFileRoute("/account/wishlist")({
