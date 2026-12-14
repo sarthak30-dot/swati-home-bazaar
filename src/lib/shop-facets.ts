@@ -1,5 +1,5 @@
 import type { ProductGroup } from "./catalog";
-import { RAIL_DEPARTMENTS, type RailDepartmentSlug } from "./rail-departments";
+import { RAIL_DEPARTMENTS, type RailDepartmentSlug } from "./rail-departments.ts";
 
 /**
  * Client-side facet engine over the already-fetched `ProductGroup[]`
@@ -67,10 +67,26 @@ export const BRAND_OPTIONS: { slug: string; name: string }[] = [
   { slug: "dubblin", name: "Dubblin" },
 ];
 
+/** All non-empty variant model/SKU codes in a group, lowercased, for search. */
+function modelCodes(group: ProductGroup): string[] {
+  return group.variants.map((v) => v.sku.toLowerCase());
+}
+
+function searchHaystack(group: ProductGroup): string {
+  return `${group.baseName} ${group.brand} ${group.category} ${modelCodes(group).join(" ")}`.toLowerCase();
+}
+
+/**
+ * Matches each word of the query against brand + title + model code +
+ * category combined, so a multi-word search like "Dubblin Modern" (brand word
+ * + title word, in either order) finds the product even though no single
+ * field contains the whole phrase.
+ */
 function matchesQuery(group: ProductGroup, q: string): boolean {
-  const needle = q.trim().toLowerCase();
-  if (!needle) return true;
-  return `${group.baseName} ${group.brand} ${group.category}`.toLowerCase().includes(needle);
+  const words = q.trim().toLowerCase().split(/\s+/).filter(Boolean);
+  if (words.length === 0) return true;
+  const haystack = searchHaystack(group);
+  return words.every((word) => haystack.includes(word));
 }
 
 function matchesBrands(group: ProductGroup, brands: string[]): boolean {
@@ -141,7 +157,7 @@ function maxDiscount(group: ProductGroup): number {
 }
 
 function relevanceRank(group: ProductGroup, needle: string): number {
-  const haystack = `${group.baseName} ${group.brand} ${group.category}`.toLowerCase();
+  const haystack = searchHaystack(group);
   if (haystack.startsWith(needle)) return 0;
   if (group.baseName.toLowerCase().includes(needle)) return 1;
   return 2;
