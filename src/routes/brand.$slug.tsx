@@ -1,7 +1,7 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { useMemo } from "react";
-import { fetchBrands, fetchCategories, fetchProductGroups } from "@/lib/catalog";
+import { fetchBrands, fetchCategories, fetchProductGroups, filterListableGroups } from "@/lib/catalog";
 import { sortGroups } from "@/lib/shop-facets";
 import { ProductGroupGrid } from "@/components/store/ProductGroupGrid";
 import { brandClass } from "@/components/store/ProductImage";
@@ -37,7 +37,9 @@ function BrandPage() {
     queryFn: fetchProductGroups,
   });
   const groups = useMemo(() => {
-    const brandGroups = (productGroups ?? []).filter((g) => g.brand.toLowerCase() === slug);
+    const brandGroups = filterListableGroups(productGroups ?? []).filter(
+      (g) => g.brand.toLowerCase() === slug,
+    );
     return sortGroups(brandGroups, "discount", "");
   }, [productGroups, slug]);
 

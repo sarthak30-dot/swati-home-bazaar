@@ -3,6 +3,7 @@ import { useQuery } from "@tanstack/react-query";
 import { useMemo } from "react";
 import { curateGroupsForShelf, fetchProductGroups } from "@/lib/catalog";
 import { ProductShelf } from "@/components/store/ProductShelf";
+import { FeaturedProductsSection } from "@/components/store/FeaturedProductsSection";
 import { HomeAboutSection } from "@/components/store/HomeAboutSection";
 import { HomeHero } from "@/components/store/HomeHero";
 
@@ -84,6 +85,8 @@ function Home() {
       />
 
       <div className="mx-auto max-w-7xl space-y-3 px-2 pb-10 pt-6 md:px-4">
+        <FeaturedProductsSection groups={productGroups ?? []} loading={isLoading} />
+
         <ProductShelf
           title="Best of Pigeon Cookware & Appliances"
           viewAllHref="/shop?brand=Pigeon"

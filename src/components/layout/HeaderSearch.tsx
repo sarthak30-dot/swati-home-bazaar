@@ -2,7 +2,12 @@ import { useEffect, useId, useState } from "react";
 import { useNavigate } from "@tanstack/react-router";
 import { Search } from "lucide-react";
 import { useQuery } from "@tanstack/react-query";
-import { fetchProductGroups, searchProductGroups, type ProductGroup } from "@/lib/catalog";
+import {
+  fetchProductGroups,
+  filterListableGroups,
+  searchProductGroups,
+  type ProductGroup,
+} from "@/lib/catalog";
 import { ProductImage } from "@/components/store/ProductImage";
 import { PriceBlock } from "@/components/store/PriceBlock";
 import { cn } from "@/lib/utils";
@@ -41,7 +46,10 @@ export function HeaderSearch({
     return () => clearTimeout(id);
   }, [term]);
 
-  const results = debounced.trim() && groups ? searchProductGroups(groups, debounced, 6) : [];
+  const results =
+    debounced.trim() && groups
+      ? searchProductGroups(filterListableGroups(groups), debounced, 6)
+      : [];
   const bulkOnlyMatches = matchBulkOnlyBrands(debounced);
 
   const goToGroup = (group: ProductGroup) => {
