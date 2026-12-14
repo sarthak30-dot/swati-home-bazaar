@@ -2,6 +2,7 @@ import { Link } from "@tanstack/react-router";
 import { Star, CheckCircle2 } from "lucide-react";
 import type { ProductGroup } from "@/lib/catalog";
 import { ProductImage, brandClass } from "@/components/store/ProductImage";
+import { BrandPill } from "@/components/store/BrandPill";
 import { rupees } from "@/lib/format";
 
 const TRUST_ITEMS = [
@@ -49,7 +50,7 @@ function HeroProductCard({ pick }: { pick: HeroPick }) {
       to="/product/$slug"
       params={{ slug: pick.group.slug }}
       search={{ variant: variant.sku }}
-      className={`absolute rounded-card border border-border-subtle bg-surface p-3 shadow-xl transition-transform hover:-translate-y-1 ${SLOT_STYLE[pick.slot]}`}
+      className={`absolute rounded-card border border-border-subtle bg-surface-card p-3 shadow-xl transition-transform hover:-translate-y-1 ${SLOT_STYLE[pick.slot]}`}
       style={
         {
           "--tilt": "0deg",
@@ -58,7 +59,7 @@ function HeroProductCard({ pick }: { pick: HeroPick }) {
         } as React.CSSProperties
       }
     >
-      <div className="aspect-square overflow-hidden rounded-media bg-media">
+      <div className="aspect-square overflow-hidden rounded-media bg-surface-media">
         <ProductImage
           name={pick.group.baseName}
           brandSlug={pick.group.brand.toLowerCase()}
@@ -66,9 +67,7 @@ function HeroProductCard({ pick }: { pick: HeroPick }) {
           {...(variant.capacity !== undefined ? { capacity: variant.capacity } : {})}
         />
       </div>
-      <p className="mt-2 text-[10px] font-semibold uppercase tracking-wide text-ink-muted">
-        {pick.group.brand}
-      </p>
+      <BrandPill brand={pick.group.brand} className="mt-2" />
       <p className="line-clamp-1 text-xs font-semibold text-ink-primary">{pick.group.baseName}</p>
       {variant.rating != null && (
         <p className="mt-0.5 flex items-center gap-1 text-[11px] text-ink-muted">
@@ -119,12 +118,12 @@ export function HomeHero({
   ];
 
   return (
-    <section className="relative overflow-hidden border-b border-border-subtle bg-canvas">
+    <section className="relative overflow-hidden border-b border-border-subtle bg-surface-canvas">
       <div className="mx-auto grid max-w-7xl items-center gap-10 px-4 py-10 lg:grid-cols-12 lg:py-16">
         {/* ---- copy ---- */}
         <div className="lg:col-span-5">
           <span
-            className="animate-rise inline-flex items-center gap-1.5 rounded-full border border-border-subtle bg-surface px-3 py-1 text-xs font-semibold uppercase tracking-wide text-ink-secondary"
+            className="animate-rise inline-flex items-center gap-1.5 rounded-full border border-border-subtle bg-surface-card px-3 py-1 text-xs font-semibold uppercase tracking-wide text-ink-body"
             style={{ animationDelay: "0.05s" }}
           >
             <Star
@@ -160,7 +159,7 @@ export function HomeHero({
           </h1>
 
           <p
-            className="animate-rise mt-5 max-w-xl text-base text-ink-secondary sm:text-lg"
+            className="animate-rise mt-5 max-w-xl text-base text-ink-body sm:text-lg"
             style={{ animationDelay: "0.25s" }}
           >
             {totalSkus > 0 ? `${totalSkus.toLocaleString("en-IN")}+` : "900+"} genuine SKUs across{" "}
@@ -188,7 +187,7 @@ export function HomeHero({
 
           <ul className="animate-rise mt-8 space-y-2" style={{ animationDelay: "0.45s" }}>
             {TRUST_ITEMS.map((item) => (
-              <li key={item} className="flex items-center gap-2 text-sm text-ink-secondary">
+              <li key={item} className="flex items-center gap-2 text-sm text-ink-body">
                 <CheckCircle2
                   className="h-4 w-4 shrink-0 text-brand-emerald-accent"
                   aria-hidden="true"
@@ -225,7 +224,7 @@ export function HomeHero({
             picks.map((pick) => <HeroProductCard key={pick.group.groupId} pick={pick} />)
           ) : (
             <div
-              className={`${brandClass("")} absolute left-1/2 top-1/2 h-40 w-40 -translate-x-1/2 -translate-y-1/2 rounded-card border border-border-subtle bg-surface`}
+              className={`${brandClass("")} absolute left-1/2 top-1/2 h-40 w-40 -translate-x-1/2 -translate-y-1/2 rounded-card border border-border-subtle bg-surface-card`}
             />
           )}
         </div>

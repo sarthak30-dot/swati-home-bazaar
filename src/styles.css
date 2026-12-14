@@ -22,6 +22,7 @@
   --radius-card: 16px;
   --radius-media: 12px;
   --radius-button: 8px;
+  --radius-pill: 9999px;
   --font-display: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
   --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
   --color-background: var(--background);
@@ -77,22 +78,39 @@
   --color-canvas: var(--bg-canvas);
   --color-surface: var(--bg-surface);
   --color-media: var(--bg-media);
+  --color-surface-canvas: var(--surface-canvas);
+  --color-surface-card: var(--surface-card);
+  --color-surface-media: var(--surface-media);
+  --color-surface-subtle: var(--surface-subtle);
   --color-brand-primary: var(--brand-primary);
   --color-brand-primary-hover: var(--brand-primary-hover);
   --color-brand-primary-tint: var(--brand-primary-tint);
   --color-brand-emerald-accent: var(--brand-emerald-accent);
-  --color-action-primary: var(--cta-cart);
-  --color-action-primary-hover: var(--cta-cart-hover);
+  --color-brand-emerald-soft: var(--brand-emerald-soft);
+  --color-action-primary: var(--action-primary);
+  --color-action-primary-hover: var(--action-primary-hover);
+  --color-action-primary-soft: var(--action-primary-soft);
   --color-cta-cart: var(--cta-cart);
   --color-cta-cart-hover: var(--cta-cart-hover);
   --color-cta-buy: var(--cta-buy);
   --color-cta-buy-hover: var(--cta-buy-hover);
   --color-ink-primary: var(--ink-primary);
+  --color-ink-body: var(--ink-body);
   --color-ink-secondary: var(--ink-secondary);
   --color-ink-muted: var(--ink-muted);
   --color-status-savings: var(--status-savings);
   --color-status-warning: var(--status-warning);
   --color-border-subtle: var(--border-subtle);
+  --color-border-strong: var(--border-strong);
+  /* Soft brand-identity pills (card badges) — intentionally distinct from
+     --color-pigeon/--color-dubblin/--color-yera above, which drive the
+     saturated .brand-pigeon-style context accent, not a subtle label chip. */
+  --color-brand-pigeon-text: var(--brand-pigeon-text);
+  --color-brand-pigeon-bg: var(--brand-pigeon-bg);
+  --color-brand-yera-text: var(--brand-yera-text);
+  --color-brand-yera-bg: var(--brand-yera-bg);
+  --color-brand-dubblin-text: var(--brand-dubblin-text);
+  --color-brand-dubblin-bg: var(--brand-dubblin-bg);
 }
 
 :root {
@@ -163,43 +181,75 @@
   --sidebar-border: oklch(0.912 0.01 85);
   --sidebar-ring: var(--gold);
 
-  /* Swati Commerce design system: global page chrome (canvas/surface
-     backgrounds, CTA buttons, ink text, status colors) — Forest Emerald &
-     Warm Brass. --brand-primary-tint is named apart from --brand-tint above
-     on purpose: the latter still tracks the per-product-brand accent
-     (Pigeon/Dubblin/Yera), re-assigned per .brand-* context, and must not be
-     clobbered. */
-  --bg-canvas: #f6f7f4;
-  --bg-surface: #ffffff;
-  --bg-media: #f7f8f5;
+  /* Swati Commerce design system: global page chrome (surfaces, CTA buttons,
+     ink text, status colors, card geometry) — Forest Emerald & Warm Brass.
+     This block is the single place future redesigns edit: every component
+     consumes these through Tailwind utilities (bg-surface-canvas,
+     text-ink-body, rounded-card, ...), never a hardcoded hex. */
+  --surface-canvas: #f6f7f4;
+  --surface-card: #ffffff;
+  --surface-media: #f7f8f5;
+  --surface-subtle: #eceee9;
 
+  /* --brand-primary-tint is named apart from --brand-tint above on purpose:
+     the latter still tracks the per-product-brand accent (Pigeon/Dubblin/
+     Yera), re-assigned per .brand-* context, and must not be clobbered. */
   --brand-primary: #14362b;
   --brand-primary-hover: #0e271f;
   --brand-primary-tint: #e8f3ee;
   --brand-emerald-accent: #1f6f54;
+  --brand-emerald-soft: #e8f3ee;
 
-  --cta-cart: #b87d2b;
-  --cta-cart-hover: #9a6620;
-  --cta-buy: #1f6f54;
-  --cta-buy-hover: #175943;
+  --action-primary: #b87d2b;
+  --action-primary-hover: #9a6620;
+  --action-primary-soft: #fbf4e8;
 
   --ink-primary: #14362b;
-  --ink-secondary: #2d3b35;
+  --ink-body: #2d3b35;
   --ink-muted: #5f6b66;
 
-  --status-savings: #1f6f54;
-  --status-warning: #9a6620;
   --border-subtle: #e5e7e2;
+  --border-strong: #cfd4cc;
 
-  /* Subtle elevation for the sticky blue utility header, so it reads above
-     page content once it starts overlapping on scroll. */
+  /* Soft brand-identity pills for card badges ("PIGEON"/"YERA"/"DUBBLIN"),
+     distinct from the saturated --pigeon/--yera/--dubblin accents above. */
+  --brand-pigeon-text: #991b1b;
+  --brand-pigeon-bg: #fef2f2;
+  --brand-yera-text: #7c2d12;
+  --brand-yera-bg: #fff7ed;
+  --brand-dubblin-text: #115e59;
+  --brand-dubblin-bg: #f0fdfa;
+
+  /* Locked product-card geometry, consumed as arbitrary values
+     (p-[var(--card-padding)], w-[var(--card-carousel-width)]) so the grid
+     card and the homepage carousel tile share one source for both. */
+  --card-padding: 14px;
+  --card-carousel-width: 260px;
+
+  /* Resting elevation for a product card; --shadow-card-hover is the lift on
+     hover, fired on every card in a grid at once rather than one fixed bar. */
+  --shadow-card: 0 1px 2px 0 rgba(20, 54, 43, 0.04);
+  --shadow-card-hover: 0 12px 28px -12px rgba(20, 54, 43, 0.14);
+
+  /* Back-compat aliases: existing bg-canvas/bg-surface/bg-media,
+     text-ink-secondary, bg-cta-cart/bg-cta-buy and status-* utilities across
+     the app keep resolving to the same canonical values above. */
+  --bg-canvas: var(--surface-canvas);
+  --bg-surface: var(--surface-card);
+  --bg-media: var(--surface-media);
+  --cta-cart: var(--action-primary);
+  --cta-cart-hover: var(--action-primary-hover);
+  --cta-buy: var(--brand-emerald-accent);
+  --cta-buy-hover: #175943;
+  --ink-secondary: var(--ink-body);
+  --status-savings: var(--brand-emerald-accent);
+  --status-warning: var(--action-primary-hover);
+
+  /* Subtle elevation for the sticky utility header, so it reads above page
+     content once it starts overlapping on scroll. */
   --shadow-header:
     0 1px 2px 0 rgb(0 0 0 / 0.12),
     0 1px 0 0 rgb(0 0 0 / 0.06);
-
-  /* Lift for a product card on hover, lighter than --shadow-header since it
-     fires on every card in a grid at once rather than one fixed bar. */
-  --shadow-card-hover: 0 4px 12px 0 rgb(0 0 0 / 0.1);
 }
 
 .brand-pigeon {
