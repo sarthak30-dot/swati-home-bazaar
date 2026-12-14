@@ -63,8 +63,8 @@ function AdminPins() {
   return (
     <div className="max-w-xl space-y-6">
       <p className="text-sm text-muted-foreground">
-        Only PINs in this list receive retail delivery. Every other PIN is directed to
-        the bulk enquiry flow.
+        Only PINs in this list receive retail delivery. Every other PIN is directed to the bulk
+        enquiry flow.
       </p>
 
       <div className="rounded-2xl border border-border p-4 space-y-3">

@@ -12,7 +12,8 @@ export const Route = createFileRoute("/auth")({
       { title: "Sign in or create an account — Swati Enterprises" },
       {
         name: "description",
-        content: "Sign in to track orders, save addresses and build your wishlist at Swati Enterprises.",
+        content:
+          "Sign in to track orders, save addresses and build your wishlist at Swati Enterprises.",
       },
       { property: "og:title", content: "Sign in — Swati Enterprises" },
       { property: "og:description", content: "Access your orders, addresses and wishlist." },
@@ -116,7 +117,8 @@ function AuthPage() {
           </button>
 
           <div className="my-5 flex items-center gap-3 text-xs text-muted-foreground">
-            <span className="h-px flex-1 bg-border" /> or use email <span className="h-px flex-1 bg-border" />
+            <span className="h-px flex-1 bg-border" /> or use email{" "}
+            <span className="h-px flex-1 bg-border" />
           </div>
 
           <form onSubmit={submit} className="space-y-3">

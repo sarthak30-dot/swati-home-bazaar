@@ -32,7 +32,7 @@ export function VariantChip({
         disabled={disabled}
         onClick={onClick}
         className={cn(
-          "price-num flex min-w-[88px] flex-col items-center gap-0.5 rounded-[2px] border px-3 py-2 text-center transition-colors",
+          "price-num flex min-w-[88px] flex-col items-center gap-0.5 rounded-button border px-3 py-2 text-center transition-colors",
           disabled
             ? "cursor-not-allowed border-border-subtle bg-canvas text-ink-muted opacity-60"
             : active
@@ -65,7 +65,7 @@ export function VariantChip({
       aria-pressed={active}
       onClick={onClick}
       className={cn(
-        "price-num rounded-[2px] border font-medium transition-colors",
+        "price-num rounded-button border font-medium transition-colors",
         size === "compact" ? "px-2 py-1 text-[11px]" : "px-3 py-1.5 text-sm",
         active
           ? "border-brand-primary bg-brand-primary-tint font-semibold text-brand-primary"

@@ -235,7 +235,7 @@ function inventoryFor(
   if (stockQty > 0) {
     return {
       status: stockQty <= LOW_STOCK_THRESHOLD ? "low_stock" : "in_stock",
-      dispatchNote: "Dispatches from Chandni Chowk, Delhi in 24 hrs",
+      dispatchNote: "Dispatches from Gazipur, East Delhi in 24 hrs",
     };
   }
   if (packOrCartonQty != null && packOrCartonQty > MAX_RETAIL_PACK_QTY) {

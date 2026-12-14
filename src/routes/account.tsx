@@ -7,7 +7,10 @@ export const Route = createFileRoute("/account")({
   head: () => ({
     meta: [
       { title: "My account — Swati Enterprises" },
-      { name: "description", content: "Manage your Swati Enterprises orders, addresses and wishlist." },
+      {
+        name: "description",
+        content: "Manage your Swati Enterprises orders, addresses and wishlist.",
+      },
       { property: "og:title", content: "My account — Swati Enterprises" },
       { property: "og:description", content: "Orders, addresses and wishlist in one place." },
       { name: "robots", content: "noindex" },
@@ -33,7 +36,9 @@ function AccountLayout() {
   }, [loading, user, navigate]);
 
   if (loading || !user) {
-    return <div className="mx-auto max-w-7xl px-4 py-16 text-sm text-muted-foreground">Loading...</div>;
+    return (
+      <div className="mx-auto max-w-7xl px-4 py-16 text-sm text-muted-foreground">Loading...</div>
+    );
   }
 
   return (

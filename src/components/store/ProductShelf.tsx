@@ -124,7 +124,7 @@ export function ProductShelf({
     trackRef.current?.scrollBy({ left: delta, behavior: "smooth" });
 
   return (
-    <section className="rounded-[4px] border border-border-subtle bg-surface">
+    <section className="rounded-xl border border-border-subtle bg-surface">
       <div className="flex items-center justify-between gap-3 border-b border-border-subtle px-4 py-3">
         <h2 className="font-display text-base font-bold text-ink-primary sm:text-lg">{title}</h2>
         <a

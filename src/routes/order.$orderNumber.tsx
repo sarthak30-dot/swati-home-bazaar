@@ -44,7 +44,11 @@ function OrderConfirmation() {
   });
 
   if (isLoading) {
-    return <div className="mx-auto max-w-3xl px-4 py-16 text-sm text-muted-foreground">Loading order...</div>;
+    return (
+      <div className="mx-auto max-w-3xl px-4 py-16 text-sm text-muted-foreground">
+        Loading order...
+      </div>
+    );
   }
 
   if (!data) {
@@ -111,7 +115,8 @@ function OrderConfirmation() {
             <dd>{rupees(data.total)}</dd>
           </div>
           <p className="pt-1 text-xs text-muted-foreground">
-            Payment: {data.payment_method === "cod" ? "Cash on delivery" : "Online"} ({data.payment_status})
+            Payment: {data.payment_method === "cod" ? "Cash on delivery" : "Online"} (
+            {data.payment_status})
           </p>
         </dl>
       </section>
@@ -123,15 +128,22 @@ function OrderConfirmation() {
         </p>
         <p className="text-muted-foreground">
           {address.line1}
-          {address.line2 ? `, ${address.line2}` : ""}, {address.city}, {address.state} {address.pincode}
+          {address.line2 ? `, ${address.line2}` : ""}, {address.city}, {address.state}{" "}
+          {address.pincode}
         </p>
       </section>
 
       <div className="mt-6 flex flex-wrap gap-3">
-        <Link to="/account/orders" className="rounded-xl bg-gold px-5 py-3 text-sm font-semibold text-white">
+        <Link
+          to="/account/orders"
+          className="rounded-xl bg-gold px-5 py-3 text-sm font-semibold text-white"
+        >
           View all orders
         </Link>
-        <Link to="/shop" className="rounded-xl border border-border px-5 py-3 text-sm font-semibold">
+        <Link
+          to="/shop"
+          className="rounded-xl border border-border px-5 py-3 text-sm font-semibold"
+        >
           Continue shopping
         </Link>
       </div>

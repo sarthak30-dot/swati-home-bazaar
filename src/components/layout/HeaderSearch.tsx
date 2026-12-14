@@ -6,6 +6,7 @@ import { fetchProductGroups, searchProductGroups, type ProductGroup } from "@/li
 import { ProductImage } from "@/components/store/ProductImage";
 import { PriceBlock } from "@/components/store/PriceBlock";
 import { cn } from "@/lib/utils";
+import { matchBulkOnlyBrands } from "@/lib/company-profile";
 
 const DEBOUNCE_MS = 150;
 
@@ -41,6 +42,7 @@ export function HeaderSearch({
   }, [term]);
 
   const results = debounced.trim() && groups ? searchProductGroups(groups, debounced, 6) : [];
+  const bulkOnlyMatches = matchBulkOnlyBrands(debounced);
 
   const goToGroup = (group: ProductGroup) => {
     const variant = defaultVariant(group);
@@ -105,18 +107,39 @@ export function HeaderSearch({
           aria-label="Search products"
           autoComplete="off"
           className={cn(
-            "h-9 w-full rounded-[2px] bg-surface pl-9 pr-3 text-sm text-ink-primary placeholder:text-ink-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-primary md:h-10",
+            "h-9 w-full rounded-button bg-surface pl-9 pr-3 text-sm text-ink-primary placeholder:text-ink-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-primary md:h-10",
             inputClassName,
           )}
         />
       </form>
 
-      {open && results.length > 0 && (
+      {open && (results.length > 0 || bulkOnlyMatches.length > 0) && (
         <ul
           id={`${inputId}-listbox`}
           role="listbox"
-          className="absolute left-0 right-0 top-full z-50 mt-1 max-h-[70vh] overflow-y-auto rounded-[2px] border border-border-subtle bg-surface py-1 text-left shadow-lg"
+          className="absolute left-0 right-0 top-full z-50 mt-1 max-h-[70vh] overflow-y-auto rounded-button border border-border-subtle bg-surface py-1 text-left shadow-lg"
         >
+          {bulkOnlyMatches.map((brand) => (
+            <li key={brand.slug} role="option" aria-selected={false}>
+              <button
+                type="button"
+                onMouseDown={(e) => {
+                  e.preventDefault();
+                  setOpen(false);
+                  setTerm("");
+                  void navigate({ to: "/bulk-orders", search: { brand: brand.name } });
+                }}
+                className="flex w-full items-center gap-3 border-b border-border-subtle bg-status-warning/5 px-3 py-2 text-left hover:bg-status-warning/10"
+              >
+                <span className="shrink-0 rounded-button bg-status-warning/15 px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wide text-status-warning">
+                  Bulk order only
+                </span>
+                <span className="min-w-0 flex-1 truncate text-sm font-medium text-ink-primary">
+                  {brand.name}
+                </span>
+              </button>
+            </li>
+          ))}
           {results.map((group, index) => {
             const variant = defaultVariant(group);
             if (!variant) return null;
@@ -135,7 +158,7 @@ export function HeaderSearch({
                     index === highlighted ? "bg-canvas" : "hover:bg-canvas",
                   )}
                 >
-                  <span className="h-10 w-10 shrink-0 overflow-hidden rounded-[2px]">
+                  <span className="h-10 w-10 shrink-0 overflow-hidden rounded-button">
                     <ProductImage
                       name={group.baseName}
                       brandSlug={group.brand.toLowerCase()}

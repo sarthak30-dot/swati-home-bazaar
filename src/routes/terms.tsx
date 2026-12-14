@@ -42,8 +42,8 @@ export const Route = createFileRoute("/terms")({
       <section>
         <h2>Brand marks</h2>
         <p>
-          Pigeon, Dubblin and Yera are trademarks of their respective owners. Swati Enterprises is an
-          authorised retailer and not the manufacturer of these products.
+          Pigeon, Dubblin and Yera are trademarks of their respective owners. Swati Enterprises is
+          an authorised retailer and not the manufacturer of these products.
         </p>
       </section>
     </StaticPage>

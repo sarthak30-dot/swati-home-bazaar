@@ -13,12 +13,18 @@ export const Route = createFileRoute("/account/addresses")({
 
 const schema = z.object({
   full_name: z.string().trim().min(2, "Enter your full name").max(100),
-  phone: z.string().trim().regex(/^[6-9]\d{9}$/, "Enter a valid 10-digit mobile number"),
+  phone: z
+    .string()
+    .trim()
+    .regex(/^[6-9]\d{9}$/, "Enter a valid 10-digit mobile number"),
   line1: z.string().trim().min(5, "Enter your address").max(200),
   line2: z.string().trim().max(200),
   city: z.string().trim().min(2, "Enter your city").max(80),
   state: z.string().trim().min(2, "Enter your state").max(80),
-  pincode: z.string().trim().regex(/^\d{6}$/, "Enter a valid 6-digit pincode"),
+  pincode: z
+    .string()
+    .trim()
+    .regex(/^\d{6}$/, "Enter a valid 6-digit pincode"),
 });
 
 const EMPTY = {
@@ -142,7 +148,10 @@ function Addresses() {
       </div>
 
       {open ? (
-        <form onSubmit={save} className="grid max-w-2xl gap-3 rounded-2xl border border-border p-5 sm:grid-cols-2">
+        <form
+          onSubmit={save}
+          className="grid max-w-2xl gap-3 rounded-2xl border border-border p-5 sm:grid-cols-2"
+        >
           {field("full_name", "Full name", 100)}
           {field("phone", "Mobile number", 10)}
           <div className="sm:col-span-2">{field("line1", "Address line 1", 200)}</div>
@@ -151,7 +160,10 @@ function Addresses() {
           {field("state", "State", 80)}
           {field("pincode", "Pincode", 6)}
           <div className="flex items-end gap-2">
-            <button type="submit" className="rounded-xl bg-gold px-5 py-2.5 text-sm font-semibold text-white">
+            <button
+              type="submit"
+              className="rounded-xl bg-gold px-5 py-2.5 text-sm font-semibold text-white"
+            >
               Save address
             </button>
             <button

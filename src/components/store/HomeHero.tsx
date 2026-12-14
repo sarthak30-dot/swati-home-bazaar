@@ -1,146 +1,171 @@
 import { Link } from "@tanstack/react-router";
-import { Sparkles } from "lucide-react";
+import { Star, CheckCircle2 } from "lucide-react";
+import type { ProductGroup } from "@/lib/catalog";
+import { ProductImage, brandClass } from "@/components/store/ProductImage";
+import { rupees } from "@/lib/format";
 
-/** Words cycled through by the headline rotator. Keep to three: the CSS
- *  keyframe divides one 9s cycle into three equal 3s slots. */
-const ROTATING = ["every kitchen.", "every festival.", "every order."];
-
-/** Public bucket holding the photography sourced from the brands' own sites. */
-const SOURCED =
-  "https://nvrkfhjsnepwqgjhjekt.supabase.co/storage/v1/object/public/product-images/brand-sourced";
-
-/**
- * Collage of product photography, curated by hand.
- *
- * It used to be five Dubblin tiles, because Dubblin was once the only brand
- * with images above 800px. That is no longer true: 233 SKUs now carry
- * photography taken from the brands' own sites, Yera's at 3000px. Five tiles
- * of one brand also misrepresented the shop — Pigeon is 565 of 920 SKUs, and
- * the headline names three brands while the picture showed one, with
- * "Dubblin" printed across every bottle.
- *
- * So the set is balanced two Yera / two Pigeon / one Dubblin. Yera's are warm
- * lifestyle shots that carry the mood; Pigeon's are styled cutouts on white,
- * which sit happily on the cream tile. Dubblin has no sourced photography yet
- * — its site cannot be enumerated — so it keeps a catalogue page and the crop
- * that hides the wholesale header.
- *
- * To refresh: pick from `product_variants` where `image_source_url` is not
- * null, favouring images that are square and at least 1000px.
- */
-type Tile = {
-  src: string;
-  alt: string;
-  /** Grid placement; empty means a single cell. */
-  cls?: string;
-  tilt: string;
-  delay: string;
-  dur: string;
-  /** Catalogue page: zoom past the wholesale header at the top of the scan. */
-  crop?: boolean;
-  /** Hidden on the narrowest screens to keep the hero inside one phone screen. */
-  smallScreen?: boolean;
-};
-
-const TILES: Tile[] = [
-  {
-    src: `${SOURCED}/KR-0800.jpg`,
-    alt: "Yera glass storage jar of lentils on a kitchen counter",
-    cls: "col-span-2 row-span-2",
-    tilt: "-2deg",
-    delay: "0s",
-    dur: "7s",
-    smallScreen: true,
-  },
-  {
-    src: `${SOURCED}/19004521.webp`,
-    alt: "Pigeon digital air fryer with a basket of chips",
-    tilt: "3deg",
-    delay: "0.9s",
-    dur: "8.5s",
-    smallScreen: true,
-  },
-  {
-    src: `${SOURCED}/B12SB.jpg`,
-    alt: "Yera glass serving bowl filled with nuts",
-    tilt: "-4deg",
-    delay: "1.8s",
-    dur: "6.5s",
-    smallScreen: true,
-  },
-  {
-    src: "/images/products/dubblin/dolphin.jpg",
-    alt: "Dubblin insulated steel bottles",
-    tilt: "4deg",
-    delay: "0.4s",
-    dur: "9s",
-    crop: true,
-  },
-  {
-    src: `${SOURCED}/19003863.webp`,
-    alt: "Pigeon sandwich toaster",
-    tilt: "-3deg",
-    delay: "1.3s",
-    dur: "7.5s",
-  },
-  // Sixth tile fills the last cell: with five, the 3x3 grid left its
-  // bottom-right corner empty and the collage never resolved to a rectangle.
-  {
-    src: `${SOURCED}/KSM-235.jpg`,
-    alt: "Yera wood-lidded glass storage jars of almonds and sweets",
-    tilt: "2deg",
-    delay: "2.2s",
-    dur: "8s",
-  },
+const TRUST_ITEMS = [
+  "100% Genuine Products",
+  "Authorised Distributor Pricing",
+  "Pan-India Bulk Shipping",
 ];
 
-export function HomeHero() {
-  return (
-    <section className="relative overflow-hidden border-b border-border">
-      <div className="hero-mesh absolute inset-0 -z-10" aria-hidden="true" />
+type HeroPick = {
+  group: ProductGroup;
+  /** Grid slot: upper-left, center (largest, foreground) or lower-right. */
+  slot: "upper" | "center" | "lower";
+};
 
-      <div className="mx-auto grid max-w-7xl items-center gap-8 px-4 py-10 sm:gap-10 lg:grid-cols-[1.05fr_1fr] lg:py-16">
+function defaultVariant(group: ProductGroup) {
+  return group.variants.find((v) => v.id === group.defaultVariantId) ?? group.variants[0]!;
+}
+
+const SLOT_STYLE: Record<HeroPick["slot"], string> = {
+  upper: "left-0 top-0 z-10 w-36 animate-float sm:w-40",
+  center: "left-1/2 top-1/3 z-20 w-44 -translate-x-1/2 animate-float sm:w-52",
+  lower: "bottom-0 right-0 z-30 w-32 animate-float sm:w-36",
+};
+
+const SLOT_DELAY: Record<HeroPick["slot"], string> = {
+  upper: "0s",
+  center: "0.9s",
+  lower: "1.8s",
+};
+
+const SLOT_DURATION: Record<HeroPick["slot"], string> = {
+  upper: "6s",
+  center: "7.2s",
+  lower: "6.5s",
+};
+
+/** One floating product tile in the hero's orbit — real catalogue data only. */
+function HeroProductCard({ pick }: { pick: HeroPick }) {
+  const variant = defaultVariant(pick.group);
+  const hasDiscount =
+    variant.pricing.discountPercent > 0 && variant.pricing.mrp > variant.pricing.sellingPrice;
+
+  return (
+    <Link
+      to="/product/$slug"
+      params={{ slug: pick.group.slug }}
+      search={{ variant: variant.sku }}
+      className={`absolute rounded-card border border-border-subtle bg-surface p-3 shadow-xl transition-transform hover:-translate-y-1 ${SLOT_STYLE[pick.slot]}`}
+      style={
+        {
+          "--tilt": "0deg",
+          animationDelay: SLOT_DELAY[pick.slot],
+          animationDuration: SLOT_DURATION[pick.slot],
+        } as React.CSSProperties
+      }
+    >
+      <div className="aspect-square overflow-hidden rounded-media bg-media">
+        <ProductImage
+          name={pick.group.baseName}
+          brandSlug={pick.group.brand.toLowerCase()}
+          imageUrl={variant.media.primaryImage}
+          {...(variant.capacity !== undefined ? { capacity: variant.capacity } : {})}
+        />
+      </div>
+      <p className="mt-2 text-[10px] font-semibold uppercase tracking-wide text-ink-muted">
+        {pick.group.brand}
+      </p>
+      <p className="line-clamp-1 text-xs font-semibold text-ink-primary">{pick.group.baseName}</p>
+      {variant.rating != null && (
+        <p className="mt-0.5 flex items-center gap-1 text-[11px] text-ink-muted">
+          <Star className="h-3 w-3 fill-action-primary text-action-primary" />
+          {variant.rating.toFixed(1)}
+          {variant.ratingCount ? ` (${variant.ratingCount.toLocaleString("en-IN")} reviews)` : null}
+        </p>
+      )}
+      <p className="price-num mt-1 flex items-baseline gap-1.5">
+        <span className="text-sm font-bold text-ink-primary">
+          {rupees(variant.pricing.sellingPrice)}
+        </span>
+        {hasDiscount && (
+          <span className="rounded bg-action-primary/10 px-1 text-[10px] font-bold text-action-primary">
+            {variant.pricing.discountPercent}% OFF
+          </span>
+        )}
+      </p>
+    </Link>
+  );
+}
+
+/**
+ * Split hero: copy + trust signals on the left, three real floating product
+ * cards orbiting over a slowly rotating ring motif on the right.
+ *
+ * Picks are the best-rated, photographed product from each brand shelf
+ * (already curated by `curateGroupsForShelf`) — no invented prices, ratings
+ * or review counts, unlike a generic mock.
+ */
+export function HomeHero({
+  pigeon,
+  dubblin,
+  yera,
+  totalGroups,
+  totalSkus,
+}: {
+  pigeon?: ProductGroup;
+  dubblin?: ProductGroup;
+  yera?: ProductGroup;
+  totalGroups: number;
+  totalSkus: number;
+}) {
+  const picks: HeroPick[] = [
+    ...(yera ? [{ group: yera, slot: "upper" as const }] : []),
+    ...(pigeon ? [{ group: pigeon, slot: "center" as const }] : []),
+    ...(dubblin ? [{ group: dubblin, slot: "lower" as const }] : []),
+  ];
+
+  return (
+    <section className="relative overflow-hidden border-b border-border-subtle bg-canvas">
+      <div className="mx-auto grid max-w-7xl items-center gap-10 px-4 py-10 lg:grid-cols-12 lg:py-16">
         {/* ---- copy ---- */}
-        <div>
+        <div className="lg:col-span-5">
           <span
-            className="animate-rise inline-flex items-center gap-1.5 rounded-full border border-gold/30 bg-white/70 px-3 py-1 text-xs font-semibold uppercase tracking-wide text-gold backdrop-blur"
+            className="animate-rise inline-flex items-center gap-1.5 rounded-full border border-border-subtle bg-surface px-3 py-1 text-xs font-semibold uppercase tracking-wide text-ink-secondary"
             style={{ animationDelay: "0.05s" }}
           >
-            <Sparkles className="h-3.5 w-3.5" />
-            Chandni Chowk, Delhi
+            <Star
+              className="h-3.5 w-3.5 fill-action-primary text-action-primary"
+              aria-hidden="true"
+            />
+            Authorised Distributor
           </span>
 
           <h1
-            className="animate-rise mt-5 font-display text-4xl font-bold leading-[1.1] sm:text-5xl lg:text-6xl"
+            className="animate-rise mt-5 font-display text-4xl font-bold leading-[1.1] text-brand-primary sm:text-5xl lg:text-6xl"
             style={{ animationDelay: "0.15s" }}
           >
-            Built for
-            {/* The rotator is inline-grid so all three words occupy one cell;
-                the tallest word therefore sets the height and the line below
-                never shifts as the words swap. */}
-            <span className="word-rotator relative ml-3 inline-grid text-left align-baseline">
-              {ROTATING.map((word, i) => (
-                <span
-                  key={word}
-                  /* Only the first word is exposed to assistive tech. All three
-                     are in the DOM at once, so without this a screen reader
-                     announces the heading as one run-on sentence. */
-                  aria-hidden={i > 0}
-                  className="animate-word col-start-1 row-start-1 whitespace-nowrap text-gold"
-                  style={{ animationDelay: `${i * 3}s` }}
-                >
-                  {word}
-                </span>
-              ))}
-            </span>
+            Genuine Pigeon,{" "}
+            <span className="relative inline-block">
+              Dubblin
+              <svg
+                aria-hidden="true"
+                viewBox="0 0 120 14"
+                className="absolute -bottom-1.5 left-0 h-3 w-full text-action-primary"
+                preserveAspectRatio="none"
+              >
+                <path
+                  d="M2 11C20 2 100 2 118 11"
+                  stroke="currentColor"
+                  strokeWidth="4"
+                  strokeLinecap="round"
+                  fill="none"
+                />
+              </svg>
+            </span>{" "}
+            &amp; Yera
           </h1>
 
           <p
-            className="animate-rise mt-5 max-w-xl text-base text-foreground/75 sm:text-lg"
+            className="animate-rise mt-5 max-w-xl text-base text-ink-secondary sm:text-lg"
             style={{ animationDelay: "0.25s" }}
           >
-            Over 900 genuine SKUs from Pigeon, Dubblin and Yera Glassware &mdash; delivered across
-            Delhi, and shipped pan-India for bulk orders.
+            {totalSkus > 0 ? `${totalSkus.toLocaleString("en-IN")}+` : "900+"} genuine SKUs across{" "}
+            {totalGroups > 0 ? totalGroups.toLocaleString("en-IN") : "our"} product lines — retail
+            delivery across Delhi, wholesale &amp; bulk orders shipped pan-India.
           </p>
 
           <div
@@ -149,78 +174,60 @@ export function HomeHero() {
           >
             <Link
               to="/shop"
-              className="rounded-xl bg-gold px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-gold/25 transition hover:-translate-y-0.5 hover:opacity-90"
+              className="rounded-button bg-action-primary px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-action-primary/25 transition hover:-translate-y-0.5 hover:bg-action-primary-hover"
             >
               Shop all products
             </Link>
             <Link
               to="/bulk-orders"
-              className="rounded-xl border border-gold bg-white/60 px-6 py-3 text-sm font-semibold text-gold backdrop-blur transition hover:-translate-y-0.5 hover:bg-gold/10"
+              className="rounded-button border border-brand-primary px-6 py-3 text-sm font-semibold text-brand-primary transition hover:-translate-y-0.5 hover:bg-brand-primary-tint"
             >
-              Enquire about bulk orders
+              Bulk Quote
             </Link>
           </div>
 
-          <dl
-            className="animate-rise mt-8 flex flex-wrap gap-x-8 gap-y-3"
-            style={{ animationDelay: "0.45s" }}
-          >
-            {[
-              ["900+", "Products"],
-              ["3", "Trusted brands"],
-              ["Pan-India", "Bulk delivery"],
-            ].map(([value, label]) => (
-              <div key={label}>
-                <dt className="font-display text-2xl font-bold text-gold">{value}</dt>
-                <dd className="text-xs text-muted-foreground">{label}</dd>
-              </div>
+          <ul className="animate-rise mt-8 space-y-2" style={{ animationDelay: "0.45s" }}>
+            {TRUST_ITEMS.map((item) => (
+              <li key={item} className="flex items-center gap-2 text-sm text-ink-secondary">
+                <CheckCircle2
+                  className="h-4 w-4 shrink-0 text-brand-emerald-accent"
+                  aria-hidden="true"
+                />
+                {item}
+              </li>
             ))}
-          </dl>
+          </ul>
         </div>
 
-        {/* ---- drifting collage ---- */}
-        {/* Fixed row heights keep the collage from ballooning on narrow screens,
-            where it sits under the copy rather than beside it. The two tiles
-            that carry no brand of their own are dropped below sm so the whole
-            hero still fits a phone screen. */}
+        {/* ---- orbit ---- */}
         <div
-          className="animate-rise grid auto-rows-[6rem] grid-cols-3 gap-3 sm:auto-rows-[8.5rem] sm:gap-4 lg:auto-rows-[9.5rem]"
+          className="animate-rise relative min-h-[320px] lg:col-span-7 lg:min-h-[440px]"
           style={{ animationDelay: "0.3s" }}
-          aria-hidden="true"
         >
-          {TILES.map((t, i) => (
+          <svg
+            aria-hidden="true"
+            viewBox="0 0 400 400"
+            className="animate-orbit absolute left-1/2 top-1/2 h-[26rem] w-[26rem] -translate-x-1/2 -translate-y-1/2 text-border-subtle sm:h-[32rem] sm:w-[32rem]"
+          >
+            <circle cx="200" cy="200" r="190" stroke="currentColor" strokeWidth="1" fill="none" />
+            <circle cx="200" cy="200" r="150" stroke="currentColor" strokeWidth="1" fill="none" />
+            <circle cx="200" cy="200" r="110" stroke="currentColor" strokeWidth="1" fill="none" />
+            <path
+              d="M200 10 A190 190 0 0 1 390 200"
+              stroke="var(--cta-cart)"
+              strokeOpacity="0.45"
+              strokeWidth="2"
+              fill="none"
+            />
+          </svg>
+
+          {picks.length > 0 ? (
+            picks.map((pick) => <HeroProductCard key={pick.group.groupId} pick={pick} />)
+          ) : (
             <div
-              key={t.src}
-              className={[
-                "animate-float overflow-hidden rounded-2xl border border-white/60 bg-card shadow-xl",
-                t.cls ?? "",
-                t.smallScreen ? "" : "hidden sm:block",
-              ].join(" ")}
-              style={
-                {
-                  "--tilt": t.tilt,
-                  animationDelay: t.delay,
-                  animationDuration: t.dur,
-                } as React.CSSProperties
-              }
-            >
-              <img
-                src={t.src}
-                alt={t.alt}
-                loading={i === 0 ? "eager" : "lazy"}
-                {...(i === 0 ? { fetchPriority: "high" as const } : {})}
-                /* Sourced photography is already framed on the product, so it
-                   is shown as-is. A catalogue page is not: origin-bottom
-                   anchors the zoom to the foot of the frame so scaling pushes
-                   the wholesale header off the top. */
-                className={
-                  t.crop
-                    ? "h-full w-full origin-bottom scale-[1.55] object-cover object-bottom"
-                    : "h-full w-full object-cover"
-                }
-              />
-            </div>
-          ))}
+              className={`${brandClass("")} absolute left-1/2 top-1/2 h-40 w-40 -translate-x-1/2 -translate-y-1/2 rounded-card border border-border-subtle bg-surface`}
+            />
+          )}
         </div>
       </div>
     </section>

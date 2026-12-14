@@ -8,6 +8,7 @@ const BRAND_CLASS: Record<string, string> = {
   yera: "brand-yera",
 };
 
+// eslint-disable-next-line react-refresh/only-export-components -- plain helper, not a component; fine for a non-HMR-sensitive module
 export function brandClass(slug?: string | null) {
   return (slug && BRAND_CLASS[slug]) || "";
 }
@@ -21,6 +22,7 @@ export function brandClass(slug?: string | null) {
  * A real `image_url` always wins — the manifest is a fallback, never an
  * override.
  */
+// eslint-disable-next-line react-refresh/only-export-components -- plain helper, not a component; fine for a non-HMR-sensitive module
 export function resolveProductImage(
   imageUrl?: string | null,
   variantCode?: string | null,

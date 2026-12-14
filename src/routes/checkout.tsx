@@ -15,7 +15,10 @@ export const Route = createFileRoute("/checkout")({
       { title: "Checkout — Swati Enterprises" },
       { name: "description", content: "Confirm your delivery address and place your order." },
       { property: "og:title", content: "Checkout — Swati Enterprises" },
-      { property: "og:description", content: "Secure checkout with cash on delivery across Delhi NCR." },
+      {
+        property: "og:description",
+        content: "Secure checkout with cash on delivery across Delhi NCR.",
+      },
     ],
   }),
   component: Checkout,
@@ -23,12 +26,18 @@ export const Route = createFileRoute("/checkout")({
 
 const addressSchema = z.object({
   full_name: z.string().trim().min(2, "Enter your full name").max(100),
-  phone: z.string().trim().regex(/^[6-9]\d{9}$/, "Enter a valid 10-digit mobile number"),
+  phone: z
+    .string()
+    .trim()
+    .regex(/^[6-9]\d{9}$/, "Enter a valid 10-digit mobile number"),
   line1: z.string().trim().min(5, "Enter your address").max(200),
   line2: z.string().trim().max(200).optional(),
   city: z.string().trim().min(2, "Enter your city").max(80),
   state: z.string().trim().min(2, "Enter your state").max(80),
-  pincode: z.string().trim().regex(/^\d{6}$/, "Enter a valid 6-digit pincode"),
+  pincode: z
+    .string()
+    .trim()
+    .regex(/^\d{6}$/, "Enter a valid 6-digit pincode"),
 });
 
 type AddressForm = z.infer<typeof addressSchema>;
@@ -202,14 +211,19 @@ function Checkout() {
   };
 
   if (authLoading || !user) {
-    return <div className="mx-auto max-w-7xl px-4 py-16 text-sm text-muted-foreground">Loading...</div>;
+    return (
+      <div className="mx-auto max-w-7xl px-4 py-16 text-sm text-muted-foreground">Loading...</div>
+    );
   }
 
   if (!items.length) {
     return (
       <div className="mx-auto max-w-2xl px-4 py-20 text-center">
         <h1 className="font-display text-2xl font-bold">Nothing to check out</h1>
-        <Link to="/shop" className="mt-6 inline-block rounded-xl bg-gold px-6 py-3 text-sm font-semibold text-white">
+        <Link
+          to="/shop"
+          className="mt-6 inline-block rounded-xl bg-gold px-6 py-3 text-sm font-semibold text-white"
+        >
           Browse products
         </Link>
       </div>
@@ -282,7 +296,9 @@ function Checkout() {
               <div className="mt-4 grid gap-3 sm:grid-cols-2">
                 {field("full_name", "Full name", { maxLength: 100 })}
                 {field("phone", "Mobile number", { maxLength: 10, inputMode: "numeric" })}
-                <div className="sm:col-span-2">{field("line1", "Address line 1", { maxLength: 200 })}</div>
+                <div className="sm:col-span-2">
+                  {field("line1", "Address line 1", { maxLength: 200 })}
+                </div>
                 <div className="sm:col-span-2">
                   {field("line2", "Address line 2 (optional)", { maxLength: 200 })}
                 </div>

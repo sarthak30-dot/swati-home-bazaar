@@ -166,7 +166,7 @@ function ProductPage() {
     return (
       <div className="mx-auto max-w-7xl px-4 py-10">
         <div className="grid gap-4 lg:grid-cols-12">
-          <div className="aspect-square animate-pulse rounded-[4px] bg-muted lg:col-span-5" />
+          <div className="aspect-square animate-pulse rounded-xl bg-muted lg:col-span-5" />
           <div className="space-y-4 lg:col-span-7">
             <div className="h-6 w-3/4 animate-pulse rounded bg-muted" />
             <div className="h-4 w-1/3 animate-pulse rounded bg-muted" />
@@ -200,7 +200,10 @@ function ProductPage() {
 
   const handleBuyNow = async () => {
     if (bulkOnly) {
-      void navigate({ to: "/bulk-orders" });
+      void navigate({
+        to: "/bulk-orders",
+        search: { sku: activeVariant.sku, capacity: activeVariant.label },
+      });
       return;
     }
     if (unavailable) return;
@@ -226,7 +229,7 @@ function ProductPage() {
         <div className="grid gap-4 lg:grid-cols-12">
           {/* Left sticky column: gallery + pinned actions */}
           <div className="lg:sticky lg:top-20 lg:col-span-5 lg:self-start">
-            <div className="relative rounded-[4px] border border-[#E0E0E0] bg-white p-4">
+            <div className="relative rounded-xl border border-border-subtle bg-white p-4">
               <button
                 type="button"
                 aria-label={
@@ -254,7 +257,7 @@ function ProductPage() {
                         type="button"
                         onClick={() => setGalleryIndex(i)}
                         className={cn(
-                          "aspect-square overflow-hidden rounded-[2px] border-2",
+                          "aspect-square overflow-hidden rounded-button border-2",
                           i === galleryIndex ? "border-brand-primary" : "border-border-subtle",
                         )}
                       >
@@ -265,7 +268,7 @@ function ProductPage() {
                 )}
 
                 <div className="min-w-0 flex-1">
-                  <div className="aspect-square overflow-hidden rounded-[4px] bg-media">
+                  <div className="aspect-square overflow-hidden rounded-xl bg-media">
                     <ProductImage
                       name={group.baseName}
                       brandSlug={brandSlug}
@@ -283,7 +286,7 @@ function ProductPage() {
                           type="button"
                           onClick={() => setGalleryIndex(i)}
                           className={cn(
-                            "aspect-square w-14 shrink-0 overflow-hidden rounded-[2px] border-2",
+                            "aspect-square w-14 shrink-0 overflow-hidden rounded-button border-2",
                             i === galleryIndex ? "border-brand-primary" : "border-border-subtle",
                           )}
                         >
@@ -315,18 +318,19 @@ function ProductPage() {
                   BUY NOW / BULK QUOTE
                 </Button>
               </div>
-              <a
-                href={`/bulk-orders?sku=${encodeURIComponent(activeVariant.sku)}&capacity=${encodeURIComponent(activeVariant.label)}`}
+              <Link
+                to="/bulk-orders"
+                search={{ sku: activeVariant.sku, capacity: activeVariant.label }}
                 className="mt-3 hidden text-center text-xs font-medium text-ink-muted hover:text-brand-primary hover:underline lg:block"
               >
                 Request Wholesale / Bulk Quote
-              </a>
+              </Link>
             </div>
           </div>
 
           {/* Right scrolling column: breadcrumb, title, price, selector, specs */}
           <div className="space-y-4 lg:col-span-7">
-            <div className="rounded-[4px] border border-[#E0E0E0] bg-white p-5 md:p-6">
+            <div className="rounded-xl border border-border-subtle bg-white p-5 md:p-6">
               <nav className="flex flex-wrap items-center gap-1 text-xs text-ink-muted">
                 <Link to="/" className="hover:text-brand-primary">
                   Home
@@ -413,7 +417,7 @@ function ProductPage() {
                 </div>
               )}
 
-              <div className="mt-5 flex items-center gap-2 rounded-[4px] border border-border-subtle bg-canvas px-3 py-2.5">
+              <div className="mt-5 flex items-center gap-2 rounded-xl border border-border-subtle bg-canvas px-3 py-2.5">
                 <span aria-hidden="true" className="h-2 w-2 shrink-0 rounded-full bg-[#388E3C]" />
                 <p className="text-sm text-ink-secondary">{activeVariant.inventory.dispatchNote}</p>
               </div>
@@ -447,9 +451,9 @@ function ProductPage() {
               )}
             </div>
 
-            <div className="rounded-[4px] border border-[#E0E0E0] bg-white p-5 md:p-6">
+            <div className="rounded-xl border border-border-subtle bg-white p-5 md:p-6">
               <h2 className="text-base font-bold text-ink-primary">Specifications</h2>
-              <div className="mt-3 overflow-hidden rounded-[2px] border border-border-subtle">
+              <div className="mt-3 overflow-hidden rounded-button border border-border-subtle">
                 {specRows.map(([k, v], i) => (
                   <div
                     key={k}
@@ -458,8 +462,8 @@ function ProductPage() {
                       i > 0 && "border-t border-border-subtle",
                     )}
                   >
-                    <dt className="bg-canvas px-3 py-2.5 text-sm text-[#878787]">{k}</dt>
-                    <dd className="px-3 py-2.5 text-sm text-[#212121]">{v}</dd>
+                    <dt className="bg-canvas px-3 py-2.5 text-sm text-ink-muted">{k}</dt>
+                    <dd className="px-3 py-2.5 text-sm text-ink-primary">{v}</dd>
                   </div>
                 ))}
               </div>
@@ -481,7 +485,7 @@ function ProductPage() {
       </div>
 
       {/* Mobile sticky action bar, mirrors the desktop pinned pair. */}
-      <div className="fixed inset-x-0 bottom-0 z-40 flex border-t border-[#E0E0E0] bg-white pb-[env(safe-area-inset-bottom)] lg:hidden">
+      <div className="fixed inset-x-0 bottom-0 z-40 flex border-t border-border-subtle bg-white pb-[env(safe-area-inset-bottom)] lg:hidden">
         <Button
           type="button"
           variant="cart"
