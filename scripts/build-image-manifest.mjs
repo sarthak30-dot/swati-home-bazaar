@@ -72,6 +72,56 @@ for (const brand of BRANDS) {
   }
 }
 
+// Tier 3 only shares a leading word; a product family with colour or size
+// siblings can match a file for the WRONG sibling (e.g. "Flat Tawa 310" ->
+// a photo of "Flat Tawa 280"). Reject the match when the product name and
+// the file name each carry a size/colour word and those words disagree.
+const SIZE_RE = /(\d+(?:\.\d+)?)\s*(ml|l|cm|mm|inch|in|w|watt|ltr|litre|pc|pcs|burner|kg|g)\b/gi;
+const COLOUR_WORDS = [
+  "red","blue","green","yellow","pink","purple","orange","black","white","grey","gray",
+  "maroon","navy","olive","coral","galaxy","azure","brown","silver","gold","peach","teal",
+  "beige","cream","wine","mint","lavender","rust","turquoise",
+];
+const UNIT_NORM = { ltr: "l", litre: "l", watt: "w", in: "inch" };
+const sizeTokens = (s) =>
+  new Set(
+    [...s.toLowerCase().matchAll(SIZE_RE)].map(
+      ([, num, unit]) => `${num.replace(".", "")}${UNIT_NORM[unit.toLowerCase()] ?? unit.toLowerCase()}`,
+    ),
+  );
+const colourTokens = (s) => {
+  const low = s.toLowerCase();
+  return new Set(COLOUR_WORDS.filter((c) => low.includes(c)));
+};
+const disjoint = (a, b) => a.size && b.size && ![...a].some((x) => b.has(x));
+
+// Some head-word collisions are not a sibling at all but a different kind of
+// product entirely (a tawa photo landing on a mop, a mixer-jar product
+// landing on an emergency lamp). Flag those by product category too.
+const CATEGORY_GROUPS = [
+  ["tawa"],
+  ["kadai"],
+  ["casserole"],
+  ["fry pan", "frypan"],
+  ["mop"],
+  ["cooker"],
+  ["lamp"],
+  ["mixer", "grinder", "blender", "jar"],
+];
+function categoryOf(s) {
+  const low = s.toLowerCase();
+  return CATEGORY_GROUPS.find((group) => group.some((w) => low.includes(w)));
+}
+function sameProduct(productName, fileStem) {
+  const fileWords = fileStem.replace(/-/g, " ");
+  if (disjoint(sizeTokens(productName), sizeTokens(fileWords))) return false;
+  if (disjoint(colourTokens(productName), colourTokens(fileWords))) return false;
+  const c1 = categoryOf(productName);
+  const c2 = categoryOf(fileWords);
+  if (c1 && c2 && c1 !== c2) return false;
+  return true;
+}
+
 // --- 2. pull the catalogue in pages ---------------------------------------
 const variants = [];
 for (let offset = 0; ; offset += 1000) {
@@ -118,7 +168,10 @@ for (const v of variants) {
       [...files[brand].entries()].find(
         ([k]) => k.startsWith(slugTail) && k.length - slugTail.length <= 5,
       )?.[1]) ||
-    headIndex[brand].get(head(rawTail));
+    (() => {
+      const h = headIndex[brand].get(head(rawTail));
+      return h && sameProduct(v.products.name ?? rawTail, h.replace(/\.[^.]+$/, "")) ? h : undefined;
+    })();
 
   if (!hit) {
     stats[brand].missed++;
