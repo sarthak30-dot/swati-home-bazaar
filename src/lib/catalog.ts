@@ -143,6 +143,16 @@ export type ShopFilters = {
 
 export const PAGE_SIZE = 24;
 
+/**
+ * PostgREST's `or=(...)` takes a comma-separated list inside parentheses, so a
+ * search term containing `,`, `(` or `)` would be parsed as filter syntax
+ * rather than as text. Strip those rather than reject the search (mirrors
+ * src/lib/admin-inventory.ts's sanitiseSearch).
+ */
+function sanitiseShopSearch(raw: string | undefined): string {
+  return (raw ?? "").replace(/[,()"]/g, " ").trim();
+}
+
 export async function fetchBrands(): Promise<Brand[]> {
   const { data, error } = await supabase
     .from("brands")
@@ -198,7 +208,16 @@ export async function fetchShop(filters: ShopFilters) {
   if (filters.maxPrice != null) query = query.lte("selling_price", filters.maxPrice);
   if (filters.minRating != null) query = query.gte("rating", filters.minRating);
   if (filters.minDiscount != null) query = query.gte("discount_pct", filters.minDiscount);
-  if (filters.q) query = query.ilike("product_name", `%${filters.q}%`);
+
+  // Match each word of the query against brand + title + model code + category
+  // combined, so a multi-word search like "Dubblin Modern" finds a product
+  // whose brand and title each carry one of the words, not just a single
+  // column containing the whole phrase.
+  for (const term of sanitiseShopSearch(filters.q).split(/\s+/).filter(Boolean)) {
+    query = query.or(
+      `product_name.ilike.%${term}%,brand_name.ilike.%${term}%,category_name.ilike.%${term}%,variant_code.ilike.%${term}%`,
+    );
+  }
 
   switch (filters.sort) {
     case "price_asc":
