@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { Package } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { IMAGE_BY_VARIANT, IMAGE_BY_SLUG } from "@/lib/product-images.generated";
@@ -55,7 +56,12 @@ export function ProductImage({
   className?: string;
 }) {
   const src = resolveProductImage(imageUrl, variantCode, productSlug);
-  if (src) {
+  // A resolved URL can still 404 or hang (stale/unreachable external hosts
+  // some rows still point at) — an <img> with no error handling then shows
+  // the browser's own broken-image icon, a blank grey box, instead of this
+  // card's brand-tinted placeholder.
+  const [failed, setFailed] = useState(false);
+  if (src && !failed) {
     // Dubblin assets are catalogue pages: the top quarter carries wholesale
     // text ("Ctn. 24 Pcs", "MRP Rs. 939/-") above the product shot. Biasing the
     // crop downwards frames the product and keeps trade pricing — which can
@@ -66,6 +72,7 @@ export function ProductImage({
         src={src}
         alt={name}
         loading="lazy"
+        onError={() => setFailed(true)}
         className={cn(
           "h-full w-full object-cover transition-transform duration-500 group-hover:scale-105",
           isCatalogueSheet && "origin-bottom scale-[1.4] object-bottom",

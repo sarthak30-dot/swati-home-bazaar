@@ -98,12 +98,13 @@ export function ProductCard({
         search={{ variant: activeVariant.sku }}
         className="block focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary"
       >
-        <div className="relative aspect-[4/3] overflow-hidden rounded-media border border-border-subtle bg-surface-media p-3">
+        <div className="relative flex aspect-[4/3] items-center justify-center overflow-hidden rounded-media border border-border-subtle bg-surface-media p-3">
           <ProductImage
             name={group.baseName}
             brandSlug={group.brand.toLowerCase()}
             imageUrl={activeVariant.media.primaryImage}
             {...(activeVariant.capacity !== undefined ? { capacity: activeVariant.capacity } : {})}
+            className="object-contain"
           />
           {out && (
             <span className="absolute inset-x-0 bottom-0 bg-ink-primary/80 py-1 text-center text-[11px] font-semibold text-white">
@@ -117,7 +118,7 @@ export function ProductCard({
           )}
         </div>
 
-        <div className="mt-2 flex items-center gap-1.5">
+        <div className="mt-2 flex h-4 items-center gap-1.5 overflow-hidden">
           <BrandPill brand={group.brand} />
           {!compact && pack && (
             <Badge variant="tag" className="px-1.5 py-0 text-[10px]">
@@ -136,7 +137,7 @@ export function ProductCard({
       </Link>
 
       {!compact && (
-        <div className="mt-2 flex min-h-[2rem] flex-wrap items-center gap-1.5">
+        <div className="mt-2 flex h-7 flex-nowrap items-center gap-1.5 overflow-hidden">
           {group.variants.length > 1 ? (
             <>
               {chips.map((variant) => (
