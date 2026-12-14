@@ -2,8 +2,6 @@ import { Link } from "@tanstack/react-router";
 import { Star, CheckCircle2 } from "lucide-react";
 import type { ProductGroup } from "@/lib/catalog";
 import { ProductImage, brandClass } from "@/components/store/ProductImage";
-import { BrandPill } from "@/components/store/BrandPill";
-import { rupees } from "@/lib/format";
 
 const TRUST_ITEMS = [
   "100% Genuine Products",
@@ -11,111 +9,64 @@ const TRUST_ITEMS = [
   "Pan-India Bulk Shipping",
 ];
 
-type HeroPick = {
-  group: ProductGroup;
-  /** Grid slot: upper-left, center (largest, foreground) or lower-right. */
-  slot: "upper" | "center" | "lower";
-};
+/** Grid slot: four tiles orbiting the ring motif, largest in the centre. */
+const SLOT_STYLE = [
+  "left-0 top-0 z-10 w-28 animate-float sm:w-36",
+  "right-0 top-4 z-10 w-24 animate-float sm:w-32",
+  "left-1/2 top-1/3 z-20 w-40 -translate-x-1/2 animate-float sm:w-52",
+  "bottom-0 left-4 z-30 w-24 animate-float sm:w-32",
+  "bottom-2 right-0 z-30 w-28 animate-float sm:w-36",
+] as const;
+
+const SLOT_DELAY = ["0s", "0.6s", "0.9s", "1.3s", "1.8s"] as const;
+const SLOT_DURATION = ["6s", "6.8s", "7.2s", "6.3s", "6.5s"] as const;
 
 function defaultVariant(group: ProductGroup) {
   return group.variants.find((v) => v.id === group.defaultVariantId) ?? group.variants[0]!;
 }
 
-const SLOT_STYLE: Record<HeroPick["slot"], string> = {
-  upper: "left-0 top-0 z-10 w-36 animate-float sm:w-40",
-  center: "left-1/2 top-1/3 z-20 w-44 -translate-x-1/2 animate-float sm:w-52",
-  lower: "bottom-0 right-0 z-30 w-32 animate-float sm:w-36",
-};
-
-const SLOT_DELAY: Record<HeroPick["slot"], string> = {
-  upper: "0s",
-  center: "0.9s",
-  lower: "1.8s",
-};
-
-const SLOT_DURATION: Record<HeroPick["slot"], string> = {
-  upper: "6s",
-  center: "7.2s",
-  lower: "6.5s",
-};
-
-/** One floating product tile in the hero's orbit — real catalogue data only. */
-function HeroProductCard({ pick }: { pick: HeroPick }) {
-  const variant = defaultVariant(pick.group);
-  const hasDiscount =
-    variant.pricing.discountPercent > 0 && variant.pricing.mrp > variant.pricing.sellingPrice;
+/** One floating best-seller tile — photo only, no name, price or rating. */
+function HeroBestSellerTile({ group, index }: { group: ProductGroup; index: number }) {
+  const variant = defaultVariant(group);
 
   return (
     <Link
       to="/product/$slug"
-      params={{ slug: pick.group.slug }}
+      params={{ slug: group.slug }}
       search={{ variant: variant.sku }}
-      className={`absolute rounded-card border border-border-subtle bg-surface-card p-3 shadow-xl transition-transform hover:-translate-y-1 ${SLOT_STYLE[pick.slot]}`}
-      style={
-        {
-          "--tilt": "0deg",
-          animationDelay: SLOT_DELAY[pick.slot],
-          animationDuration: SLOT_DURATION[pick.slot],
-        } as React.CSSProperties
-      }
+      aria-label={group.baseName}
+      className={`absolute aspect-square overflow-hidden rounded-card border border-border-subtle bg-surface-card shadow-xl transition-transform hover:-translate-y-1 ${SLOT_STYLE[index]}`}
+      style={{
+        animationDelay: SLOT_DELAY[index],
+        animationDuration: SLOT_DURATION[index],
+      }}
     >
-      <div className="aspect-square overflow-hidden rounded-media bg-surface-media">
-        <ProductImage
-          name={pick.group.baseName}
-          brandSlug={pick.group.brand.toLowerCase()}
-          imageUrl={variant.media.primaryImage}
-          {...(variant.capacity !== undefined ? { capacity: variant.capacity } : {})}
-        />
-      </div>
-      <BrandPill brand={pick.group.brand} className="mt-2" />
-      <p className="line-clamp-1 text-xs font-semibold text-ink-primary">{pick.group.baseName}</p>
-      {variant.rating != null && (
-        <p className="mt-0.5 flex items-center gap-1 text-[11px] text-ink-muted">
-          <Star className="h-3 w-3 fill-action-primary text-action-primary" />
-          {variant.rating.toFixed(1)}
-          {variant.ratingCount ? ` (${variant.ratingCount.toLocaleString("en-IN")} reviews)` : null}
-        </p>
-      )}
-      <p className="price-num mt-1 flex items-baseline gap-1.5">
-        <span className="text-sm font-bold text-ink-primary">
-          {rupees(variant.pricing.sellingPrice)}
-        </span>
-        {hasDiscount && (
-          <span className="rounded bg-action-primary/10 px-1 text-[10px] font-bold text-action-primary">
-            {variant.pricing.discountPercent}% OFF
-          </span>
-        )}
-      </p>
+      <ProductImage
+        name={group.baseName}
+        brandSlug={group.brand.toLowerCase()}
+        imageUrl={variant.media.primaryImage}
+        {...(variant.capacity !== undefined ? { capacity: variant.capacity } : {})}
+        className="h-full w-full"
+      />
     </Link>
   );
 }
 
 /**
- * Split hero: copy + trust signals on the left, three real floating product
- * cards orbiting over a slowly rotating ring motif on the right.
- *
- * Picks are the best-rated, photographed product from each brand shelf
- * (already curated by `curateGroupsForShelf`) — no invented prices, ratings
- * or review counts, unlike a generic mock.
+ * Split hero: copy + trust signals on the left, our best-selling products
+ * floating over a slowly rotating ring motif on the right — photos only, no
+ * names, prices or ratings on the tiles themselves.
  */
 export function HomeHero({
-  pigeon,
-  dubblin,
-  yera,
+  bestSellers,
   totalGroups,
   totalSkus,
 }: {
-  pigeon?: ProductGroup;
-  dubblin?: ProductGroup;
-  yera?: ProductGroup;
+  bestSellers: ProductGroup[];
   totalGroups: number;
   totalSkus: number;
 }) {
-  const picks: HeroPick[] = [
-    ...(yera ? [{ group: yera, slot: "upper" as const }] : []),
-    ...(pigeon ? [{ group: pigeon, slot: "center" as const }] : []),
-    ...(dubblin ? [{ group: dubblin, slot: "lower" as const }] : []),
-  ];
+  const picks = bestSellers.slice(0, SLOT_STYLE.length);
 
   return (
     <section className="relative overflow-hidden border-b border-border-subtle bg-surface-canvas">
@@ -130,7 +81,7 @@ export function HomeHero({
               className="h-3.5 w-3.5 fill-action-primary text-action-primary"
               aria-hidden="true"
             />
-            Authorised Distributor
+            Our Best Sellers
           </span>
 
           <h1
@@ -221,7 +172,9 @@ export function HomeHero({
           </svg>
 
           {picks.length > 0 ? (
-            picks.map((pick) => <HeroProductCard key={pick.group.groupId} pick={pick} />)
+            picks.map((group, index) => (
+              <HeroBestSellerTile key={group.groupId} group={group} index={index} />
+            ))
           ) : (
             <div
               className={`${brandClass("")} absolute left-1/2 top-1/2 h-40 w-40 -translate-x-1/2 -translate-y-1/2 rounded-card border border-border-subtle bg-surface-card`}

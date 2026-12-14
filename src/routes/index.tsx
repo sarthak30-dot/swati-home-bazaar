@@ -72,13 +72,21 @@ function Home() {
       ),
     [productGroups],
   );
+  // No orders/reviews data exists yet to rank real sales, so this is a
+  // provisional "best sellers" pick: the best-photographed, best-rated item
+  // across each brand shelf. Swap in real sales data once it exists.
+  const bestSellers = useMemo(
+    () =>
+      [pigeonShelf[0], yeraShelf[0], dubblinShelf[0], pigeonShelf[1], dubblinShelf[1]].filter(
+        (g): g is NonNullable<typeof g> => g != null,
+      ),
+    [pigeonShelf, yeraShelf, dubblinShelf],
+  );
 
   return (
     <div>
       <HomeHero
-        {...(pigeonShelf[0] ? { pigeon: pigeonShelf[0] } : {})}
-        {...(dubblinShelf[0] ? { dubblin: dubblinShelf[0] } : {})}
-        {...(yeraShelf[0] ? { yera: yeraShelf[0] } : {})}
+        bestSellers={bestSellers}
         totalGroups={productGroups?.length ?? 0}
         totalSkus={totalSkus}
       />
