@@ -120,10 +120,7 @@ export function ProductCard({
         <div className="mt-2 flex items-center gap-1.5">
           <BrandPill brand={group.brand} />
           {!compact && pack && (
-            <Badge
-              variant="outline"
-              className="border-border-subtle px-1.5 py-0 text-[10px] font-medium text-ink-muted"
-            >
+            <Badge variant="tag" className="px-1.5 py-0 text-[10px]">
               {pack}
             </Badge>
           )}
@@ -168,10 +165,7 @@ export function ProductCard({
             </>
           ) : (
             (activeVariant.capacity ?? pack) && (
-              <Badge
-                variant="outline"
-                className="border-border-subtle px-2 py-0.5 text-[11px] font-medium text-ink-secondary"
-              >
+              <Badge variant="tag" className="px-2 py-0.5 text-[11px]">
                 {activeVariant.capacity ?? pack}
               </Badge>
             )
