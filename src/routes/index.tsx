@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { useMemo } from "react";
-import { curateGroupsForShelf, fetchProductGroups } from "@/lib/catalog";
+import { curateGroupsForShelf, fetchProductGroups, type ProductGroup } from "@/lib/catalog";
 import { ProductShelf } from "@/components/store/ProductShelf";
 import { FeaturedProductsSection } from "@/components/store/FeaturedProductsSection";
 import { HomeAboutSection } from "@/components/store/HomeAboutSection";
@@ -36,10 +36,6 @@ function Home() {
     queryKey: ["product-groups"],
     queryFn: fetchProductGroups,
   });
-  const totalSkus = useMemo(
-    () => (productGroups ?? []).reduce((n, g) => n + g.variants.length, 0),
-    [productGroups],
-  );
 
   const pigeonShelf = useMemo(
     () =>
@@ -65,6 +61,17 @@ function Home() {
       ),
     [productGroups],
   );
+  // Interleaved brand picks (Pigeon, Yera, Dubblin, ...) for the hero's
+  // scrolling marquee, so it never shows three same-brand photos in a row.
+  const heroGallery = useMemo(() => {
+    const out: ProductGroup[] = [];
+    for (let i = 0; i < 4; i++) {
+      if (pigeonShelf[i]) out.push(pigeonShelf[i]!);
+      if (yeraShelf[i]) out.push(yeraShelf[i]!);
+      if (dubblinShelf[i]) out.push(dubblinShelf[i]!);
+    }
+    return out;
+  }, [pigeonShelf, yeraShelf, dubblinShelf]);
   const valueShelf = useMemo(
     () =>
       curateGroupsForShelf(
@@ -80,8 +87,7 @@ function Home() {
         {...(pigeonShelf[0] ? { pigeon: pigeonShelf[0] } : {})}
         {...(dubblinShelf[0] ? { dubblin: dubblinShelf[0] } : {})}
         {...(yeraShelf[0] ? { yera: yeraShelf[0] } : {})}
-        totalGroups={productGroups?.length ?? 0}
-        totalSkus={totalSkus}
+        gallery={heroGallery}
       />
 
       <div className="mx-auto max-w-7xl space-y-3 px-2 pb-10 pt-6 md:px-4">
