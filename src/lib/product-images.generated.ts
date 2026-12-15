@@ -691,7 +691,7 @@ export const IMAGE_BY_SLUG: Record<string, string> = {
   "pigeon-joy-unlimited-0-6l-dx-single-pot": "/images/products/pigeon/19004404.webp",
   "pigeon-joy-unlimited-1l-dx-single-pot": "/images/products/pigeon/19001508.webp",
   "pigeon-joy-unlimited-1l-double-pot": "/images/products/pigeon/19001509.webp",
-  "dubblin-smartlock-flat": "/images/products/dubblin/smartlock-flat-2000.jpg",
+  "dubblin-smartlock-flat": "/images/products/dubblin/smartlock-flat-2000.webp",
   "pigeon-hand-steamer-1200w-blue": "/images/products/pigeon/16002255.webp",
   "pigeon-inox-hydra": "/images/products/pigeon/19002686.webp",
   "pigeon-inox-hydra-plus": "/images/products/pigeon/19002687.webp",
