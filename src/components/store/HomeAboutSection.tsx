@@ -4,7 +4,7 @@ import { BULK_ONLY_BRANDS, COMPANY, FOUNDER, STATS } from "@/lib/company-profile
 
 /** Compact "About" + bulk-only strip shown on the homepage, above the Footer.
  *  Mirrors the fuller /about page but kept to a glance's worth of content —
- *  the full founder bio, financials and vision live on /about itself. */
+ *  the full founder bio and vision live on /about itself. */
 export function HomeAboutSection() {
   return (
     <section className="rounded-xl border border-border-subtle bg-white p-5 md:p-8">

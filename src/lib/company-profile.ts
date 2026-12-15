@@ -1,13 +1,9 @@
 /**
  * Verified facts from the "Swati Enterprises — Company Profile" PDF the
- * owner supplied (founder bio, brand portfolio, clientele, financials,
- * vision). Nothing here is invented: nothing beyond what the PDF states is
- * added (no portraits, no reviews, no bulk-only retail prices) — nested
- * SHOW_DETAILED_FINANCIALS lets the Gross/Net columns be hidden without
- * touching the source data if that ever needs to happen.
+ * owner supplied (founder bio, brand portfolio, clientele, vision). Nothing
+ * here is invented: nothing beyond what the PDF states is added (no
+ * portraits, no reviews, no bulk-only retail prices).
  */
-
-export const SHOW_DETAILED_FINANCIALS = true;
 
 export const COMPANY = {
   name: "Swati Enterprises",
@@ -172,20 +168,6 @@ export const CLIENTS: string[] = [
   "Shri Krishna Bartan Bhandar",
   "Fair Deals",
   "SN Enterprises",
-];
-
-export type FinancialYear = {
-  year: string;
-  turnoverCr: number;
-  grossProfitL: number;
-  netProfitL: number;
-};
-
-/** Crores/Lakhs, exactly as the PDF's "Financial Overview" table states them. */
-export const FINANCIALS: FinancialYear[] = [
-  { year: "2022-2023", turnoverCr: 8.35, grossProfitL: 63.0, netProfitL: 14.0 },
-  { year: "2023-2024", turnoverCr: 5.45, grossProfitL: 68.0, netProfitL: 6.03 },
-  { year: "2024-2025", turnoverCr: 6.84, grossProfitL: 97.54, netProfitL: 15.18 },
 ];
 
 export const VISION_STEPS: { title: string; text: string }[] = [
