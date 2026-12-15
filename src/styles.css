@@ -333,18 +333,6 @@
  * does not trigger layout.
  * ------------------------------------------------------------------------ */
 
-/* Slow vertical drift for the hero product cards. Each card gets a different
-   duration and delay so the group never visibly re-syncs. */
-@keyframes se-float {
-  0%,
-  100% {
-    transform: translateY(0) rotate(var(--tilt, 0deg));
-  }
-  50% {
-    transform: translateY(-14px) rotate(var(--tilt, 0deg));
-  }
-}
-
 /* Entrance: content rises into place. Paired with a stagger delay. */
 @keyframes se-rise {
   from {
@@ -357,29 +345,11 @@
   }
 }
 
-/* Slow rotation of the hero's concentric orbital rings. */
-@keyframes se-orbit {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
-}
-
-@utility animate-float {
-  animation: se-float 7s ease-in-out infinite;
-}
-
 @utility animate-rise {
   animation: se-rise 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
-@utility animate-orbit {
-  animation: se-orbit 70s linear infinite;
-}
-
-/* Continuous horizontal scroll for the marquee hero option. The track
+/* Continuous horizontal scroll for the hero's marquee strip. The track
    renders its children twice back to back; translating by exactly -50%
    loops seamlessly regardless of how many tiles are in the set. */
 @keyframes se-marquee {
@@ -395,31 +365,11 @@
   animation: se-marquee 32s linear infinite;
 }
 
-/* Gentle layered drift for the parallax-collage hero option — each tile
-   gets a different duration/delay via inline style so the stack doesn't
-   visibly re-sync. */
-@keyframes se-collage-drift {
-  0%,
-  100% {
-    transform: translateY(0) rotate(var(--tilt, 0deg));
-  }
-  50% {
-    transform: translateY(-10px) rotate(var(--tilt, 0deg));
-  }
-}
-
-@utility animate-collage-drift {
-  animation: se-collage-drift 8s ease-in-out infinite;
-}
-
 /* Respect the OS setting: hold every animation on its final frame so nothing
    is stuck invisible mid-keyframe. */
 @media (prefers-reduced-motion: reduce) {
-  .animate-float,
   .animate-rise,
-  .animate-orbit,
-  .animate-marquee,
-  .animate-collage-drift {
+  .animate-marquee {
     animation: none !important;
   }
   .animate-rise {
