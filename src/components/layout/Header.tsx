@@ -1,6 +1,17 @@
 import { useState } from "react";
 import { Link } from "@tanstack/react-router";
-import { ChevronDown, Heart, Menu, PackageSearch, ShoppingCart, Star, User, X, Package } from "lucide-react";
+import {
+  ChevronDown,
+  Heart,
+  Menu,
+  MoreHorizontal,
+  PackageSearch,
+  ShoppingCart,
+  Star,
+  User,
+  X,
+  Package,
+} from "lucide-react";
 import { useAuth } from "@/hooks/useAuth";
 import { useCart } from "@/hooks/useCart";
 import { DEPARTMENTS } from "@/lib/departments";
@@ -39,7 +50,7 @@ export function Header() {
       </div>
 
       <div className="border-b border-border-subtle bg-surface">
-        <div className="mx-auto flex h-14 max-w-7xl items-center gap-3 px-3 md:h-16 md:gap-6 md:px-4">
+        <div className="mx-auto flex h-14 max-w-screen-2xl items-center gap-3 px-3 md:h-16 md:gap-6 md:px-4">
           <button
             type="button"
             aria-label="Menu"
@@ -69,10 +80,10 @@ export function Header() {
 
           <nav
             aria-label="Categories and brands"
-            className="hidden shrink-0 items-center gap-1 xl:flex"
+            className="hidden shrink-0 items-center gap-0.5 xl:flex"
           >
             <DropdownMenu>
-              <DropdownMenuTrigger className="flex items-center gap-1 whitespace-nowrap rounded-lg px-3 py-2 text-sm font-semibold text-ink-primary hover:bg-canvas focus:outline-none">
+              <DropdownMenuTrigger className="flex items-center gap-1 whitespace-nowrap rounded-lg px-2 py-2 text-sm font-semibold text-ink-primary hover:bg-canvas focus:outline-none">
                 Categories
                 <ChevronDown className="h-3.5 w-3.5" aria-hidden="true" />
               </DropdownMenuTrigger>
@@ -94,14 +105,14 @@ export function Header() {
                 key={b.slug}
                 to="/brand/$slug"
                 params={{ slug: b.slug }}
-                className="whitespace-nowrap rounded-lg px-3 py-2 text-sm font-semibold text-ink-primary hover:bg-canvas"
+                className="whitespace-nowrap rounded-lg px-2 py-2 text-sm font-semibold text-ink-primary hover:bg-canvas"
               >
                 {b.navLabel}
               </Link>
             ))}
             <Link
               to="/about"
-              className="whitespace-nowrap rounded-lg px-3 py-2 text-sm font-semibold text-ink-primary hover:bg-canvas"
+              className="whitespace-nowrap rounded-lg px-2 py-2 text-sm font-semibold text-ink-primary hover:bg-canvas"
             >
               About Us
             </Link>
@@ -115,33 +126,37 @@ export function Header() {
           >
             <Link
               to="/bulk-orders"
-              className="hidden items-center gap-1 whitespace-nowrap rounded-lg px-3 py-2 text-sm font-semibold text-ink-primary hover:bg-canvas lg:flex"
+              aria-label="Bulk quote"
+              className="hidden items-center gap-1 whitespace-nowrap rounded-lg px-2 py-2 text-sm font-semibold text-ink-primary hover:bg-canvas lg:flex"
             >
-              <Package className="h-4 w-4" aria-hidden="true" />
-              Bulk Quote
+              <Package className="h-4 w-4 shrink-0" aria-hidden="true" />
+              <span className="hidden 2xl:inline">Bulk Quote</span>
             </Link>
-            <Link
-              to="/contact"
-              className="hidden whitespace-nowrap rounded-lg px-3 py-2 text-sm font-semibold text-ink-primary hover:bg-canvas 2xl:block"
-            >
-              Contact
-            </Link>
-            <Link
-              to="/account/orders"
-              aria-label="Track order"
-              className="hidden items-center gap-1 whitespace-nowrap rounded-lg px-2 py-2 text-sm font-semibold text-ink-primary hover:bg-canvas lg:flex xl:px-3"
-            >
-              <PackageSearch className="h-4 w-4 shrink-0" aria-hidden="true" />
-              <span className="hidden xl:inline">Track Order</span>
-            </Link>
-            {isAdmin && (
-              <Link
-                to="/admin"
-                className="hidden whitespace-nowrap rounded-lg px-2 py-2 text-xs font-semibold text-ink-secondary hover:bg-canvas lg:block"
+            <DropdownMenu>
+              <DropdownMenuTrigger
+                aria-label="More links"
+                className="hidden items-center gap-1 whitespace-nowrap rounded-lg px-2 py-2 text-sm font-semibold text-ink-primary hover:bg-canvas focus:outline-none xl:flex"
               >
-                Admin
-              </Link>
-            )}
+                <MoreHorizontal className="h-4 w-4 shrink-0" aria-hidden="true" />
+                <span className="hidden 2xl:inline">More</span>
+              </DropdownMenuTrigger>
+              <DropdownMenuContent align="end" className="w-48">
+                <DropdownMenuItem asChild>
+                  <Link to="/account/orders" className="flex items-center gap-2">
+                    <PackageSearch className="h-4 w-4" aria-hidden="true" />
+                    Track Order
+                  </Link>
+                </DropdownMenuItem>
+                <DropdownMenuItem asChild>
+                  <Link to="/contact">Contact</Link>
+                </DropdownMenuItem>
+                {isAdmin && (
+                  <DropdownMenuItem asChild>
+                    <Link to="/admin">Admin</Link>
+                  </DropdownMenuItem>
+                )}
+              </DropdownMenuContent>
+            </DropdownMenu>
             <Link
               to="/account/wishlist"
               className="hidden h-11 w-11 place-items-center rounded-lg text-ink-primary hover:bg-canvas sm:grid"
