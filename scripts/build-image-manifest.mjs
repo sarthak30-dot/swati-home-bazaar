@@ -38,6 +38,16 @@ const api = async (path) => {
   return res.json();
 };
 
+// Sibling sizes that share one verified official photo (scripts/sync-pigeon-official.mjs).
+const familyByCode = {};
+try {
+  const fam = JSON.parse(readFileSync(join(root, "scripts/family-image-map.json"), "utf8"));
+  for (const f of Object.values(fam.families ?? {}))
+    for (const c of f.codes) familyByCode[c] = f.image;
+} catch {
+  /* no family map yet */
+}
+
 /** Lowercase and strip every non-alphanumeric char, so "JR-1.5" == "jr15". */
 const norm = (s) => s.toLowerCase().replace(/[^a-z0-9]/g, "");
 
@@ -57,7 +67,8 @@ for (const brand of BRANDS) {
     if (!/\.(jpg|jpeg|png|webp)$/i.test(f)) continue;
     const stem = f.replace(/\.[^.]+$/, "");
     if (isGeneric(stem)) decorative[brand].push(`/images/products/${brand}/${f}`);
-    else files[brand].set(norm(stem), f);
+    else if (!(files[brand].get(norm(stem)) ?? "").endsWith(".webp"))
+      files[brand].set(norm(stem), f); // a processed .webp beats a legacy scan with the same name
   }
 }
 
@@ -78,15 +89,42 @@ for (const brand of BRANDS) {
 // the file name each carry a size/colour word and those words disagree.
 const SIZE_RE = /(\d+(?:\.\d+)?)\s*(ml|l|cm|mm|inch|in|w|watt|ltr|litre|pc|pcs|burner|kg|g)\b/gi;
 const COLOUR_WORDS = [
-  "red","blue","green","yellow","pink","purple","orange","black","white","grey","gray",
-  "maroon","navy","olive","coral","galaxy","azure","brown","silver","gold","peach","teal",
-  "beige","cream","wine","mint","lavender","rust","turquoise",
+  "red",
+  "blue",
+  "green",
+  "yellow",
+  "pink",
+  "purple",
+  "orange",
+  "black",
+  "white",
+  "grey",
+  "gray",
+  "maroon",
+  "navy",
+  "olive",
+  "coral",
+  "galaxy",
+  "azure",
+  "brown",
+  "silver",
+  "gold",
+  "peach",
+  "teal",
+  "beige",
+  "cream",
+  "wine",
+  "mint",
+  "lavender",
+  "rust",
+  "turquoise",
 ];
 const UNIT_NORM = { ltr: "l", litre: "l", watt: "w", in: "inch" };
 const sizeTokens = (s) =>
   new Set(
     [...s.toLowerCase().matchAll(SIZE_RE)].map(
-      ([, num, unit]) => `${num.replace(".", "")}${UNIT_NORM[unit.toLowerCase()] ?? unit.toLowerCase()}`,
+      ([, num, unit]) =>
+        `${num.replace(".", "")}${UNIT_NORM[unit.toLowerCase()] ?? unit.toLowerCase()}`,
     ),
   );
 const colourTokens = (s) => {
@@ -160,6 +198,13 @@ for (const v of variants) {
   // photo — accurate enough to put on a product card.
   const rawTail = (v.products.slug ?? "").replace(new RegExp(`^${brand}-`), "");
 
+  if (familyByCode[v.variant_code]) {
+    stats[brand].matched++;
+    byVariant[v.variant_code] = familyByCode[v.variant_code];
+    bySlug[v.products.slug] ??= familyByCode[v.variant_code];
+    continue;
+  }
+
   const hit =
     (code && files[brand].get(code)) ||
     (slugTail && files[brand].get(slugTail)) ||
@@ -170,7 +215,9 @@ for (const v of variants) {
       )?.[1]) ||
     (() => {
       const h = headIndex[brand].get(head(rawTail));
-      return h && sameProduct(v.products.name ?? rawTail, h.replace(/\.[^.]+$/, "")) ? h : undefined;
+      return h && sameProduct(v.products.name ?? rawTail, h.replace(/\.[^.]+$/, ""))
+        ? h
+        : undefined;
     })();
 
   if (!hit) {

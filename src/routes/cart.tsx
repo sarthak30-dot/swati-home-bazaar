@@ -193,7 +193,7 @@ function CartLineCard({
       <div className="min-w-0">
         <Link to="/product/$slug" params={productLinkParams} search={{ variant: variant.id }}>
           <h2 className="line-clamp-2 text-sm font-semibold">
-            {group?.baseName ?? variant.product_name}
+            {group?.displayName ?? variant.product_name}
           </h2>
         </Link>
         <div className="mt-1 flex items-center gap-1.5">

@@ -21,6 +21,7 @@ import { ReviewSection } from "@/components/store/ReviewSection";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { rupees } from "@/lib/format";
+import { titleWithVariant } from "@/lib/display-copy";
 import { useCart } from "@/hooks/useCart";
 import { useWishlist } from "@/hooks/useWishlist";
 import { cn } from "@/lib/utils";
@@ -270,7 +271,7 @@ function ProductPage() {
                 <div className="min-w-0 flex-1">
                   <div className="aspect-square overflow-hidden rounded-xl bg-media">
                     <ProductImage
-                      name={group.baseName}
+                      name={group.displayName}
                       brandSlug={brandSlug}
                       imageUrl={gallery[galleryIndex] ?? activeVariant.media.primaryImage}
                       {...(activeVariant.capacity !== undefined
@@ -373,7 +374,7 @@ function ProductPage() {
                 {group.brand}
               </span>
               <h1 className="mt-1 font-display text-xl font-bold text-ink-primary sm:text-2xl">
-                {group.baseName} ({activeVariant.label})
+                {titleWithVariant(group.displayName, activeVariant.label)}
               </h1>
               <div className="mt-1.5 flex flex-wrap items-center gap-2">
                 {activeVariant.rating != null && activeVariant.ratingCount ? (
@@ -529,7 +530,7 @@ function ProductJsonLd({ group, variant }: { group: ProductGroup; variant: Produ
 
     const product: Record<string, unknown> = {
       "@type": "Product",
-      name: `${group.baseName} (${variant.label})`,
+      name: titleWithVariant(group.displayName, variant.label),
       sku: variant.sku,
       brand: { "@type": "Brand", name: group.brand },
       ...(group.description.summary ? { description: group.description.summary } : {}),

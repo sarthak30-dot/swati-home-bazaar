@@ -81,7 +81,7 @@ function HeroProductCard({ pick }: { pick: HeroPick }) {
         to="/product/$slug"
         params={{ slug: pick.group.slug }}
         search={{ variant: variant.sku }}
-        aria-label={pick.group.baseName}
+        aria-label={pick.group.displayName}
         className="animate-float block overflow-hidden rounded-card border border-border-subtle bg-surface-card p-2 shadow-xl transition-transform hover:-translate-y-1"
         style={{
           animationDelay: SLOT_DELAY[pick.slot],
@@ -90,7 +90,7 @@ function HeroProductCard({ pick }: { pick: HeroPick }) {
       >
         <div className="flex aspect-square w-full items-center justify-center overflow-hidden rounded-media bg-surface-media p-2">
           <ProductImage
-            name={pick.group.baseName}
+            name={pick.group.displayName}
             brandSlug={pick.group.brand.toLowerCase()}
             imageUrl={variant.media.primaryImage}
             {...(variant.capacity !== undefined ? { capacity: variant.capacity } : {})}
@@ -112,11 +112,11 @@ function HeroMobileTile({ pick }: { pick: HeroPick }) {
       to="/product/$slug"
       params={{ slug: pick.group.slug }}
       search={{ variant: variant.sku }}
-      aria-label={pick.group.baseName}
+      aria-label={pick.group.displayName}
       className="flex aspect-square w-full items-center justify-center rounded-media border border-border-subtle bg-surface-media p-2"
     >
       <ProductImage
-        name={pick.group.baseName}
+        name={pick.group.displayName}
         brandSlug={pick.group.brand.toLowerCase()}
         imageUrl={variant.media.primaryImage}
         {...(variant.capacity !== undefined ? { capacity: variant.capacity } : {})}
