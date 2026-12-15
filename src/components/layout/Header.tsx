@@ -99,6 +99,12 @@ export function Header() {
                 {b.navLabel}
               </Link>
             ))}
+            <Link
+              to="/about"
+              className="whitespace-nowrap rounded-lg px-3 py-2 text-sm font-semibold text-ink-primary hover:bg-canvas"
+            >
+              About Us
+            </Link>
           </nav>
 
           <HeaderSearch className="hidden min-w-[140px] flex-1 md:block" />
@@ -113,12 +119,6 @@ export function Header() {
             >
               <Package className="h-4 w-4" aria-hidden="true" />
               Bulk Quote
-            </Link>
-            <Link
-              to="/about"
-              className="hidden whitespace-nowrap rounded-lg px-3 py-2 text-sm font-semibold text-ink-primary hover:bg-canvas 2xl:block"
-            >
-              About Us
             </Link>
             <Link
               to="/contact"

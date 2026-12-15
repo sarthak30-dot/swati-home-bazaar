@@ -4,11 +4,9 @@ import {
   BULK_ONLY_BRANDS,
   CLIENTS,
   COMPANY,
-  FINANCIALS,
   FOUNDER,
   RETAIL_BRANDS,
   ROLE_POINTS,
-  SHOW_DETAILED_FINANCIALS,
   STATS,
   VISION_STEPS,
 } from "@/lib/company-profile";
@@ -35,13 +33,10 @@ export const Route = createFileRoute("/about")({
 const STAT_TILES = [
   { label: "Years in business", value: STATS.yearsInBusiness },
   { label: "Brands distributed", value: STATS.brandsDistributed },
-  { label: "Turnover, FY24–25", value: `₹${FINANCIALS[FINANCIALS.length - 1]!.turnoverCr} Cr` },
   { label: "Headquarters", value: STATS.hq },
 ];
 
 function About() {
-  const maxGross = Math.max(...FINANCIALS.map((f) => f.grossProfitL));
-
   return (
     <div className="bg-canvas">
       {/* 1. Hero + stats */}
@@ -73,7 +68,7 @@ function About() {
       </section>
 
       <div className="mx-auto max-w-[1280px] px-4 py-8 sm:py-10">
-        <div className="-mt-16 grid grid-cols-2 gap-3 sm:-mt-20 md:grid-cols-4">
+        <div className="-mt-16 grid grid-cols-1 gap-3 sm:-mt-20 sm:grid-cols-3">
           {STAT_TILES.map((s) => (
             <div
               key={s.label}
@@ -232,67 +227,9 @@ function About() {
             ))}
           </ol>
         </section>
-
-        {/* 5. Financials */}
-        <section className="mt-6 rounded-xl border border-border-subtle bg-white p-5 md:p-8">
-          <h2 className="font-display text-xl font-bold text-ink-primary sm:text-2xl">
-            Financial overview
-          </h2>
-          <p className="mt-2 max-w-2xl text-sm text-ink-secondary">
-            Three consecutive financial years of resilient performance, with FY 2024–25 recording
-            the company's highest net profit margin to date.
-          </p>
-
-          <div className="mt-5 overflow-x-auto">
-            <table className="w-full min-w-[480px] border-collapse text-sm">
-              <thead>
-                <tr className="border-b border-border-subtle text-left text-xs uppercase tracking-wide text-ink-muted">
-                  <th className="py-2 pr-4 font-semibold">Financial year</th>
-                  <th className="py-2 pr-4 font-semibold">Turnover</th>
-                  {SHOW_DETAILED_FINANCIALS && (
-                    <>
-                      <th className="py-2 pr-4 font-semibold">Gross profit</th>
-                      <th className="py-2 font-semibold">Net profit</th>
-                    </>
-                  )}
-                </tr>
-              </thead>
-              <tbody>
-                {FINANCIALS.map((f) => (
-                  <tr key={f.year} className="border-b border-border-subtle last:border-0">
-                    <td className="price-num py-3 pr-4 font-semibold text-ink-primary">{f.year}</td>
-                    <td className="price-num py-3 pr-4 font-semibold text-ink-primary">
-                      ₹{f.turnoverCr} Cr
-                    </td>
-                    {SHOW_DETAILED_FINANCIALS && (
-                      <>
-                        <td className="py-3 pr-4">
-                          <div className="flex items-center gap-2">
-                            <span className="price-num w-20 shrink-0 text-ink-primary">
-                              ₹{f.grossProfitL.toFixed(2)} L
-                            </span>
-                            <span className="h-2 flex-1 max-w-[140px] overflow-hidden rounded-full bg-canvas">
-                              <span
-                                className="block h-full rounded-full bg-brand-primary"
-                                style={{ width: `${(f.grossProfitL / maxGross) * 100}%` }}
-                              />
-                            </span>
-                          </div>
-                        </td>
-                        <td className="price-num py-3 text-status-savings">
-                          ₹{f.netProfitL.toFixed(2)} L
-                        </td>
-                      </>
-                    )}
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        </section>
       </div>
 
-      {/* 6. CTA band */}
+      {/* 5. CTA band */}
       <section className="bg-[#172337] text-white">
         <div className="mx-auto max-w-[1280px] px-4 py-10 text-center sm:py-12">
           <h2 className="font-display text-2xl font-bold sm:text-3xl">
