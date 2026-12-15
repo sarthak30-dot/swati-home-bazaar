@@ -1,0 +1,28 @@
+{
+  "note": "Backup of product_variants.image_url values before Dubblin pass-2 re-source (crest/fresher/hiker/micky-3/ricky-3/snoofy/smartlock-rect/smartlock-round). Restore by setting image_url back to these exact values per id if the new photos need to be reverted.",
+  "rows": [
+    {"id": "30b310d0-dcb4-4783-8310-a3a53d704340", "image_url": "/images/products/dubblin/crest.jpg"},
+    {"id": "4f5f119f-6ede-46ca-a5bf-12f97d2265bd", "image_url": "/images/products/dubblin/crest.jpg"},
+    {"id": "3c699b1f-f55f-40dc-a72a-94305d2a8e2c", "image_url": "/images/products/dubblin/fresher.jpg"},
+    {"id": "9ce3076c-67db-405b-b6be-e5dc01f74e3d", "image_url": "/images/products/dubblin/fresher.jpg"},
+    {"id": "2f0b6f7a-59d0-4709-949d-4dc3bb7e2145", "image_url": "/images/products/dubblin/fresher.jpg"},
+    {"id": "8e33abd1-3d55-41f2-87d4-f78820ff71a4", "image_url": "/images/products/dubblin/fresher.jpg"},
+    {"id": "faab80cc-cc2c-407b-afce-8edaa5a92b7b", "image_url": "/images/products/dubblin/fresher.jpg"},
+    {"id": "88f92f0f-b735-4ccd-abb7-0dd96adeb098", "image_url": "/images/products/dubblin/fresher.jpg"},
+    {"id": "0634e51f-b576-4d25-a93c-c24bcf2a855e", "image_url": "/images/products/dubblin/fresher.jpg"},
+    {"id": "c42b7199-d344-40a6-a694-e3c422572305", "image_url": "/images/products/dubblin/hiker.jpg"},
+    {"id": "33cd09c0-c7d9-468a-8f96-4b47ccf30369", "image_url": "/images/products/dubblin/hiker.jpg"},
+    {"id": "2cce4ca9-4ddc-4c6c-a576-070aa1b0bb86", "image_url": "/images/products/dubblin/hiker.jpg"},
+    {"id": "408dd852-9872-49b0-983e-a4f19de57d40", "image_url": "/images/products/dubblin/micky-3.jpg"},
+    {"id": "420ca167-b8e5-4731-a453-cd9c99022853", "image_url": "/images/products/dubblin/ricky-3.jpg"},
+    {"id": "7b1deb5b-8a73-45a1-9b1e-b4336841bbc0", "image_url": "/images/products/dubblin/smartlock-rect.jpg"},
+    {"id": "bdc772ee-38f6-46fe-9d9a-18d4017cc133", "image_url": "/images/products/dubblin/smartlock-rect.jpg"},
+    {"id": "81948957-88fa-4142-84d7-38de37fa8529", "image_url": "/images/products/dubblin/smartlock-rect.jpg"},
+    {"id": "80af024f-a411-42c3-8d05-3b9703463b7d", "image_url": "/images/products/dubblin/smartlock-rect.jpg"},
+    {"id": "2bbb9253-40c4-4b9b-8ad7-1a203c916063", "image_url": "/images/products/dubblin/smartlock-round.jpg"},
+    {"id": "54767d5e-1c02-4972-9fda-a83bb7ff15f7", "image_url": "/images/products/dubblin/smartlock-round.jpg"},
+    {"id": "ffa07daa-1ea9-46c9-8dd9-d0b3c7b9f1ac", "image_url": "/images/products/dubblin/smartlock-round.jpg"},
+    {"id": "a8047bd6-b0c6-4469-a141-e3ded42ed943", "image_url": "/images/products/dubblin/smartlock-round.jpg"},
+    {"id": "47cc00e9-0d73-4cf2-82a9-6fec5fcfe336", "image_url": "/images/products/dubblin/snoofy.jpg"}
+  ]
+}

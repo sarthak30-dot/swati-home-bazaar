@@ -1,0 +1,21 @@
+{
+  "_comment": "Items with a plausible but not exact official-site match. Flagged for Vidit to confirm by hand before wiring a photo in. Neither is auto-included — both resolve with image_status left as-is (missing) and are excluded from the storefront by the image_status hide-logic in src/lib/catalog.ts until confirmed.",
+  "items": [
+    {
+      "variant_code": "16002281",
+      "product_name": "Edge Ceramic Knife 5 inch",
+      "brand": "Pigeon",
+      "issue": "stovekraft.com only lists a 6-inch 'Edge Ceramic Knife Set', no 5-inch page.",
+      "candidate": "Reuse the 6-inch official photo as a same-product/different-size substitute (matches Vidit's existing size-sibling reuse policy), but a knife's size reads differently in-photo than cookware, so this needs a human look before treating it as safe.",
+      "candidate_source_url": "https://www.stovekraft.com (6-inch Edge Ceramic Knife Set page — find via sitemap.xml, search 'ceramic-knife')"
+    },
+    {
+      "variant_code": "CS4.CSFD/DD",
+      "product_name": "Yera Comfort Mug/Cup 120ml",
+      "brand": "Yera",
+      "issue": "yera.com currently lists 'YERA Comfort Tea/Coffee Mug CS4.5 CSFD/DD, 120ml' — code is CS4.5 vs our CS4, one character off, same size (120ml).",
+      "candidate": "Could be the same product under a slightly different/corrected code, or a genuinely different mould. PR #17 treated it as no-match and left it alone.",
+      "candidate_source_url": "https://www.yera.com (search 'Comfort Tea/Coffee Mug CS4.5')"
+    }
+  ]
+}
