@@ -82,8 +82,9 @@ export type ProductGroup = {
   slug: string;
   brand: "Pigeon" | "Yera" | "Dubblin";
   baseName: string;
-  /** Storefront title ("Pigeon Orb 750W 3-Jar Mixer Grinder"). baseName stays the
-   *  stored name and keeps driving the URL slug; use this for anything shown. */
+  /** Storefront title ("Pigeon Orb 750W 3-Jar Mixer Grinder", "Yera Omega
+   *  Stackable Jars"). baseName stays the stored name and keeps driving the
+   *  URL slug; use this for anything shown. */
   displayName: string;
   department: string;
   category: string;

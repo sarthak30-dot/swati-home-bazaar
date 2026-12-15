@@ -1,0 +1,414 @@
+{
+  "_about": "Pre-migration image_url values for Yera variants whose DB column is being nulled so local webp photos in public/images/products/yera/ take effect. Restore by UPDATE product_variants SET image_url = <value> WHERE variant_code = <code>.",
+  "backedUpAt": "2026-12-15T05:06:12.900Z",
+  "rows": [
+    {
+      "variant_code": "JR-1",
+      "image_url": "/images/products/yera/JR-1.jpg"
+    },
+    {
+      "variant_code": "JR-1.5",
+      "image_url": "https://nvrkfhjsnepwqgjhjekt.supabase.co/storage/v1/object/public/product-images/brand-sourced/JR-1.5.jpg"
+    },
+    {
+      "variant_code": "JR-750",
+      "image_url": "https://nvrkfhjsnepwqgjhjekt.supabase.co/storage/v1/object/public/product-images/brand-sourced/JR-750.jpg"
+    },
+    {
+      "variant_code": "JR250ST",
+      "image_url": "https://nvrkfhjsnepwqgjhjekt.supabase.co/storage/v1/object/public/product-images/brand-sourced/JR250ST.jpg"
+    },
+    {
+      "variant_code": "KSM-0800",
+      "image_url": "https://nvrkfhjsnepwqgjhjekt.supabase.co/storage/v1/object/public/product-images/brand-sourced/KSM-0800.jpg"
+    },
+    {
+      "variant_code": "KSM-1800",
+      "image_url": "https://nvrkfhjsnepwqgjhjekt.supabase.co/storage/v1/object/public/product-images/brand-sourced/KSM-1800.jpg"
+    },
+    {
+      "variant_code": "KSM-3000",
+      "image_url": "https://nvrkfhjsnepwqgjhjekt.supabase.co/storage/v1/object/public/product-images/brand-sourced/KSM-3000.jpg"
+    },
+    {
+      "variant_code": "KRM-0800",
+      "image_url": "https://nvrkfhjsnepwqgjhjekt.supabase.co/storage/v1/object/public/product-images/brand-sourced/KRM-0800.jpg"
+    },
+    {
+      "variant_code": "JR500ST",
+      "image_url": "https://nvrkfhjsnepwqgjhjekt.supabase.co/storage/v1/object/public/product-images/brand-sourced/JR500ST.jpg"
+    },
+    {
+      "variant_code": "JR-1ST",
+      "image_url": "https://nvrkfhjsnepwqgjhjekt.supabase.co/storage/v1/object/public/product-images/brand-sourced/JR-1ST.jpg"
+    },
+    {
+      "variant_code": "JR-3ST",
+      "image_url": "https://nvrkfhjsnepwqgjhjekt.supabase.co/storage/v1/object/public/product-images/brand-sourced/JR-3ST.jpg"
+    },
+    {
+      "variant_code": "KR-0800",
+      "image_url": "https://nvrkfhjsnepwqgjhjekt.supabase.co/storage/v1/object/public/product-images/brand-sourced/KR-0800.jpg"
+    },
+    {
+      "variant_code": "KR-1800",
+      "image_url": "https://nvrkfhjsnepwqgjhjekt.supabase.co/storage/v1/object/public/product-images/brand-sourced/KR-1800.jpg"
+    },
+    {
+      "variant_code": "KSM-0300",
+      "image_url": "https://nvrkfhjsnepwqgjhjekt.supabase.co/storage/v1/object/public/product-images/brand-sourced/KSM-0300.jpg"
+    },
+    {
+      "variant_code": "KRM-0300",
+      "image_url": "https://nvrkfhjsnepwqgjhjekt.supabase.co/storage/v1/object/public/product-images/brand-sourced/KRM-0300.jpg"
+    },
+    {
+      "variant_code": "PJS-1500",
+      "image_url": "https://nvrkfhjsnepwqgjhjekt.supabase.co/storage/v1/object/public/product-images/brand-sourced/PJS-1500.jpg"
+    },
+    {
+      "variant_code": "JC-250",
+      "image_url": "https://nvrkfhjsnepwqgjhjekt.supabase.co/storage/v1/object/public/product-images/brand-sourced/JC-250.jpg"
+    },
+    {
+      "variant_code": "KR600",
+      "image_url": "https://nvrkfhjsnepwqgjhjekt.supabase.co/storage/v1/object/public/product-images/brand-sourced/KR600.jpg"
+    },
+    {
+      "variant_code": "TC-155",
+      "image_url": "https://nvrkfhjsnepwqgjhjekt.supabase.co/storage/v1/object/public/product-images/brand-sourced/TC-155.jpg"
+    },
+    {
+      "variant_code": "TP260",
+      "image_url": "https://nvrkfhjsnepwqgjhjekt.supabase.co/storage/v1/object/public/product-images/brand-sourced/TP260.jpg"
+    },
+    {
+      "variant_code": "TP10-P0",
+      "image_url": "https://nvrkfhjsnepwqgjhjekt.supabase.co/storage/v1/object/public/product-images/brand-sourced/TP10-P0.jpg"
+    },
+    {
+      "variant_code": "T-205 TH",
+      "image_url": "https://nvrkfhjsnepwqgjhjekt.supabase.co/storage/v1/object/public/product-images/brand-sourced/T-205%20TH.jpg"
+    },
+    {
+      "variant_code": "T-270 TH",
+      "image_url": "https://nvrkfhjsnepwqgjhjekt.supabase.co/storage/v1/object/public/product-images/brand-sourced/T-270%20TH.jpg"
+    },
+    {
+      "variant_code": "T-265 HS",
+      "image_url": "https://nvrkfhjsnepwqgjhjekt.supabase.co/storage/v1/object/public/product-images/brand-sourced/T-265%20HS.jpg"
+    },
+    {
+      "variant_code": "T2PL",
+      "image_url": "https://nvrkfhjsnepwqgjhjekt.supabase.co/storage/v1/object/public/product-images/brand-sourced/T2PL.jpg"
+    },
+    {
+      "variant_code": "TS-245",
+      "image_url": "https://nvrkfhjsnepwqgjhjekt.supabase.co/storage/v1/object/public/product-images/brand-sourced/TS-245.jpg"
+    },
+    {
+      "variant_code": "TS-385",
+      "image_url": "https://nvrkfhjsnepwqgjhjekt.supabase.co/storage/v1/object/public/product-images/brand-sourced/TS-385.jpg"
+    },
+    {
+      "variant_code": "T8RSQ",
+      "image_url": "https://nvrkfhjsnepwqgjhjekt.supabase.co/storage/v1/object/public/product-images/brand-sourced/T8RSQ.jpg"
+    },
+    {
+      "variant_code": "T9C",
+      "image_url": "https://nvrkfhjsnepwqgjhjekt.supabase.co/storage/v1/object/public/product-images/brand-sourced/T9C.jpg"
+    },
+    {
+      "variant_code": "T9FC",
+      "image_url": "https://nvrkfhjsnepwqgjhjekt.supabase.co/storage/v1/object/public/product-images/brand-sourced/T9FC.jpg"
+    },
+    {
+      "variant_code": "T7BD",
+      "image_url": "https://nvrkfhjsnepwqgjhjekt.supabase.co/storage/v1/object/public/product-images/brand-sourced/T7BD.jpg"
+    },
+    {
+      "variant_code": "TS7P0",
+      "image_url": "https://nvrkfhjsnepwqgjhjekt.supabase.co/storage/v1/object/public/product-images/brand-sourced/TS7P0.jpg"
+    },
+    {
+      "variant_code": "ISS-0495-0380",
+      "image_url": "https://nvrkfhjsnepwqgjhjekt.supabase.co/storage/v1/object/public/product-images/brand-sourced/ISS-0495-0380.jpg"
+    },
+    {
+      "variant_code": "CT9-D1",
+      "image_url": "https://nvrkfhjsnepwqgjhjekt.supabase.co/storage/v1/object/public/product-images/brand-sourced/CT9-D1.jpg"
+    },
+    {
+      "variant_code": "CT8B",
+      "image_url": "https://nvrkfhjsnepwqgjhjekt.supabase.co/storage/v1/object/public/product-images/brand-sourced/CT8B.jpg"
+    },
+    {
+      "variant_code": "B16FL",
+      "image_url": "https://nvrkfhjsnepwqgjhjekt.supabase.co/storage/v1/object/public/product-images/brand-sourced/B16FL.jpg"
+    },
+    {
+      "variant_code": "B35FL",
+      "image_url": "https://nvrkfhjsnepwqgjhjekt.supabase.co/storage/v1/object/public/product-images/brand-sourced/B35FL.jpg"
+    },
+    {
+      "variant_code": "B35SB",
+      "image_url": "https://nvrkfhjsnepwqgjhjekt.supabase.co/storage/v1/object/public/product-images/brand-sourced/B35SB.jpg"
+    },
+    {
+      "variant_code": "IC4IF",
+      "image_url": "https://nvrkfhjsnepwqgjhjekt.supabase.co/storage/v1/object/public/product-images/brand-sourced/IC4IF.jpg"
+    },
+    {
+      "variant_code": "GS1700",
+      "image_url": "https://nvrkfhjsnepwqgjhjekt.supabase.co/storage/v1/object/public/product-images/brand-sourced/GS1700.jpg"
+    },
+    {
+      "variant_code": "BM10PD",
+      "image_url": "https://nvrkfhjsnepwqgjhjekt.supabase.co/storage/v1/object/public/product-images/brand-sourced/BM10PD.jpg"
+    },
+    {
+      "variant_code": "BM12A",
+      "image_url": "https://nvrkfhjsnepwqgjhjekt.supabase.co/storage/v1/object/public/product-images/brand-sourced/BM12A.jpg"
+    },
+    {
+      "variant_code": "BM345",
+      "image_url": "https://nvrkfhjsnepwqgjhjekt.supabase.co/storage/v1/object/public/product-images/brand-sourced/BM345.jpg"
+    },
+    {
+      "variant_code": "BM355-M32",
+      "image_url": "https://nvrkfhjsnepwqgjhjekt.supabase.co/storage/v1/object/public/product-images/brand-sourced/BM355-M32.jpg"
+    },
+    {
+      "variant_code": "BM335",
+      "image_url": "https://nvrkfhjsnepwqgjhjekt.supabase.co/storage/v1/object/public/product-images/brand-sourced/BM335.jpg"
+    },
+    {
+      "variant_code": "CM225",
+      "image_url": "https://nvrkfhjsnepwqgjhjekt.supabase.co/storage/v1/object/public/product-images/brand-sourced/CM225.jpg"
+    },
+    {
+      "variant_code": "B12SB",
+      "image_url": "https://nvrkfhjsnepwqgjhjekt.supabase.co/storage/v1/object/public/product-images/brand-sourced/B12SB.jpg"
+    },
+    {
+      "variant_code": "JR-150",
+      "image_url": "https://nvrkfhjsnepwqgjhjekt.supabase.co/storage/v1/object/public/product-images/brand-sourced/JR-150.jpg"
+    },
+    {
+      "variant_code": "JR-250",
+      "image_url": "https://nvrkfhjsnepwqgjhjekt.supabase.co/storage/v1/object/public/product-images/brand-sourced/JR-250.jpg"
+    },
+    {
+      "variant_code": "JR-500",
+      "image_url": "https://nvrkfhjsnepwqgjhjekt.supabase.co/storage/v1/object/public/product-images/brand-sourced/JR-500.jpg"
+    },
+    {
+      "variant_code": "JR-120",
+      "image_url": "https://nvrkfhjsnepwqgjhjekt.supabase.co/storage/v1/object/public/product-images/brand-sourced/JR-120.jpg"
+    },
+    {
+      "variant_code": "JR-5ST",
+      "image_url": "https://nvrkfhjsnepwqgjhjekt.supabase.co/storage/v1/object/public/product-images/brand-sourced/JR-5ST.jpg"
+    },
+    {
+      "variant_code": "KR-3000",
+      "image_url": "https://nvrkfhjsnepwqgjhjekt.supabase.co/storage/v1/object/public/product-images/brand-sourced/KR-3000.jpg"
+    },
+    {
+      "variant_code": "KSM-1000",
+      "image_url": "https://nvrkfhjsnepwqgjhjekt.supabase.co/storage/v1/object/public/product-images/brand-sourced/KSM-1000.jpg"
+    },
+    {
+      "variant_code": "KSM-2250",
+      "image_url": "https://nvrkfhjsnepwqgjhjekt.supabase.co/storage/v1/object/public/product-images/brand-sourced/KSM-2250.jpg"
+    },
+    {
+      "variant_code": "KSM-4000",
+      "image_url": "https://nvrkfhjsnepwqgjhjekt.supabase.co/storage/v1/object/public/product-images/brand-sourced/KSM-4000.jpg"
+    },
+    {
+      "variant_code": "KRM-1000",
+      "image_url": "https://nvrkfhjsnepwqgjhjekt.supabase.co/storage/v1/object/public/product-images/brand-sourced/KRM-1000.jpg"
+    },
+    {
+      "variant_code": "PJS-550",
+      "image_url": "https://nvrkfhjsnepwqgjhjekt.supabase.co/storage/v1/object/public/product-images/brand-sourced/PJS-550.jpg"
+    },
+    {
+      "variant_code": "PJS-1000",
+      "image_url": "https://nvrkfhjsnepwqgjhjekt.supabase.co/storage/v1/object/public/product-images/brand-sourced/PJS-1000.jpg"
+    },
+    {
+      "variant_code": "PJS-2000",
+      "image_url": "https://nvrkfhjsnepwqgjhjekt.supabase.co/storage/v1/object/public/product-images/brand-sourced/PJS-2000.jpg"
+    },
+    {
+      "variant_code": "BS801",
+      "image_url": "https://nvrkfhjsnepwqgjhjekt.supabase.co/storage/v1/object/public/product-images/brand-sourced/BS801.jpg"
+    },
+    {
+      "variant_code": "BS802",
+      "image_url": "https://nvrkfhjsnepwqgjhjekt.supabase.co/storage/v1/object/public/product-images/brand-sourced/BS802.jpg"
+    },
+    {
+      "variant_code": "B55FL",
+      "image_url": "https://nvrkfhjsnepwqgjhjekt.supabase.co/storage/v1/object/public/product-images/brand-sourced/B55FL.jpg"
+    },
+    {
+      "variant_code": "B7PC",
+      "image_url": "https://nvrkfhjsnepwqgjhjekt.supabase.co/storage/v1/object/public/product-images/brand-sourced/B7PC.jpg"
+    },
+    {
+      "variant_code": "ICV7-M23",
+      "image_url": "https://nvrkfhjsnepwqgjhjekt.supabase.co/storage/v1/object/public/product-images/brand-sourced/ICV7-M23.jpg"
+    },
+    {
+      "variant_code": "JR750ST",
+      "image_url": "https://nvrkfhjsnepwqgjhjekt.supabase.co/storage/v1/object/public/product-images/brand-sourced/JR750ST.jpg"
+    },
+    {
+      "variant_code": "JR-2ST",
+      "image_url": "https://nvrkfhjsnepwqgjhjekt.supabase.co/storage/v1/object/public/product-images/brand-sourced/JR-2ST.jpg"
+    },
+    {
+      "variant_code": "KR-0300",
+      "image_url": "https://nvrkfhjsnepwqgjhjekt.supabase.co/storage/v1/object/public/product-images/brand-sourced/KR-0300.jpg"
+    },
+    {
+      "variant_code": "KR-0600",
+      "image_url": "https://nvrkfhjsnepwqgjhjekt.supabase.co/storage/v1/object/public/product-images/brand-sourced/KR-0600.jpg"
+    },
+    {
+      "variant_code": "KR-1000",
+      "image_url": "https://nvrkfhjsnepwqgjhjekt.supabase.co/storage/v1/object/public/product-images/brand-sourced/KR-1000.jpg"
+    },
+    {
+      "variant_code": "KSM-235",
+      "image_url": "https://nvrkfhjsnepwqgjhjekt.supabase.co/storage/v1/object/public/product-images/brand-sourced/KSM-235.jpg"
+    },
+    {
+      "variant_code": "KSM-0600",
+      "image_url": "https://nvrkfhjsnepwqgjhjekt.supabase.co/storage/v1/object/public/product-images/brand-sourced/KSM-0600.jpg"
+    },
+    {
+      "variant_code": "KRM-0600",
+      "image_url": "https://nvrkfhjsnepwqgjhjekt.supabase.co/storage/v1/object/public/product-images/brand-sourced/KRM-0600.jpg"
+    },
+    {
+      "variant_code": "ICF-320-215",
+      "image_url": "https://nvrkfhjsnepwqgjhjekt.supabase.co/storage/v1/object/public/product-images/brand-sourced/ICF-320-215.jpg"
+    },
+    {
+      "variant_code": "B7FH",
+      "image_url": "https://nvrkfhjsnepwqgjhjekt.supabase.co/storage/v1/object/public/product-images/brand-sourced/B7FH.jpg"
+    },
+    {
+      "variant_code": "NPR-0202",
+      "image_url": "https://nvrkfhjsnepwqgjhjekt.supabase.co/storage/v1/object/public/product-images/brand-sourced/NPR-0202.jpg"
+    },
+    {
+      "variant_code": "TC-340",
+      "image_url": "https://nvrkfhjsnepwqgjhjekt.supabase.co/storage/v1/object/public/product-images/brand-sourced/TC-340.jpg"
+    },
+    {
+      "variant_code": "TP345",
+      "image_url": "https://nvrkfhjsnepwqgjhjekt.supabase.co/storage/v1/object/public/product-images/brand-sourced/TP345.jpg"
+    },
+    {
+      "variant_code": "TS06HB-P0",
+      "image_url": "https://nvrkfhjsnepwqgjhjekt.supabase.co/storage/v1/object/public/product-images/brand-sourced/TS06HB-P0.jpg"
+    },
+    {
+      "variant_code": "TS12HB",
+      "image_url": "https://nvrkfhjsnepwqgjhjekt.supabase.co/storage/v1/object/public/product-images/brand-sourced/TS12HB.jpg"
+    },
+    {
+      "variant_code": "T-260 TH",
+      "image_url": "https://nvrkfhjsnepwqgjhjekt.supabase.co/storage/v1/object/public/product-images/brand-sourced/T-260%20TH.jpg"
+    },
+    {
+      "variant_code": "T-375 TH",
+      "image_url": "https://nvrkfhjsnepwqgjhjekt.supabase.co/storage/v1/object/public/product-images/brand-sourced/T-375%20TH.jpg"
+    },
+    {
+      "variant_code": "TS-065",
+      "image_url": "https://nvrkfhjsnepwqgjhjekt.supabase.co/storage/v1/object/public/product-images/brand-sourced/TS-065.jpg"
+    },
+    {
+      "variant_code": "TQ060",
+      "image_url": "https://nvrkfhjsnepwqgjhjekt.supabase.co/storage/v1/object/public/product-images/brand-sourced/TQ060.jpg"
+    },
+    {
+      "variant_code": "TS-220",
+      "image_url": "https://nvrkfhjsnepwqgjhjekt.supabase.co/storage/v1/object/public/product-images/brand-sourced/TS-220.jpg"
+    },
+    {
+      "variant_code": "TS-280",
+      "image_url": "https://nvrkfhjsnepwqgjhjekt.supabase.co/storage/v1/object/public/product-images/brand-sourced/TS-280.jpg"
+    },
+    {
+      "variant_code": "T10SQ",
+      "image_url": "https://nvrkfhjsnepwqgjhjekt.supabase.co/storage/v1/object/public/product-images/brand-sourced/T10SQ.jpg"
+    },
+    {
+      "variant_code": "T7B",
+      "image_url": "https://nvrkfhjsnepwqgjhjekt.supabase.co/storage/v1/object/public/product-images/brand-sourced/T7B.jpg"
+    },
+    {
+      "variant_code": "T11FC",
+      "image_url": "https://nvrkfhjsnepwqgjhjekt.supabase.co/storage/v1/object/public/product-images/brand-sourced/T11FC.jpg"
+    },
+    {
+      "variant_code": "T10FB",
+      "image_url": "https://nvrkfhjsnepwqgjhjekt.supabase.co/storage/v1/object/public/product-images/brand-sourced/T10FB.jpg"
+    },
+    {
+      "variant_code": "T10BD",
+      "image_url": "https://nvrkfhjsnepwqgjhjekt.supabase.co/storage/v1/object/public/product-images/brand-sourced/T10BD.jpg"
+    },
+    {
+      "variant_code": "TS8P0",
+      "image_url": "https://nvrkfhjsnepwqgjhjekt.supabase.co/storage/v1/object/public/product-images/brand-sourced/TS8P0.jpg"
+    },
+    {
+      "variant_code": "CT4.5U",
+      "image_url": "https://nvrkfhjsnepwqgjhjekt.supabase.co/storage/v1/object/public/product-images/brand-sourced/CT4.5U.jpg"
+    },
+    {
+      "variant_code": "CT9-D2",
+      "image_url": "https://nvrkfhjsnepwqgjhjekt.supabase.co/storage/v1/object/public/product-images/brand-sourced/CT9-D2.jpg"
+    },
+    {
+      "variant_code": "CT4FS",
+      "image_url": "https://nvrkfhjsnepwqgjhjekt.supabase.co/storage/v1/object/public/product-images/brand-sourced/CT4FS.jpg"
+    },
+    {
+      "variant_code": "CT4FS-plain",
+      "image_url": "https://nvrkfhjsnepwqgjhjekt.supabase.co/storage/v1/object/public/product-images/brand-sourced/CT4FS-plain.jpg"
+    },
+    {
+      "variant_code": "BM120",
+      "image_url": "https://nvrkfhjsnepwqgjhjekt.supabase.co/storage/v1/object/public/product-images/brand-sourced/BM120.jpg"
+    },
+    {
+      "variant_code": "BM350",
+      "image_url": "https://nvrkfhjsnepwqgjhjekt.supabase.co/storage/v1/object/public/product-images/brand-sourced/BM350.jpg"
+    },
+    {
+      "variant_code": "BM360",
+      "image_url": "https://nvrkfhjsnepwqgjhjekt.supabase.co/storage/v1/object/public/product-images/brand-sourced/BM360.jpg"
+    },
+    {
+      "variant_code": "JM10A",
+      "image_url": "https://nvrkfhjsnepwqgjhjekt.supabase.co/storage/v1/object/public/product-images/brand-sourced/JM10A.jpg"
+    },
+    {
+      "variant_code": "B7SB",
+      "image_url": "https://nvrkfhjsnepwqgjhjekt.supabase.co/storage/v1/object/public/product-images/brand-sourced/B7SB.jpg"
+    },
+    {
+      "variant_code": "BM355",
+      "image_url": "https://nvrkfhjsnepwqgjhjekt.supabase.co/storage/v1/object/public/product-images/brand-sourced/BM355.jpg"
+    }
+  ]
+}
