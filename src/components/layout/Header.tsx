@@ -50,7 +50,7 @@ export function Header() {
       </div>
 
       <div className="border-b border-border-subtle bg-surface">
-        <div className="mx-auto flex h-14 max-w-7xl items-center gap-3 px-3 md:h-16 md:gap-6 md:px-4">
+        <div className="mx-auto flex h-14 max-w-screen-2xl items-center gap-3 px-3 md:h-16 md:gap-6 md:px-4">
           <button
             type="button"
             aria-label="Menu"
