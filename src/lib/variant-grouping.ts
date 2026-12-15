@@ -1,6 +1,7 @@
 import type { CatalogVariant, ProductGroup, ProductVariant } from "./catalog.ts";
 import { discountPct, isRetailPack, LOW_STOCK_THRESHOLD, MAX_RETAIL_PACK_QTY } from "./format.ts";
 import { departmentForCategory } from "./departments.ts";
+import { cleanBullets, cleanOverview, displayName } from "./display-copy.ts";
 
 /**
  * Parent-child variant grouping — ported from scripts/analyze-variant-groups.mjs,
@@ -207,10 +208,19 @@ function buildLabel(
   capacityLabel: string | undefined,
   packSize: number,
   color: string | undefined,
+  brandSlug: string,
 ): string {
   const parts: string[] = [];
   if (capacityLabel) parts.push(capacityLabel);
-  else if (packSize > 1) parts.push(`Pack of ${packSize}`);
+  if (brandSlug === "yera") {
+    // Yera's own site always states the pack count alongside the size ("Set
+    // of 2"), rather than only when size is the sole axis — fold it in here
+    // so a multi-pack Yera product never shows a bare "580 ml" that looks
+    // like it's sold as a single piece.
+    if (packSize > 1) parts.push(`Set of ${packSize}`);
+  } else if (!capacityLabel && packSize > 1) {
+    parts.push(`Pack of ${packSize}`);
+  }
   if (color) parts.push(color);
   return parts.length ? parts.join(" · ") : "Standard";
 }
@@ -299,7 +309,7 @@ function toProductVariant(
   return {
     id: row.id,
     sku: row.sku_id,
-    label: buildLabel(capacity, packSize, color),
+    label: buildLabel(capacity, packSize, color, row.brand_slug),
     ...(capacity !== undefined ? { capacity } : {}),
     ...(token && token.kind !== "count" ? { capacitySortValue: token.sortValue } : {}),
     ...(color !== undefined ? { color } : {}),
@@ -391,7 +401,10 @@ export function groupCatalogVariants(rows: CatalogVariant[], deps: GroupDeps): P
       (a, b) => (b.row.description?.length ?? 0) - (a.row.description?.length ?? 0),
     )[0]!;
     const features = richestEntry.row.specifications?.["features"];
-    const highlights = Array.isArray(features) ? features : [];
+    const isYera = bucket.brandSlug === "yera";
+    const rawHighlights = Array.isArray(features) ? features : [];
+    const highlights = isYera ? cleanBullets(rawHighlights) : rawHighlights;
+    const rawSummary = richestEntry.row.description?.trim() ?? "";
 
     const department =
       departmentForCategory(bucket.category === "uncategorized" ? null : bucket.category)?.name ??
@@ -402,6 +415,7 @@ export function groupCatalogVariants(rows: CatalogVariant[], deps: GroupDeps): P
       slug: `${bucket.brandSlug}-${slugify(bucket.baseName)}`,
       brand: bucket.brandName as ProductGroup["brand"],
       baseName: bucket.baseName,
+      displayName: displayName(bucket.brandName, bucket.baseName, defaultVariant.packSize),
       department,
       category: bucket.category,
       variantAxisLabel,
@@ -411,7 +425,7 @@ export function groupCatalogVariants(rows: CatalogVariant[], deps: GroupDeps): P
         max: Math.max(...variants.map((v) => v.pricing.sellingPrice)),
       },
       description: {
-        summary: richestEntry.row.description?.trim() ?? "",
+        summary: isYera ? cleanOverview(rawSummary) : rawSummary,
         highlights,
       },
       variants,

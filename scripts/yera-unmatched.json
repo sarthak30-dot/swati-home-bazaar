@@ -1,0 +1,25 @@
+{
+  "generatedAt": "2026-12-15T05:04:25.954Z",
+  "note": "Active Yera variants still without a photo. hasValidProductImage() hides a family while none of its variants has one. 'mould code reused' entries are the known Yera Prima trap — the shape code is shared with an unrelated decorative Prima product and a photo was deliberately not guessed.",
+  "stillMissing": [
+    {
+      "code": "T11SQ",
+      "name": "Desire",
+      "size": "295",
+      "reason": "no yera.com match (code)"
+    },
+    {
+      "code": "CS6FD",
+      "name": "Comfort Mug/Cup",
+      "size": "180",
+      "reason": "no yera.com match (code)"
+    },
+    {
+      "code": "CS4.CSFD/DD",
+      "name": "Comfort Mug/Cup",
+      "size": "120",
+      "reason": "no yera.com match (code)"
+    }
+  ],
+  "downloadFailures": []
+}
