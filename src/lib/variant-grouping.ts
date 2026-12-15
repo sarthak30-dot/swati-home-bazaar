@@ -1,7 +1,13 @@
 import type { CatalogVariant, ProductGroup, ProductVariant } from "./catalog.ts";
 import { discountPct, isRetailPack, LOW_STOCK_THRESHOLD, MAX_RETAIL_PACK_QTY } from "./format.ts";
 import { departmentForCategory } from "./departments.ts";
-import { cleanBullets, cleanOverview, displayName } from "./display-copy.ts";
+import {
+  cleanBullets,
+  cleanOverview,
+  derivedSpecs,
+  displayName,
+  isModelRow,
+} from "./display-copy.ts";
 
 /**
  * Parent-child variant grouping — ported from scripts/analyze-variant-groups.mjs,
@@ -270,8 +276,14 @@ function buildSpecs(
     // "TUMBLERS — Classic"), which just restates "series" plus the category
     // already shown in the PDP's breadcrumb — dropped here so the spec table
     // doesn't show two overlapping rows for the same thing.
-    if (k === "features" || k === "section" || Array.isArray(v)) continue;
+    if (k === "features" || k === "section" || Array.isArray(v) || isModelRow(k)) continue;
     specs[k] = String(v);
+  }
+  if (row.brand_slug === "pigeon") {
+    const features = Array.isArray(raw["features"]) ? (raw["features"] as string[]) : [];
+    for (const [k, v] of Object.entries(derivedSpecs(row.product_name, features))) {
+      if (!(k in specs)) specs[k] = v;
+    }
   }
   if (capacityLabel) specs["Capacity"] = capacityLabel;
   if (sizeLabel) specs["Dimensions"] = sizeLabel;
@@ -401,9 +413,11 @@ export function groupCatalogVariants(rows: CatalogVariant[], deps: GroupDeps): P
       (a, b) => (b.row.description?.length ?? 0) - (a.row.description?.length ?? 0),
     )[0]!;
     const features = richestEntry.row.specifications?.["features"];
+    const isPigeon = bucket.brandSlug === "pigeon";
     const isYera = bucket.brandSlug === "yera";
+    const hasCleanDisplayCopy = isPigeon || isYera;
     const rawHighlights = Array.isArray(features) ? features : [];
-    const highlights = isYera ? cleanBullets(rawHighlights) : rawHighlights;
+    const highlights = hasCleanDisplayCopy ? cleanBullets(rawHighlights) : rawHighlights;
     const rawSummary = richestEntry.row.description?.trim() ?? "";
 
     const department =
@@ -415,7 +429,12 @@ export function groupCatalogVariants(rows: CatalogVariant[], deps: GroupDeps): P
       slug: `${bucket.brandSlug}-${slugify(bucket.baseName)}`,
       brand: bucket.brandName as ProductGroup["brand"],
       baseName: bucket.baseName,
-      displayName: displayName(bucket.brandName, bucket.baseName, defaultVariant.packSize),
+      displayName: displayName(
+        bucket.brandName,
+        bucket.baseName,
+        richestEntry.row.category_name,
+        defaultVariant.packSize,
+      ),
       department,
       category: bucket.category,
       variantAxisLabel,
@@ -425,7 +444,7 @@ export function groupCatalogVariants(rows: CatalogVariant[], deps: GroupDeps): P
         max: Math.max(...variants.map((v) => v.pricing.sellingPrice)),
       },
       description: {
-        summary: isYera ? cleanOverview(rawSummary) : rawSummary,
+        summary: hasCleanDisplayCopy ? cleanOverview(rawSummary) : rawSummary,
         highlights,
       },
       variants,

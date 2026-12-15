@@ -1,0 +1,337 @@
+{
+  "generatedAt": "2026-12-15T04:43:22.461Z",
+  "note": "Active Pigeon variants still without a photo. hasValidProductImage() hides a family while none of its variants has one.",
+  "stillMissing": [
+    {
+      "code": "19003912",
+      "name": "Grace Hair Dryer 1200W Blue",
+      "size": "1200W",
+      "reason": "sibling code but colour/combo differs from the page's photo"
+    },
+    {
+      "code": "19003914",
+      "name": "Glam Hair Dryer 1400W Blue",
+      "size": "1400W",
+      "reason": "sibling code but colour/combo differs from the page's photo"
+    },
+    {
+      "code": "19003916",
+      "name": "Glam Hair Dryer 1400W Purple",
+      "size": "1400W",
+      "reason": "sibling code but colour/combo differs from the page's photo"
+    },
+    {
+      "code": "16002281",
+      "name": "Edge Ceramic Knife 5 inch",
+      "size": null,
+      "reason": "sibling code but colour/combo differs from the page's photo"
+    },
+    {
+      "code": "19003638",
+      "name": "Satin Steam Iron 2400W Black",
+      "size": "2400W",
+      "reason": "sibling code but colour/combo differs from the page's photo"
+    },
+    {
+      "code": "19003640",
+      "name": "Satin Steam Iron 2400W Blue",
+      "size": "2400W",
+      "reason": "sibling code but colour/combo differs from the page's photo"
+    },
+    {
+      "code": "19003634",
+      "name": "Steam Iron 1600W Blue",
+      "size": "1600W",
+      "reason": "sibling code but colour/combo differs from the page's photo"
+    },
+    {
+      "code": "19003636",
+      "name": "Steam Iron 1600W Red",
+      "size": "1600W",
+      "reason": "sibling code but colour/combo differs from the page's photo"
+    },
+    {
+      "code": "19003637",
+      "name": "Steam Iron 1600W Green",
+      "size": "1600W",
+      "reason": "sibling code but colour/combo differs from the page's photo"
+    },
+    {
+      "code": "19003595",
+      "name": "Comfy Dry Iron 1000W Blue",
+      "size": "1000W",
+      "reason": "sibling code but colour/combo differs from the page's photo"
+    },
+    {
+      "code": "19003596",
+      "name": "Comfy Dry Iron 1000W Pink",
+      "size": "1000W",
+      "reason": "sibling code but colour/combo differs from the page's photo"
+    },
+    {
+      "code": "19003597",
+      "name": "Comfy Dry Iron 1000W Red",
+      "size": "1000W",
+      "reason": "sibling code but colour/combo differs from the page's photo"
+    },
+    {
+      "code": "16002249",
+      "name": "Thermo Cup 350ml Black",
+      "size": "ml",
+      "reason": "sibling code but colour/combo differs from the page's photo"
+    },
+    {
+      "code": "19004500",
+      "name": "Bloom Hair Dryer 1000W Pink",
+      "size": "1000W",
+      "reason": "sibling code but colour/combo differs from the page's photo"
+    },
+    {
+      "code": "19003851",
+      "name": "Treat SS Lunch Box 5 PC Black",
+      "size": null,
+      "reason": "sibling code but colour/combo differs from the page's photo"
+    },
+    {
+      "code": "19001933",
+      "name": "Twin Pack Yellow",
+      "size": null,
+      "reason": "sibling code but colour/combo differs from the page's photo"
+    },
+    {
+      "code": "19001934",
+      "name": "Twin Pack Pink",
+      "size": null,
+      "reason": "sibling code but colour/combo differs from the page's photo"
+    },
+    {
+      "code": "19001935",
+      "name": "Twin Pack Blue",
+      "size": null,
+      "reason": "sibling code but colour/combo differs from the page's photo"
+    }
+  ],
+  "onStovekraftButNotInCatalogue": [
+    {
+      "code": null,
+      "name": "Pigeon Cerrasteel 24cm Ceramic Frypan| Non-Stick| Ceramic Coated| Blue",
+      "url": "https://www.stovekraft.com/pigeon/category/cooking/cookware/pigeon-cerrasteel-24cm-ceramic-frypan-non-stick-ceramic-coated-blue"
+    },
+    {
+      "code": null,
+      "name": "Pigeon Cerrasteel 24cm Ceramic Kadai| Non-Stick| Ceramic Coated| Blue",
+      "url": "https://www.stovekraft.com/pigeon/category/cooking/cookware/pigeon-cerrasteel-24cm-ceramic-kadai-non-stick-ceramic-coated-blue"
+    },
+    {
+      "code": null,
+      "name": "Pigeon Cerrasteel 24cm Ceramic Kadai| Non-Stick| Ceramic Coated| Copper",
+      "url": "https://www.stovekraft.com/pigeon/category/cooking/cookware/pigeon-cerrasteel-24cm-ceramic-kadai-non-stick-ceramic-coated-copper"
+    },
+    {
+      "code": null,
+      "name": "Pigeon Cerrasteel 28cm Ceramic Tawa| Non-Stick| Ceramic Coated| Blue",
+      "url": "https://www.stovekraft.com/pigeon/category/cooking/cookware/pigeon-cerrasteel-28cm-ceramic-tawa-non-stick-ceramic-coated-blue"
+    },
+    {
+      "code": null,
+      "name": "Pigeon Cerrasteel 31cm Ceramic Tawa | Non-Stick| Ceramic Coated| Copper",
+      "url": "https://www.stovekraft.com/pigeon/category/cooking/cookware/pigeon-cerrasteel-31cm-ceramic-tawa-non-stick-ceramic-coated-copper"
+    },
+    {
+      "code": null,
+      "name": "Pigeon CERRASTEEL Beige Ceramic Fry PAN 260",
+      "url": "https://www.stovekraft.com/pigeon/category/cooking/cookware/pigeon-cerrasteel-beige-ceramic-fry-pan-260"
+    },
+    {
+      "code": null,
+      "name": "Pigeon CERRASTEEL Copper Ceramic Fry PAN 260",
+      "url": "https://www.stovekraft.com/pigeon/category/cooking/cookware/pigeon-cerrasteel-copper-ceramic-fry-pan-260"
+    },
+    {
+      "code": null,
+      "name": "Pigeon Stainless Steel Cerra Steel Clad Ceramic Flat Tawa 280 (Beige)",
+      "url": "https://www.stovekraft.com/pigeon/category/cooking/cookware/pigeon-stainless-steel-cerra-steel-clad-ceramic-flat-tawa-280-beige"
+    },
+    {
+      "code": "85166000",
+      "name": "Pigeon Egnite 3500W Infrared cooktop",
+      "url": "https://www.stovekraft.com/pigeon/category/cooking/induction-infrared-cooktops/pigeon-egnite-3500w-infrared-cooktop"
+    },
+    {
+      "code": "19004980",
+      "name": "Pigeon Enduro Induction Cooktop 3500w",
+      "url": "https://www.stovekraft.com/pigeon/category/cooking/induction-infrared-cooktops/pigeon-enduro-induction-cooktop-3500w"
+    },
+    {
+      "code": null,
+      "name": "Titanium Easy Cook Combi 3L Idli Steamer",
+      "url": "https://www.stovekraft.com/pigeon/category/cooking/pressure-cookers/titanium-easy-cook-combi-3l-idli-steamer"
+    },
+    {
+      "code": null,
+      "name": "Aura",
+      "url": "https://www.stovekraft.com/pigeon/category/cooling-solutions/mini-fans/aura"
+    },
+    {
+      "code": null,
+      "name": "Wave",
+      "url": "https://www.stovekraft.com/pigeon/category/cooling-solutions/mini-fans/wave"
+    },
+    {
+      "code": null,
+      "name": "Pedestal Fan",
+      "url": "https://www.stovekraft.com/pigeon/category/cooling-solutions/pedestal-fan/pedestal-fan"
+    },
+    {
+      "code": "19004843",
+      "name": "Pigeon Fantastic Tower Fan - Digital",
+      "url": "https://www.stovekraft.com/pigeon/category/cooling-solutions/tower-fan/pigeon-fantastic-tower-fan-digital"
+    },
+    {
+      "code": "19004842",
+      "name": "Pigeon Fantastic Tower Fan - Manual",
+      "url": "https://www.stovekraft.com/pigeon/category/cooling-solutions/tower-fan/pigeon-fantastic-tower-fan-manual"
+    },
+    {
+      "code": "19004812",
+      "name": "Pigeon Fantastic Wall Fan - Digital",
+      "url": "https://www.stovekraft.com/pigeon/category/cooling-solutions/wall-fan/pigeon-fantastic-wall-fan-digital"
+    },
+    {
+      "code": "19004811",
+      "name": "Pigeon Fantastic Wall Fan - Manual",
+      "url": "https://www.stovekraft.com/pigeon/category/cooling-solutions/wall-fan/pigeon-fantastic-wall-fan-manual"
+    },
+    {
+      "code": "19004805",
+      "name": "Digital Airfryer Ivo Healthifry",
+      "url": "https://www.stovekraft.com/pigeon/category/food-preparation/airfryer/digital-airfryer-ivo-healthifry"
+    },
+    {
+      "code": "19005181",
+      "name": "PIGEON ASTRAFRY 7L DIGITAL AIRFRYER",
+      "url": "https://www.stovekraft.com/pigeon/category/food-preparation/airfryer/pigeon-astrafry-7l-digital-airfryer"
+    },
+    {
+      "code": "19004654",
+      "name": "Spark Digital Kettle 1.5L",
+      "url": "https://www.stovekraft.com/pigeon/category/food-preparation/kettles/spark-digital-kettle-15l"
+    },
+    {
+      "code": "19004736",
+      "name": "Tesla Electric Kettle 1.5L Blue",
+      "url": "https://www.stovekraft.com/pigeon/category/food-preparation/kettles/tesla-electric-kettle-15l-blue"
+    },
+    {
+      "code": "16002398",
+      "name": "Nutri Mixer - 2 Jar",
+      "url": "https://www.stovekraft.com/pigeon/category/food-preparation/nutri-mixer/nutri-mixer-2-jar"
+    },
+    {
+      "code": "16002399",
+      "name": "Nutri Mixer - 3 Jars",
+      "url": "https://www.stovekraft.com/pigeon/category/food-preparation/nutri-mixer/nutri-mixer-3-jars"
+    },
+    {
+      "code": "19004573",
+      "name": "Pure",
+      "url": "https://www.stovekraft.com/pigeon/category/food-preparation/nutri-mixer/pure"
+    },
+    {
+      "code": "19004574",
+      "name": "Pure Pro",
+      "url": "https://www.stovekraft.com/pigeon/category/food-preparation/nutri-mixer/pure-pro"
+    },
+    {
+      "code": "19004614",
+      "name": "Quick Blend 3 Jars",
+      "url": "https://www.stovekraft.com/pigeon/category/food-preparation/nutri-mixer/quick-blend-3-jars"
+    },
+    {
+      "code": "19004613",
+      "name": "Quick Blender 2 Jar",
+      "url": "https://www.stovekraft.com/pigeon/category/food-preparation/nutri-mixer/quick-blender-2-jar"
+    },
+    {
+      "code": null,
+      "name": "Oven Toaster Grill 50 Liters",
+      "url": "https://www.stovekraft.com/pigeon/category/food-preparation/oven/oven-toaster-grill-50-liters"
+    },
+    {
+      "code": null,
+      "name": "Oven Toaster Grill 60 Liters",
+      "url": "https://www.stovekraft.com/pigeon/category/food-preparation/oven/oven-toaster-grill-60-liters"
+    },
+    {
+      "code": "19005010",
+      "name": "Eazy Toast",
+      "url": "https://www.stovekraft.com/pigeon/category/food-preparation/pop-up-toaster/eazy-toast"
+    },
+    {
+      "code": "16002611",
+      "name": "Pulse Blender",
+      "url": "https://www.stovekraft.com/pigeon/category/food-preparation/portable-blender/pulse-blender"
+    },
+    {
+      "code": null,
+      "name": "Air Purifier",
+      "url": "https://www.stovekraft.com/pigeon/category/home-solutions/air-purifier/air-purifier"
+    },
+    {
+      "code": "19004353",
+      "name": "Dura High Pressure Washer",
+      "url": "https://www.stovekraft.com/pigeon/category/home-solutions/car-solutions/dura-high-pressure-washer"
+    },
+    {
+      "code": "19004508",
+      "name": "Manual Tyre Inflator",
+      "url": "https://www.stovekraft.com/pigeon/category/home-solutions/car-solutions/manual-tyre-inflator"
+    },
+    {
+      "code": "19004352",
+      "name": "Power High Pressure Washer",
+      "url": "https://www.stovekraft.com/pigeon/category/home-solutions/car-solutions/power-high-pressure-washer"
+    },
+    {
+      "code": "19004507",
+      "name": "Tyre Inflator Digital",
+      "url": "https://www.stovekraft.com/pigeon/category/home-solutions/car-solutions/tyre-inflator-digital"
+    },
+    {
+      "code": "19004553",
+      "name": "Wireless Vehicle Vaccum Cleaner",
+      "url": "https://www.stovekraft.com/pigeon/category/home-solutions/car-solutions/wireless-vehicle-vaccum-cleaner"
+    },
+    {
+      "code": "19004663",
+      "name": "Uncord Cordless Dry Iron - 1300 W",
+      "url": "https://www.stovekraft.com/pigeon/category/home-solutions/garment-care/uncord-cordless-dry-iron-1300-w"
+    },
+    {
+      "code": "19004762",
+      "name": "Uncord Cordless Steam Iron - 2200 W",
+      "url": "https://www.stovekraft.com/pigeon/category/home-solutions/garment-care/uncord-cordless-steam-iron-2200-w"
+    },
+    {
+      "code": "16194",
+      "name": "Magic Room Heater",
+      "url": "https://www.stovekraft.com/pigeon/category/home-solutions/room-heater/magic-room-heater"
+    },
+    {
+      "code": null,
+      "name": "Vacuum pro",
+      "url": "https://www.stovekraft.com/pigeon/category/home-solutions/vaccuum-cleaner/vacuum-pro"
+    },
+    {
+      "code": "19004816",
+      "name": "Instamami Snack Maker",
+      "url": "https://www.stovekraft.com/pigeon/category/kitchen-utilities/idiyappam-maker/instamami-snack-maker"
+    },
+    {
+      "code": "19004241",
+      "name": "Accura Digital Kitchen Scale",
+      "url": "https://www.stovekraft.com/pigeon/category/kitchen-utilities/kitchen-tools/accura-digital-kitchen-scale"
+    }
+  ],
+  "downloadFailures": []
+}
