@@ -168,7 +168,7 @@ export function HeaderSearch({
                 >
                   <span className="h-10 w-10 shrink-0 overflow-hidden rounded-button">
                     <ProductImage
-                      name={group.baseName}
+                      name={group.displayName}
                       brandSlug={group.brand.toLowerCase()}
                       imageUrl={variant.media.primaryImage}
                       {...(variant.capacity !== undefined ? { capacity: variant.capacity } : {})}
@@ -176,7 +176,7 @@ export function HeaderSearch({
                   </span>
                   <span className="min-w-0 flex-1">
                     <span className="block truncate text-sm font-medium text-ink-primary">
-                      {group.baseName}
+                      {group.displayName}
                     </span>
                     {sizesCount > 1 && (
                       <span className="text-[11px] text-ink-muted">{sizesCount} sizes</span>

@@ -100,7 +100,7 @@ export function ProductCard({
       >
         <div className="relative flex aspect-[4/3] items-center justify-center overflow-hidden rounded-media border border-border-subtle bg-surface-media p-3">
           <ProductImage
-            name={group.baseName}
+            name={group.displayName}
             brandSlug={group.brand.toLowerCase()}
             imageUrl={activeVariant.media.primaryImage}
             {...(activeVariant.capacity !== undefined ? { capacity: activeVariant.capacity } : {})}
@@ -132,7 +132,7 @@ export function ProductCard({
             compact ? "text-[13px] leading-snug" : "text-sm",
           )}
         >
-          {group.baseName}
+          {group.displayName}
         </h3>
       </Link>
 

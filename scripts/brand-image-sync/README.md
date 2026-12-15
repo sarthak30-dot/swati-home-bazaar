@@ -87,3 +87,11 @@ already have images.
 
 These hosts must be reachable: `www.stovekraft.com`, `www.yera.com`,
 `cdn.shopify.com`, and `d2x7cze2eyr23w.cloudfront.net` (Dubblin's image CDN).
+
+## Pigeon re-sync (Milestone 4B)
+
+`scripts/sync-pigeon-official.mjs` supersedes steps 1-3 for Pigeon: it re-harvests stovekraft.com, matches by
+Stovekraft product code first (then title + size), and writes standardised 800x800 `.webp` files
+(`scripts/process-images.mjs`) to `public/images/products/pigeon/<code>.webp`. Sibling sizes that share one
+official photo are listed in `scripts/family-image-map.json`; run `node scripts/build-image-manifest.mjs` afterwards.
+`--from-git --no-write` rebuilds `scripts/pigeon-review.html` / `pigeon-unmatched.json` from the committed baseline.

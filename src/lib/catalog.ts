@@ -82,6 +82,9 @@ export type ProductGroup = {
   slug: string;
   brand: "Pigeon" | "Yera" | "Dubblin";
   baseName: string;
+  /** Storefront title ("Pigeon Orb 750W 3-Jar Mixer Grinder"). baseName stays the
+   *  stored name and keeps driving the URL slug; use this for anything shown. */
+  displayName: string;
   department: string;
   category: string;
   variantAxisLabel: "Capacity" | "Size" | "Pack Size" | "Capacity & Color";
@@ -287,7 +290,8 @@ export function searchProductGroups(
   if (!q) return [];
   return groups
     .map((group) => {
-      const haystack = `${group.baseName} ${group.brand} ${group.category}`.toLowerCase();
+      const haystack =
+        `${group.baseName} ${group.displayName} ${group.brand} ${group.category}`.toLowerCase();
       if (!haystack.includes(q)) return null;
       const rank = group.baseName.toLowerCase().startsWith(q) ? 0 : haystack.startsWith(q) ? 1 : 2;
       return { group, rank };
