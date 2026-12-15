@@ -23,6 +23,12 @@ export type CatalogVariant = {
    *  from the manufacturer's page. */
   specifications: Record<string, string | string[]> | null;
   is_active: boolean;
+  /** Sourcing state for the resolved photo: `verified` (has a real photo),
+   *  `variant_shared` (shares a sibling's photo), `missing` / `needs_shoot`
+   *  (no safe photo exists) or `needs_recrop` (current photo is wrong/unusable
+   *  — e.g. multi-product exploded shot, full-bleed, no isolating background).
+   *  The last three are excluded from every storefront listing query below. */
+  image_status: string | null;
   brand_id: string;
   brand_name: string;
   brand_slug: string;
@@ -191,6 +197,32 @@ export async function fetchCategories(): Promise<Category[]> {
 const SELECT = "*";
 
 /**
+ * Variants whose CURRENT resolved photo is confirmed actively wrong — a
+ * multi-product exploded shot, a colour/size mismatch, a full-bleed photo
+ * with no isolating background, etc. (`image_status = 'needs_recrop'`).
+ *
+ * This is deliberately NOT used to catch "no photo at all": `image_status`
+ * ('missing' / 'needs_shoot') is a point-in-time sourcing label in Supabase
+ * that goes stale the moment a photo is added to the local image manifest
+ * without a matching Supabase write (see scripts/build-image-manifest.mjs
+ * and project history — PR #16/#17 added hundreds of local photos this way).
+ * Whether a variant actually has NO photo is already correctly computed live
+ * from the manifest via `media.hasVerifiedImage` / `hasValidProductImage` /
+ * `filterListableGroups` below — that's the reliable signal, not this column.
+ * `needs_recrop` is different: it means a photo DOES resolve (so
+ * `hasVerifiedImage` is true) but is known to be the wrong one, which only a
+ * deliberate manual flag like this can catch.
+ */
+const CONFIRMED_WRONG_IMAGE_STATUSES = ["needs_recrop"] as const;
+
+/** Applies the `image_status` exclusion above to a `catalog_variants` query builder. */
+function excludeConfirmedWrongImages<T extends { or: (filter: string) => T }>(query: T): T {
+  return query.or(
+    `image_status.is.null,image_status.not.in.(${CONFIRMED_WRONG_IMAGE_STATUSES.join(",")})`,
+  );
+}
+
+/**
  * Variant count per category slug, for the department landing pages.
  *
  * Supabase's REST API has no GROUP BY, and an RPC for this would be a schema
@@ -199,10 +231,9 @@ const SELECT = "*";
  * caches the result for the session.
  */
 export async function fetchCategoryCounts(): Promise<Record<string, number>> {
-  const { data, error } = await supabase
-    .from("catalog_variants")
-    .select("category_slug")
-    .eq("is_active", true);
+  const { data, error } = await excludeConfirmedWrongImages(
+    supabase.from("catalog_variants").select("category_slug").eq("is_active", true),
+  );
   if (error) throw error;
 
   const counts: Record<string, number> = {};
@@ -214,10 +245,9 @@ export async function fetchCategoryCounts(): Promise<Record<string, number>> {
 }
 
 export async function fetchShop(filters: ShopFilters) {
-  let query = supabase
-    .from("catalog_variants")
-    .select(SELECT, { count: "exact" })
-    .eq("is_active", true);
+  let query = excludeConfirmedWrongImages(
+    supabase.from("catalog_variants").select(SELECT, { count: "exact" }).eq("is_active", true),
+  );
 
   if (filters.brands?.length) query = query.in("brand_slug", filters.brands);
   if (filters.categories?.length) query = query.in("category_slug", filters.categories);
@@ -262,10 +292,9 @@ export async function fetchShop(filters: ShopFilters) {
  * make sense computed over the whole catalogue at once.
  */
 export async function fetchProductGroups(): Promise<ProductGroup[]> {
-  const { data, error } = await supabase
-    .from("catalog_variants")
-    .select(SELECT)
-    .eq("is_active", true);
+  const { data, error } = await excludeConfirmedWrongImages(
+    supabase.from("catalog_variants").select(SELECT).eq("is_active", true),
+  );
   if (error) throw error;
   return groupCatalogVariants((data ?? []) as CatalogVariant[], {
     resolveImage: resolveProductImage,
@@ -340,11 +369,9 @@ export function curateGroupsForShelf(groups: ProductGroup[], limit: number): Pro
 }
 
 export async function fetchRail(kind: "deals" | "bestsellers" | "new", limit = 12) {
-  let query = supabase
-    .from("catalog_variants")
-    .select(SELECT)
-    .eq("is_active", true)
-    .gt("stock_qty", 0);
+  let query = excludeConfirmedWrongImages(
+    supabase.from("catalog_variants").select(SELECT).eq("is_active", true).gt("stock_qty", 0),
+  );
   if (kind === "deals") query = query.order("discount_pct", { ascending: false });
   else if (kind === "bestsellers") query = query.order("rating_count", { ascending: false });
   else query = query.order("created_at", { ascending: false });
@@ -362,15 +389,16 @@ export async function fetchRail(kind: "deals" | "bestsellers" | "new", limit = 1
  * that resolves to an image.
  */
 export async function fetchBrandBest(brandSlug: string, limit = 24) {
-  const { data, error } = await supabase
-    .from("catalog_variants")
-    .select(SELECT)
-    .eq("is_active", true)
-    .eq("brand_slug", brandSlug)
-    .gt("stock_qty", 0)
-    .order("rating", { ascending: false })
-    .order("rating_count", { ascending: false })
-    .limit(limit);
+  let query = excludeConfirmedWrongImages(
+    supabase
+      .from("catalog_variants")
+      .select(SELECT)
+      .eq("is_active", true)
+      .eq("brand_slug", brandSlug)
+      .gt("stock_qty", 0),
+  );
+  query = query.order("rating", { ascending: false }).order("rating_count", { ascending: false });
+  const { data, error } = await query.limit(limit);
   if (error) throw error;
   return (data ?? []) as CatalogVariant[];
 }
