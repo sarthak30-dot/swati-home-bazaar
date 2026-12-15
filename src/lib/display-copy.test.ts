@@ -11,7 +11,7 @@ import {
 } from "./display-copy.ts";
 
 test("adds brand and product type, no duplicated capacity", () => {
-  const name = displayName("Pigeon", "Titanium Hard Anodised", "Pressure Cookers");
+  const name = displayName("Pigeon", "Titanium Hard Anodised", "Pressure Cookers", 1);
   assert.equal(name, "Pigeon Titanium Hard Anodised Pressure Cooker");
   assert.equal(
     titleWithVariant(name, "3 L"),
@@ -20,7 +20,7 @@ test("adds brand and product type, no duplicated capacity", () => {
 });
 
 test("hyphenates jar counts and never appends (Standard)", () => {
-  const name = displayName("Pigeon", "Orb 750W 3 Jar", "Mixer Grinders & Juicers");
+  const name = displayName("Pigeon", "Orb 750W 3 Jar", "Mixer Grinders & Juicers", 1);
   assert.equal(name, "Pigeon Orb 750W 3-Jar Mixer Grinder");
   assert.equal(titleWithVariant(name, "Standard"), name);
 });
@@ -34,14 +34,24 @@ test("drops a label the name already states", () => {
 
 test("does not double the type or brand, and leaves other brands alone", () => {
   assert.equal(
-    displayName("Pigeon", "Nutri Blender 600W 2 Jar", "Mixer Grinders & Juicers"),
+    displayName("Pigeon", "Nutri Blender 600W 2 Jar", "Mixer Grinders & Juicers", 1),
     "Pigeon Nutri Blender 600W 2-Jar",
   );
   assert.equal(
-    displayName("Pigeon", "Pigeon Magni 2-in-1 Volumizer", "Personal Care"),
+    displayName("Pigeon", "Pigeon Magni 2-in-1 Volumizer", "Personal Care", 1),
     "Pigeon Magni 2-in-1 Volumizer",
   );
-  assert.equal(displayName("Yera", "Venus Bowl", "Bowls"), "Venus Bowl");
+  assert.equal(displayName("Dubblin", "Venus Bowl", "Bowls", 1), "Venus Bowl");
+});
+
+test("Yera: prefixes the brand and pluralizes the trailing noun for sets", () => {
+  assert.equal(displayName("Yera", "Venus Bowl", "Bowls", 1), "Yera Venus Bowl");
+  assert.equal(displayName("Yera", "Omega Stackable Jar", "Jars", 2), "Yera Omega Stackable Jars");
+  assert.equal(displayName("Yera", "Yera Comfort Mug/Cup", "Mugs", 1), "Yera Comfort Mug/Cup");
+  assert.equal(
+    displayName("Yera", "Comfort Mug/Cup", "Mugs", 2),
+    "Yera Comfort Mugs/Cups",
+  );
 });
 
 test("bullets: ABS upper-case, minor words lower-case, asterisk and Years fixed", () => {
