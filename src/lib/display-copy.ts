@@ -1,8 +1,8 @@
 /**
- * Display-layer copy clean-up for Pigeon (Stovekraft) products: titles, feature
- * bullets, overview text and derived spec rows. Pure functions, no imports, so the
- * bare `node --test` runner can load it. Stored names are untouched, so URL slugs
- * (which derive from the stored name) never change.
+ * Display-layer copy clean-up for Pigeon (Stovekraft) and Yera (yera.com) products:
+ * titles, feature bullets, overview text and derived spec rows. Pure functions, no
+ * imports, so the bare `node --test` runner can load it. Stored names are untouched,
+ * so URL slugs (which derive from the stored name) never change.
  */
 
 const ACRONYMS: Record<string, string> = {
@@ -70,18 +70,61 @@ function hyphenateCounts(name: string): string {
   );
 }
 
+/** Plural form of the trailing product-type noun, for "Set of N" titles. Only
+ *  covers nouns that actually appear as Yera's final word — unknown nouns are
+ *  left singular rather than guessed. */
+const PLURALS: Record<string, string> = {
+  jar: "Jars",
+  bowl: "Bowls",
+  tumbler: "Tumblers",
+  mug: "Mugs",
+  cup: "Cups",
+  glass: "Glasses",
+  set: "Sets",
+  bottle: "Bottles",
+  jug: "Jugs",
+};
+
+/** "Mug/Cup" -> "Mugs/Cups": pluralize every slash-joined alternative. */
+function pluralizeTrailingNoun(name: string): string {
+  const trimmed = name.trim();
+  const lastSpace = trimmed.lastIndexOf(" ");
+  const head = lastSpace === -1 ? "" : trimmed.slice(0, lastSpace + 1);
+  const tail = lastSpace === -1 ? trimmed : trimmed.slice(lastSpace + 1);
+  const alts = tail.split("/");
+  const plural = alts.map((w) => PLURALS[w.toLowerCase()]).filter(Boolean);
+  if (plural.length !== alts.length) return name; // an unknown noun — don't guess
+  return `${head}${plural.join("/")}`;
+}
+
 /**
- * Storefront title for a product family: "Pigeon <series> <type>". The capacity is
- * NOT part of this string (it comes from the variant label), so it can never appear
- * twice.
+ * Storefront title for a product family.
+ * - Pigeon: "Pigeon <series> <type>". The capacity is NOT part of this string (it
+ *   comes from the variant label), so it can never appear twice.
+ * - Yera: "Yera <name>", pluralized and with the official pack count folded in
+ *   when every variant in the group ships as a set ("Omega Stackable Jar" +
+ *   packSize 2 -> "Yera Omega Stackable Jars"). Same no-duplicate-capacity rule.
+ * - Any other brand: the stored base name, unchanged.
  */
-export function displayName(brand: string, baseName: string, categoryName: string | null): string {
-  if (brand !== "Pigeon") return baseName;
-  let name = ukSpelling(baseName).replace(/^HA\b/, "Hard Anodised").replace(/\s+/g, " ").trim();
-  name = hyphenateCounts(name);
-  const rule = TYPE_BY_CATEGORY.find((r) => categoryName && r.category.test(categoryName));
-  if (rule && !rule.has.test(name)) name = `${name} ${rule.noun}`;
-  return /^pigeon\b/i.test(name) ? name : `Pigeon ${name}`;
+export function displayName(
+  brand: string,
+  baseName: string,
+  categoryName: string | null,
+  packSize: number,
+): string {
+  if (brand === "Pigeon") {
+    let name = ukSpelling(baseName).replace(/^HA\b/, "Hard Anodised").replace(/\s+/g, " ").trim();
+    name = hyphenateCounts(name);
+    const rule = TYPE_BY_CATEGORY.find((r) => categoryName && r.category.test(categoryName));
+    if (rule && !rule.has.test(name)) name = `${name} ${rule.noun}`;
+    return /^pigeon\b/i.test(name) ? name : `Pigeon ${name}`;
+  }
+  if (brand === "Yera") {
+    let name = baseName.replace(/\s+/g, " ").trim();
+    if (packSize > 1) name = pluralizeTrailingNoun(name);
+    return /^yera\b/i.test(name) ? name : `Yera ${name}`;
+  }
+  return baseName;
 }
 
 /** Suffix after the name for the active variant. "Standard" (no real axis) is never shown. */
@@ -97,7 +140,8 @@ export function variantSuffix(name: string, label: string): string {
   return fresh.length ? fresh.join(" · ") : "";
 }
 
-/** Full H1: "Pigeon Titanium Hard Anodised Pressure Cooker — 3 L". */
+/** Full H1: "Pigeon Titanium Hard Anodised Pressure Cooker — 3 L" or
+ *  "Yera Omega Stackable Jars — 580 ml · Set of 2". */
 export function titleWithVariant(name: string, label: string): string {
   const suffix = variantSuffix(name, label);
   return suffix ? `${name} — ${suffix}` : name;
