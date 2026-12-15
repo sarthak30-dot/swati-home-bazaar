@@ -379,12 +379,47 @@
   animation: se-orbit 70s linear infinite;
 }
 
+/* Continuous horizontal scroll for the marquee hero option. The track
+   renders its children twice back to back; translating by exactly -50%
+   loops seamlessly regardless of how many tiles are in the set. */
+@keyframes se-marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@utility animate-marquee {
+  animation: se-marquee 32s linear infinite;
+}
+
+/* Gentle layered drift for the parallax-collage hero option — each tile
+   gets a different duration/delay via inline style so the stack doesn't
+   visibly re-sync. */
+@keyframes se-collage-drift {
+  0%,
+  100% {
+    transform: translateY(0) rotate(var(--tilt, 0deg));
+  }
+  50% {
+    transform: translateY(-10px) rotate(var(--tilt, 0deg));
+  }
+}
+
+@utility animate-collage-drift {
+  animation: se-collage-drift 8s ease-in-out infinite;
+}
+
 /* Respect the OS setting: hold every animation on its final frame so nothing
    is stuck invisible mid-keyframe. */
 @media (prefers-reduced-motion: reduce) {
   .animate-float,
   .animate-rise,
-  .animate-orbit {
+  .animate-orbit,
+  .animate-marquee,
+  .animate-collage-drift {
     animation: none !important;
   }
   .animate-rise {
