@@ -11,12 +11,12 @@ Milestone 0 and is **not** counted in the 18.
 ## Progress
 
 ```
-Current task      M3 — Competitor research and design recommendations
-Completed         2 / 18  (11%)
-In progress       M3
+Current task      M4 — AI slop audit and removal strategy
+Completed         3 / 18  (17%)
+In progress       M4
 Blocked           none
-Outstanding       M3–M18
-Next action       Study the 5 named competitor sites and record observations
+Outstanding       M4–M18
+Next action       Critique the storefront with Impeccable from 5 shopper perspectives
 ```
 
 Status key: `pending` · `in progress` · `complete` · `partial` · `blocked`
@@ -80,14 +80,26 @@ relying on recalled documentation.
   field CWV and physical-device behaviour could not be tested — see
   `WEBSITE_AUDIT.md` §3.
 
-#### Milestone 3 — Competitor research and design recommendations — **in progress**
+#### Milestone 3 — Competitor research and design recommendations — **complete**
 
-- **Checks:** 5 named sites + up to 5 more; 30 observations with sources;
-  3 concepts scored 1–5 on 8 criteria; one direction selected.
-- **Files:** `COMPETITOR_ANALYSIS.md`, `DESIGN_RECOMMENDATIONS.md`.
+- **Checks:** 4 of 5 named sites captured live; 30 observations, 21 measured;
+  3 concepts scored 1–5 on 8 criteria with every score justified; direction C
+  selected.
+- **Files:** `COMPETITOR_ANALYSIS.md` (new), `DESIGN_RECOMMENDATIONS.md` (new),
+  `tests/e2e/competitor-probe.spec.ts` (new), `reports/competitor-probe.json`,
+  `reports/competitor-plp.json`, `docs/evidence/m03-competitors/`.
 - **Dependencies:** M2.
+- **Evidence:** search field measured at 140 px (Swati) vs 368/385/700/910 px
+  (IKEA/Indus Valley/Milton/Borosil); no competitor overflows at 1440 px while
+  Swati does by +75 px; Milton alt-text 117/120 vs Borosil 48/129; bulk wording
+  present on Borosil and Milton, absent on Indus Valley and IKEA.
+- **Outstanding:** **amazon.in could not be read** — it served a 202
+  bot-verification page with an empty body, so it contributed no observation.
+  The 5 optional extra retailers were not studied (each needs its own host
+  allowlisted); recorded as a gap, not padded.
+- **Selected direction:** C — retail and wholesale hybrid (34/40).
 
-#### Milestone 4 — AI slop audit and removal strategy — pending
+#### Milestone 4 — AI slop audit and removal strategy — **in progress**
 
 - **Checks:** 5 shopper perspectives; KEEP/IMPROVE/REDESIGN/REMOVE/VERIFY per
   component; reusable design principles; M17 checklist.
@@ -186,8 +198,9 @@ relying on recalled documentation.
 
 ## Resume point
 
-Last completed: **Milestone 2**. Resume at **Milestone 3**, step 1 (study the
-five named competitor sites). Baseline revision `f225f9b`.
+Last completed: **Milestone 3**. Resume at **Milestone 4**, step 1 (critique the
+storefront with Impeccable). Baseline revision `f225f9b`. Selected design
+direction: **C — retail and wholesale hybrid**.
 
 Do not overwrite: `docs/evidence/m02-baseline/` (22 screenshots),
 `reports/audit-baseline.json`, `reports/lighthouse-baseline/` (9 runs).

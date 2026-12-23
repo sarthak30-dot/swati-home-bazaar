@@ -1,0 +1,79 @@
+[
+  {
+    "key": "swati-home",
+    "url": "http://127.0.0.1:8080/",
+    "ok": true,
+    "searchWidthPx": 140,
+    "searchPlaceholder": "Search for Pigeon, Yera, Dubblin, bottles, cookware...",
+    "filterControls": [],
+    "cardCount": 0,
+    "cardSample": [],
+    "hasRatingText": false
+  },
+  {
+    "key": "swati-shop",
+    "url": "http://127.0.0.1:8080/shop",
+    "ok": true,
+    "searchWidthPx": 140,
+    "searchPlaceholder": "Search for Pigeon, Yera, Dubblin, bottles, cookware...",
+    "filterControls": [
+      "Brand",
+      "Capacity / Size",
+      "Price",
+      "Price -- Low to High",
+      "Price -- High to Low"
+    ],
+    "cardCount": 0,
+    "cardSample": [],
+    "hasRatingText": false
+  },
+  {
+    "key": "borosil-plp",
+    "url": "https://myborosil.com/collections/all",
+    "ok": true,
+    "searchWidthPx": 910,
+    "searchPlaceholder": "Search ",
+    "filterControls": [],
+    "cardCount": 0,
+    "cardSample": [],
+    "hasRatingText": false
+  },
+  {
+    "key": "milton-plp",
+    "url": "https://www.milton.in/collections/all",
+    "ok": true,
+    "searchWidthPx": 700,
+    "searchPlaceholder": "What are you looking for?",
+    "filterControls": [
+      "Filter",
+      "Sort by:",
+      "Material",
+      "Size / Capacity",
+      "Price",
+      "Color",
+      "Availability",
+      "Brands",
+      "Color Water Bottle"
+    ],
+    "cardCount": 0,
+    "cardSample": [],
+    "hasRatingText": false
+  },
+  {
+    "key": "indus-plp",
+    "url": "https://www.theindusvalley.in/collections/all",
+    "ok": true,
+    "searchWidthPx": 385,
+    "searchPlaceholder": "Search For Pressure ",
+    "filterControls": [
+      "Size (0)",
+      "Price",
+      "Availability (0)",
+      "Color (0)",
+      "Sort by:"
+    ],
+    "cardCount": 0,
+    "cardSample": [],
+    "hasRatingText": true
+  }
+]
