@@ -1,0 +1,55 @@
+{
+  "tool": "lighthouse 13.9.1",
+  "capturedAt": "2026-12-23T12:10:12.209Z",
+  "conditions": "local production build (NITRO_PRESET=node_server) on http://127.0.0.1:4173, Chromium 159 headless --no-sandbox, Lighthouse default mobile throttling, median of 3 runs, cold cache per run, unthrottled container CPU",
+  "routes": {
+    "home": {
+      "runs": 3,
+      "scores": {
+        "performance": 66,
+        "accessibility": 96,
+        "best-practices": 100,
+        "seo": 100
+      },
+      "metrics": {
+        "lcpMs": 9382,
+        "cls": 0.154,
+        "tbtMs": 149,
+        "fcpMs": 1956,
+        "speedIndexMs": 2162
+      }
+    },
+    "shop": {
+      "runs": 3,
+      "scores": {
+        "performance": 61,
+        "accessibility": 95,
+        "best-practices": 100,
+        "seo": 100
+      },
+      "metrics": {
+        "lcpMs": 6238,
+        "cls": 0.104,
+        "tbtMs": 503,
+        "fcpMs": 1806,
+        "speedIndexMs": 2614
+      }
+    },
+    "product": {
+      "runs": 3,
+      "scores": {
+        "performance": 92,
+        "accessibility": 93,
+        "best-practices": 100,
+        "seo": 100
+      },
+      "metrics": {
+        "lcpMs": 1805,
+        "cls": 0.134,
+        "tbtMs": 152,
+        "fcpMs": 1805,
+        "speedIndexMs": 3032
+      }
+    }
+  }
+}

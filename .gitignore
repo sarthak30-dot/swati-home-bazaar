@@ -38,3 +38,8 @@ dist-ssr
 .image-sync/
 __pycache__/
 *.pyc
+
+# Programme evidence: raw runs kept on disk, summaries committed
+reports/lighthouse-baseline/
+test-results/
+.playwright-mcp/

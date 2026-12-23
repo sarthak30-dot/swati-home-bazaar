@@ -1,0 +1,1037 @@
+{
+  "tag": "baseline",
+  "capturedAt": "2026-12-23T12:00:48.732Z",
+  "baseURL": "http://127.0.0.1:8080",
+  "overflow": [
+    {
+      "route": "/",
+      "width": 1280,
+      "documentWidth": 1435,
+      "overflowPx": 155,
+      "widestOffenders": [
+        "nav.ml-auto.flex.shrink-0 right=1435",
+        "a.hidden.h-11.w-11 right=1331",
+        "svg right=1319",
+        "path right=1317",
+        "a.hidden.h-11.w-11 right=1383",
+        "svg right=1371"
+      ]
+    },
+    {
+      "route": "/",
+      "width": 1363,
+      "documentWidth": 1476,
+      "overflowPx": 113,
+      "widestOffenders": [
+        "nav.ml-auto.flex.shrink-0 right=1476",
+        "a.hidden.h-11.w-11 right=1372",
+        "a.hidden.h-11.w-11 right=1424",
+        "svg right=1412",
+        "path right=1408",
+        "circle right=1406"
+      ]
+    },
+    {
+      "route": "/",
+      "width": 1440,
+      "documentWidth": 1515,
+      "overflowPx": 75,
+      "widestOffenders": [
+        "nav.ml-auto.flex.shrink-0 right=1515",
+        "a.hidden.h-11.w-11 right=1463",
+        "svg right=1451",
+        "path right=1447",
+        "circle right=1444",
+        "a.relative.grid.h-11 right=1515"
+      ]
+    },
+    {
+      "route": "/shop",
+      "width": 1280,
+      "documentWidth": 1435,
+      "overflowPx": 155,
+      "widestOffenders": [
+        "nav.ml-auto.flex.shrink-0 right=1435",
+        "a.hidden.h-11.w-11 right=1331",
+        "svg right=1319",
+        "path right=1317",
+        "a.hidden.h-11.w-11 right=1383",
+        "svg right=1371"
+      ]
+    },
+    {
+      "route": "/shop",
+      "width": 1363,
+      "documentWidth": 1476,
+      "overflowPx": 113,
+      "widestOffenders": [
+        "nav.ml-auto.flex.shrink-0 right=1476",
+        "a.hidden.h-11.w-11 right=1372",
+        "a.hidden.h-11.w-11 right=1424",
+        "svg right=1412",
+        "path right=1408",
+        "circle right=1406"
+      ]
+    },
+    {
+      "route": "/shop",
+      "width": 1440,
+      "documentWidth": 1515,
+      "overflowPx": 75,
+      "widestOffenders": [
+        "nav.ml-auto.flex.shrink-0 right=1515",
+        "a.hidden.h-11.w-11 right=1463",
+        "svg right=1451",
+        "path right=1447",
+        "circle right=1444",
+        "a.relative.grid.h-11 right=1515"
+      ]
+    },
+    {
+      "route": "/shop?department=bottles-flasks",
+      "width": 1280,
+      "documentWidth": 1435,
+      "overflowPx": 155,
+      "widestOffenders": [
+        "nav.ml-auto.flex.shrink-0 right=1435",
+        "a.hidden.h-11.w-11 right=1331",
+        "svg right=1319",
+        "path right=1317",
+        "a.hidden.h-11.w-11 right=1383",
+        "svg right=1371"
+      ]
+    },
+    {
+      "route": "/shop?department=bottles-flasks",
+      "width": 1363,
+      "documentWidth": 1476,
+      "overflowPx": 113,
+      "widestOffenders": [
+        "nav.ml-auto.flex.shrink-0 right=1476",
+        "a.hidden.h-11.w-11 right=1372",
+        "a.hidden.h-11.w-11 right=1424",
+        "svg right=1412",
+        "path right=1408",
+        "circle right=1406"
+      ]
+    },
+    {
+      "route": "/shop?department=bottles-flasks",
+      "width": 1440,
+      "documentWidth": 1515,
+      "overflowPx": 75,
+      "widestOffenders": [
+        "nav.ml-auto.flex.shrink-0 right=1515",
+        "a.hidden.h-11.w-11 right=1463",
+        "svg right=1451",
+        "path right=1447",
+        "circle right=1444",
+        "a.relative.grid.h-11 right=1515"
+      ]
+    },
+    {
+      "route": "/shop?q=3L+cooker",
+      "width": 1280,
+      "documentWidth": 1435,
+      "overflowPx": 155,
+      "widestOffenders": [
+        "nav.ml-auto.flex.shrink-0 right=1435",
+        "a.hidden.h-11.w-11 right=1331",
+        "svg right=1319",
+        "path right=1317",
+        "a.hidden.h-11.w-11 right=1383",
+        "svg right=1371"
+      ]
+    },
+    {
+      "route": "/shop?q=3L+cooker",
+      "width": 1363,
+      "documentWidth": 1476,
+      "overflowPx": 113,
+      "widestOffenders": [
+        "nav.ml-auto.flex.shrink-0 right=1476",
+        "a.hidden.h-11.w-11 right=1372",
+        "a.hidden.h-11.w-11 right=1424",
+        "svg right=1412",
+        "path right=1408",
+        "circle right=1406"
+      ]
+    },
+    {
+      "route": "/shop?q=3L+cooker",
+      "width": 1440,
+      "documentWidth": 1515,
+      "overflowPx": 75,
+      "widestOffenders": [
+        "nav.ml-auto.flex.shrink-0 right=1515",
+        "a.hidden.h-11.w-11 right=1463",
+        "svg right=1451",
+        "path right=1447",
+        "circle right=1444",
+        "a.relative.grid.h-11 right=1515"
+      ]
+    },
+    {
+      "route": "/brand/pigeon",
+      "width": 1280,
+      "documentWidth": 1435,
+      "overflowPx": 155,
+      "widestOffenders": [
+        "nav.ml-auto.flex.shrink-0 right=1435",
+        "a.hidden.h-11.w-11 right=1331",
+        "svg right=1319",
+        "path right=1317",
+        "a.hidden.h-11.w-11 right=1383",
+        "svg right=1371"
+      ]
+    },
+    {
+      "route": "/brand/pigeon",
+      "width": 1363,
+      "documentWidth": 1476,
+      "overflowPx": 113,
+      "widestOffenders": [
+        "nav.ml-auto.flex.shrink-0 right=1476",
+        "a.hidden.h-11.w-11 right=1372",
+        "a.hidden.h-11.w-11 right=1424",
+        "svg right=1412",
+        "path right=1408",
+        "circle right=1406"
+      ]
+    },
+    {
+      "route": "/brand/pigeon",
+      "width": 1440,
+      "documentWidth": 1515,
+      "overflowPx": 75,
+      "widestOffenders": [
+        "nav.ml-auto.flex.shrink-0 right=1515",
+        "a.hidden.h-11.w-11 right=1463",
+        "svg right=1451",
+        "path right=1447",
+        "circle right=1444",
+        "a.relative.grid.h-11 right=1515"
+      ]
+    },
+    {
+      "route": "/brand/yera",
+      "width": 1280,
+      "documentWidth": 1435,
+      "overflowPx": 155,
+      "widestOffenders": [
+        "nav.ml-auto.flex.shrink-0 right=1435",
+        "a.hidden.h-11.w-11 right=1331",
+        "svg right=1319",
+        "path right=1317",
+        "a.hidden.h-11.w-11 right=1383",
+        "svg right=1371"
+      ]
+    },
+    {
+      "route": "/brand/yera",
+      "width": 1363,
+      "documentWidth": 1476,
+      "overflowPx": 113,
+      "widestOffenders": [
+        "nav.ml-auto.flex.shrink-0 right=1476",
+        "a.hidden.h-11.w-11 right=1372",
+        "a.hidden.h-11.w-11 right=1424",
+        "svg right=1412",
+        "path right=1408",
+        "circle right=1406"
+      ]
+    },
+    {
+      "route": "/brand/yera",
+      "width": 1440,
+      "documentWidth": 1515,
+      "overflowPx": 75,
+      "widestOffenders": [
+        "nav.ml-auto.flex.shrink-0 right=1515",
+        "a.hidden.h-11.w-11 right=1463",
+        "svg right=1451",
+        "path right=1447",
+        "circle right=1444",
+        "a.relative.grid.h-11 right=1515"
+      ]
+    },
+    {
+      "route": "/brand/dubblin",
+      "width": 1280,
+      "documentWidth": 1435,
+      "overflowPx": 155,
+      "widestOffenders": [
+        "nav.ml-auto.flex.shrink-0 right=1435",
+        "a.hidden.h-11.w-11 right=1331",
+        "svg right=1319",
+        "path right=1317",
+        "a.hidden.h-11.w-11 right=1383",
+        "svg right=1371"
+      ]
+    },
+    {
+      "route": "/brand/dubblin",
+      "width": 1363,
+      "documentWidth": 1476,
+      "overflowPx": 113,
+      "widestOffenders": [
+        "nav.ml-auto.flex.shrink-0 right=1476",
+        "a.hidden.h-11.w-11 right=1372",
+        "a.hidden.h-11.w-11 right=1424",
+        "svg right=1412",
+        "path right=1408",
+        "circle right=1406"
+      ]
+    },
+    {
+      "route": "/brand/dubblin",
+      "width": 1440,
+      "documentWidth": 1515,
+      "overflowPx": 75,
+      "widestOffenders": [
+        "nav.ml-auto.flex.shrink-0 right=1515",
+        "a.hidden.h-11.w-11 right=1463",
+        "svg right=1451",
+        "path right=1447",
+        "circle right=1444",
+        "a.relative.grid.h-11 right=1515"
+      ]
+    },
+    {
+      "route": "/product/yera-cosmos-mug-cup",
+      "width": 1280,
+      "documentWidth": 1435,
+      "overflowPx": 155,
+      "widestOffenders": [
+        "nav.ml-auto.flex.shrink-0 right=1435",
+        "a.hidden.h-11.w-11 right=1331",
+        "svg right=1319",
+        "path right=1317",
+        "a.hidden.h-11.w-11 right=1383",
+        "svg right=1371"
+      ]
+    },
+    {
+      "route": "/product/yera-cosmos-mug-cup",
+      "width": 1363,
+      "documentWidth": 1476,
+      "overflowPx": 113,
+      "widestOffenders": [
+        "nav.ml-auto.flex.shrink-0 right=1476",
+        "a.hidden.h-11.w-11 right=1372",
+        "a.hidden.h-11.w-11 right=1424",
+        "svg right=1412",
+        "path right=1408",
+        "circle right=1406"
+      ]
+    },
+    {
+      "route": "/product/yera-cosmos-mug-cup",
+      "width": 1440,
+      "documentWidth": 1515,
+      "overflowPx": 75,
+      "widestOffenders": [
+        "nav.ml-auto.flex.shrink-0 right=1515",
+        "a.hidden.h-11.w-11 right=1463",
+        "svg right=1451",
+        "path right=1447",
+        "circle right=1444",
+        "a.relative.grid.h-11 right=1515"
+      ]
+    },
+    {
+      "route": "/product/yera-ksm-jar",
+      "width": 1280,
+      "documentWidth": 1435,
+      "overflowPx": 155,
+      "widestOffenders": [
+        "nav.ml-auto.flex.shrink-0 right=1435",
+        "a.hidden.h-11.w-11 right=1331",
+        "svg right=1319",
+        "path right=1317",
+        "a.hidden.h-11.w-11 right=1383",
+        "svg right=1371"
+      ]
+    },
+    {
+      "route": "/product/yera-ksm-jar",
+      "width": 1363,
+      "documentWidth": 1476,
+      "overflowPx": 113,
+      "widestOffenders": [
+        "nav.ml-auto.flex.shrink-0 right=1476",
+        "a.hidden.h-11.w-11 right=1372",
+        "a.hidden.h-11.w-11 right=1424",
+        "svg right=1412",
+        "path right=1408",
+        "circle right=1406"
+      ]
+    },
+    {
+      "route": "/product/yera-ksm-jar",
+      "width": 1440,
+      "documentWidth": 1515,
+      "overflowPx": 75,
+      "widestOffenders": [
+        "nav.ml-auto.flex.shrink-0 right=1515",
+        "a.hidden.h-11.w-11 right=1463",
+        "svg right=1451",
+        "path right=1447",
+        "circle right=1444",
+        "a.relative.grid.h-11 right=1515"
+      ]
+    },
+    {
+      "route": "/product/pigeon-inox-outer-lid",
+      "width": 1280,
+      "documentWidth": 1435,
+      "overflowPx": 155,
+      "widestOffenders": [
+        "nav.ml-auto.flex.shrink-0 right=1435",
+        "a.hidden.h-11.w-11 right=1331",
+        "svg right=1319",
+        "path right=1317",
+        "a.hidden.h-11.w-11 right=1383",
+        "svg right=1371"
+      ]
+    },
+    {
+      "route": "/product/pigeon-inox-outer-lid",
+      "width": 1363,
+      "documentWidth": 1476,
+      "overflowPx": 113,
+      "widestOffenders": [
+        "nav.ml-auto.flex.shrink-0 right=1476",
+        "a.hidden.h-11.w-11 right=1372",
+        "a.hidden.h-11.w-11 right=1424",
+        "svg right=1412",
+        "path right=1408",
+        "circle right=1406"
+      ]
+    },
+    {
+      "route": "/product/pigeon-inox-outer-lid",
+      "width": 1440,
+      "documentWidth": 1515,
+      "overflowPx": 75,
+      "widestOffenders": [
+        "nav.ml-auto.flex.shrink-0 right=1515",
+        "a.hidden.h-11.w-11 right=1463",
+        "svg right=1451",
+        "path right=1447",
+        "circle right=1444",
+        "a.relative.grid.h-11 right=1515"
+      ]
+    },
+    {
+      "route": "/product/dubblin-fresher",
+      "width": 1280,
+      "documentWidth": 1435,
+      "overflowPx": 155,
+      "widestOffenders": [
+        "nav.ml-auto.flex.shrink-0 right=1435",
+        "a.hidden.h-11.w-11 right=1331",
+        "svg right=1319",
+        "path right=1317",
+        "a.hidden.h-11.w-11 right=1383",
+        "svg right=1371"
+      ]
+    },
+    {
+      "route": "/product/dubblin-fresher",
+      "width": 1363,
+      "documentWidth": 1476,
+      "overflowPx": 113,
+      "widestOffenders": [
+        "nav.ml-auto.flex.shrink-0 right=1476",
+        "a.hidden.h-11.w-11 right=1372",
+        "a.hidden.h-11.w-11 right=1424",
+        "svg right=1412",
+        "path right=1408",
+        "circle right=1406"
+      ]
+    },
+    {
+      "route": "/product/dubblin-fresher",
+      "width": 1440,
+      "documentWidth": 1515,
+      "overflowPx": 75,
+      "widestOffenders": [
+        "nav.ml-auto.flex.shrink-0 right=1515",
+        "a.hidden.h-11.w-11 right=1463",
+        "svg right=1451",
+        "path right=1447",
+        "circle right=1444",
+        "a.relative.grid.h-11 right=1515"
+      ]
+    },
+    {
+      "route": "/cart",
+      "width": 1280,
+      "documentWidth": 1435,
+      "overflowPx": 155,
+      "widestOffenders": [
+        "nav.ml-auto.flex.shrink-0 right=1435",
+        "a.hidden.h-11.w-11 right=1331",
+        "svg right=1319",
+        "path right=1317",
+        "a.hidden.h-11.w-11 right=1383",
+        "svg right=1371"
+      ]
+    },
+    {
+      "route": "/cart",
+      "width": 1363,
+      "documentWidth": 1476,
+      "overflowPx": 113,
+      "widestOffenders": [
+        "nav.ml-auto.flex.shrink-0 right=1476",
+        "a.hidden.h-11.w-11 right=1372",
+        "a.hidden.h-11.w-11 right=1424",
+        "svg right=1412",
+        "path right=1408",
+        "circle right=1406"
+      ]
+    },
+    {
+      "route": "/cart",
+      "width": 1440,
+      "documentWidth": 1515,
+      "overflowPx": 75,
+      "widestOffenders": [
+        "nav.ml-auto.flex.shrink-0 right=1515",
+        "a.hidden.h-11.w-11 right=1463",
+        "svg right=1451",
+        "path right=1447",
+        "circle right=1444",
+        "a.relative.grid.h-11 right=1515"
+      ]
+    },
+    {
+      "route": "/checkout",
+      "width": 1280,
+      "documentWidth": 1435,
+      "overflowPx": 155,
+      "widestOffenders": [
+        "nav.ml-auto.flex.shrink-0 right=1435",
+        "a.hidden.h-11.w-11 right=1331",
+        "svg right=1319",
+        "path right=1317",
+        "a.hidden.h-11.w-11 right=1383",
+        "svg right=1371"
+      ]
+    },
+    {
+      "route": "/checkout",
+      "width": 1363,
+      "documentWidth": 1476,
+      "overflowPx": 113,
+      "widestOffenders": [
+        "nav.ml-auto.flex.shrink-0 right=1476",
+        "a.hidden.h-11.w-11 right=1372",
+        "a.hidden.h-11.w-11 right=1424",
+        "svg right=1412",
+        "path right=1408",
+        "circle right=1406"
+      ]
+    },
+    {
+      "route": "/checkout",
+      "width": 1440,
+      "documentWidth": 1515,
+      "overflowPx": 75,
+      "widestOffenders": [
+        "nav.ml-auto.flex.shrink-0 right=1515",
+        "a.hidden.h-11.w-11 right=1463",
+        "svg right=1451",
+        "path right=1447",
+        "circle right=1444",
+        "a.relative.grid.h-11 right=1515"
+      ]
+    },
+    {
+      "route": "/bulk-orders",
+      "width": 1280,
+      "documentWidth": 1435,
+      "overflowPx": 155,
+      "widestOffenders": [
+        "nav.ml-auto.flex.shrink-0 right=1435",
+        "a.hidden.h-11.w-11 right=1331",
+        "svg right=1319",
+        "path right=1317",
+        "a.hidden.h-11.w-11 right=1383",
+        "svg right=1371"
+      ]
+    },
+    {
+      "route": "/bulk-orders",
+      "width": 1363,
+      "documentWidth": 1476,
+      "overflowPx": 113,
+      "widestOffenders": [
+        "nav.ml-auto.flex.shrink-0 right=1476",
+        "a.hidden.h-11.w-11 right=1372",
+        "a.hidden.h-11.w-11 right=1424",
+        "svg right=1412",
+        "path right=1408",
+        "circle right=1406"
+      ]
+    },
+    {
+      "route": "/bulk-orders",
+      "width": 1440,
+      "documentWidth": 1515,
+      "overflowPx": 75,
+      "widestOffenders": [
+        "nav.ml-auto.flex.shrink-0 right=1515",
+        "a.hidden.h-11.w-11 right=1463",
+        "svg right=1451",
+        "path right=1447",
+        "circle right=1444",
+        "a.relative.grid.h-11 right=1515"
+      ]
+    },
+    {
+      "route": "/about",
+      "width": 1280,
+      "documentWidth": 1435,
+      "overflowPx": 155,
+      "widestOffenders": [
+        "nav.ml-auto.flex.shrink-0 right=1435",
+        "a.hidden.h-11.w-11 right=1331",
+        "svg right=1319",
+        "path right=1317",
+        "a.hidden.h-11.w-11 right=1383",
+        "svg right=1371"
+      ]
+    },
+    {
+      "route": "/about",
+      "width": 1363,
+      "documentWidth": 1476,
+      "overflowPx": 113,
+      "widestOffenders": [
+        "nav.ml-auto.flex.shrink-0 right=1476",
+        "a.hidden.h-11.w-11 right=1372",
+        "a.hidden.h-11.w-11 right=1424",
+        "svg right=1412",
+        "path right=1408",
+        "circle right=1406"
+      ]
+    },
+    {
+      "route": "/about",
+      "width": 1440,
+      "documentWidth": 1515,
+      "overflowPx": 75,
+      "widestOffenders": [
+        "nav.ml-auto.flex.shrink-0 right=1515",
+        "a.hidden.h-11.w-11 right=1463",
+        "svg right=1451",
+        "path right=1447",
+        "circle right=1444",
+        "a.relative.grid.h-11 right=1515"
+      ]
+    },
+    {
+      "route": "/contact",
+      "width": 1280,
+      "documentWidth": 1435,
+      "overflowPx": 155,
+      "widestOffenders": [
+        "nav.ml-auto.flex.shrink-0 right=1435",
+        "a.hidden.h-11.w-11 right=1331",
+        "svg right=1319",
+        "path right=1317",
+        "a.hidden.h-11.w-11 right=1383",
+        "svg right=1371"
+      ]
+    },
+    {
+      "route": "/contact",
+      "width": 1363,
+      "documentWidth": 1476,
+      "overflowPx": 113,
+      "widestOffenders": [
+        "nav.ml-auto.flex.shrink-0 right=1476",
+        "a.hidden.h-11.w-11 right=1372",
+        "a.hidden.h-11.w-11 right=1424",
+        "svg right=1412",
+        "path right=1408",
+        "circle right=1406"
+      ]
+    },
+    {
+      "route": "/contact",
+      "width": 1440,
+      "documentWidth": 1515,
+      "overflowPx": 75,
+      "widestOffenders": [
+        "nav.ml-auto.flex.shrink-0 right=1515",
+        "a.hidden.h-11.w-11 right=1463",
+        "svg right=1451",
+        "path right=1447",
+        "circle right=1444",
+        "a.relative.grid.h-11 right=1515"
+      ]
+    },
+    {
+      "route": "/shipping-policy",
+      "width": 1280,
+      "documentWidth": 1435,
+      "overflowPx": 155,
+      "widestOffenders": [
+        "nav.ml-auto.flex.shrink-0 right=1435",
+        "a.hidden.h-11.w-11 right=1331",
+        "svg right=1319",
+        "path right=1317",
+        "a.hidden.h-11.w-11 right=1383",
+        "svg right=1371"
+      ]
+    },
+    {
+      "route": "/shipping-policy",
+      "width": 1363,
+      "documentWidth": 1476,
+      "overflowPx": 113,
+      "widestOffenders": [
+        "nav.ml-auto.flex.shrink-0 right=1476",
+        "a.hidden.h-11.w-11 right=1372",
+        "a.hidden.h-11.w-11 right=1424",
+        "svg right=1412",
+        "path right=1408",
+        "circle right=1406"
+      ]
+    },
+    {
+      "route": "/shipping-policy",
+      "width": 1440,
+      "documentWidth": 1515,
+      "overflowPx": 75,
+      "widestOffenders": [
+        "nav.ml-auto.flex.shrink-0 right=1515",
+        "a.hidden.h-11.w-11 right=1463",
+        "svg right=1451",
+        "path right=1447",
+        "circle right=1444",
+        "a.relative.grid.h-11 right=1515"
+      ]
+    },
+    {
+      "route": "/returns-policy",
+      "width": 1280,
+      "documentWidth": 1435,
+      "overflowPx": 155,
+      "widestOffenders": [
+        "nav.ml-auto.flex.shrink-0 right=1435",
+        "a.hidden.h-11.w-11 right=1331",
+        "svg right=1319",
+        "path right=1317",
+        "a.hidden.h-11.w-11 right=1383",
+        "svg right=1371"
+      ]
+    },
+    {
+      "route": "/returns-policy",
+      "width": 1363,
+      "documentWidth": 1476,
+      "overflowPx": 113,
+      "widestOffenders": [
+        "nav.ml-auto.flex.shrink-0 right=1476",
+        "a.hidden.h-11.w-11 right=1372",
+        "a.hidden.h-11.w-11 right=1424",
+        "svg right=1412",
+        "path right=1408",
+        "circle right=1406"
+      ]
+    },
+    {
+      "route": "/returns-policy",
+      "width": 1440,
+      "documentWidth": 1515,
+      "overflowPx": 75,
+      "widestOffenders": [
+        "nav.ml-auto.flex.shrink-0 right=1515",
+        "a.hidden.h-11.w-11 right=1463",
+        "svg right=1451",
+        "path right=1447",
+        "circle right=1444",
+        "a.relative.grid.h-11 right=1515"
+      ]
+    },
+    {
+      "route": "/privacy-policy",
+      "width": 1280,
+      "documentWidth": 1435,
+      "overflowPx": 155,
+      "widestOffenders": [
+        "nav.ml-auto.flex.shrink-0 right=1435",
+        "a.hidden.h-11.w-11 right=1331",
+        "svg right=1319",
+        "path right=1317",
+        "a.hidden.h-11.w-11 right=1383",
+        "svg right=1371"
+      ]
+    },
+    {
+      "route": "/privacy-policy",
+      "width": 1363,
+      "documentWidth": 1476,
+      "overflowPx": 113,
+      "widestOffenders": [
+        "nav.ml-auto.flex.shrink-0 right=1476",
+        "a.hidden.h-11.w-11 right=1372",
+        "a.hidden.h-11.w-11 right=1424",
+        "svg right=1412",
+        "path right=1408",
+        "circle right=1406"
+      ]
+    },
+    {
+      "route": "/privacy-policy",
+      "width": 1440,
+      "documentWidth": 1515,
+      "overflowPx": 75,
+      "widestOffenders": [
+        "nav.ml-auto.flex.shrink-0 right=1515",
+        "a.hidden.h-11.w-11 right=1463",
+        "svg right=1451",
+        "path right=1447",
+        "circle right=1444",
+        "a.relative.grid.h-11 right=1515"
+      ]
+    },
+    {
+      "route": "/terms",
+      "width": 1280,
+      "documentWidth": 1435,
+      "overflowPx": 155,
+      "widestOffenders": [
+        "nav.ml-auto.flex.shrink-0 right=1435",
+        "a.hidden.h-11.w-11 right=1331",
+        "svg right=1319",
+        "path right=1317",
+        "a.hidden.h-11.w-11 right=1383",
+        "svg right=1371"
+      ]
+    },
+    {
+      "route": "/terms",
+      "width": 1363,
+      "documentWidth": 1476,
+      "overflowPx": 113,
+      "widestOffenders": [
+        "nav.ml-auto.flex.shrink-0 right=1476",
+        "a.hidden.h-11.w-11 right=1372",
+        "a.hidden.h-11.w-11 right=1424",
+        "svg right=1412",
+        "path right=1408",
+        "circle right=1406"
+      ]
+    },
+    {
+      "route": "/terms",
+      "width": 1440,
+      "documentWidth": 1515,
+      "overflowPx": 75,
+      "widestOffenders": [
+        "nav.ml-auto.flex.shrink-0 right=1515",
+        "a.hidden.h-11.w-11 right=1463",
+        "svg right=1451",
+        "path right=1447",
+        "circle right=1444",
+        "a.relative.grid.h-11 right=1515"
+      ]
+    },
+    {
+      "route": "/auth",
+      "width": 1280,
+      "documentWidth": 1435,
+      "overflowPx": 155,
+      "widestOffenders": [
+        "nav.ml-auto.flex.shrink-0 right=1435",
+        "a.hidden.h-11.w-11 right=1331",
+        "svg right=1319",
+        "path right=1317",
+        "a.hidden.h-11.w-11 right=1383",
+        "svg right=1371"
+      ]
+    },
+    {
+      "route": "/auth",
+      "width": 1363,
+      "documentWidth": 1476,
+      "overflowPx": 113,
+      "widestOffenders": [
+        "nav.ml-auto.flex.shrink-0 right=1476",
+        "a.hidden.h-11.w-11 right=1372",
+        "a.hidden.h-11.w-11 right=1424",
+        "svg right=1412",
+        "path right=1408",
+        "circle right=1406"
+      ]
+    },
+    {
+      "route": "/auth",
+      "width": 1440,
+      "documentWidth": 1515,
+      "overflowPx": 75,
+      "widestOffenders": [
+        "nav.ml-auto.flex.shrink-0 right=1515",
+        "a.hidden.h-11.w-11 right=1463",
+        "svg right=1451",
+        "path right=1447",
+        "circle right=1444",
+        "a.relative.grid.h-11 right=1515"
+      ]
+    },
+    {
+      "route": "/account",
+      "width": 1280,
+      "documentWidth": 1435,
+      "overflowPx": 155,
+      "widestOffenders": [
+        "nav.ml-auto.flex.shrink-0 right=1435",
+        "a.hidden.h-11.w-11 right=1331",
+        "svg right=1319",
+        "path right=1317",
+        "a.hidden.h-11.w-11 right=1383",
+        "svg right=1371"
+      ]
+    },
+    {
+      "route": "/account",
+      "width": 1363,
+      "documentWidth": 1476,
+      "overflowPx": 113,
+      "widestOffenders": [
+        "nav.ml-auto.flex.shrink-0 right=1476",
+        "a.hidden.h-11.w-11 right=1372",
+        "a.hidden.h-11.w-11 right=1424",
+        "svg right=1412",
+        "path right=1408",
+        "circle right=1406"
+      ]
+    },
+    {
+      "route": "/account",
+      "width": 1440,
+      "documentWidth": 1515,
+      "overflowPx": 75,
+      "widestOffenders": [
+        "nav.ml-auto.flex.shrink-0 right=1515",
+        "a.hidden.h-11.w-11 right=1463",
+        "svg right=1451",
+        "path right=1447",
+        "circle right=1444",
+        "a.relative.grid.h-11 right=1515"
+      ]
+    }
+  ],
+  "overflowChecks": 176,
+  "console": [],
+  "axe": [
+    {
+      "route": "/",
+      "violations": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "nodes": 3
+        }
+      ]
+    },
+    {
+      "route": "/shop",
+      "violations": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "nodes": 429
+        }
+      ]
+    },
+    {
+      "route": "/shop?department=bottles-flasks",
+      "violations": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "nodes": 47
+        }
+      ]
+    },
+    {
+      "route": "/brand/pigeon",
+      "violations": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "nodes": 367
+        }
+      ]
+    },
+    {
+      "route": "/product/yera-cosmos-mug-cup",
+      "violations": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "nodes": 2
+        },
+        {
+          "id": "dlitem",
+          "impact": "serious",
+          "nodes": 10
+        }
+      ]
+    },
+    {
+      "route": "/product/yera-ksm-jar",
+      "violations": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "nodes": 2
+        },
+        {
+          "id": "dlitem",
+          "impact": "serious",
+          "nodes": 8
+        }
+      ]
+    },
+    {
+      "route": "/cart",
+      "violations": []
+    },
+    {
+      "route": "/checkout",
+      "violations": []
+    },
+    {
+      "route": "/bulk-orders",
+      "violations": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "nodes": 2
+        }
+      ]
+    },
+    {
+      "route": "/about",
+      "violations": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "nodes": 6
+        }
+      ]
+    },
+    {
+      "route": "/contact",
+      "violations": []
+    }
+  ]
+}

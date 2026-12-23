@@ -11,12 +11,12 @@ Milestone 0 and is **not** counted in the 18.
 ## Progress
 
 ```
-Current task      M2 — Complete website audit
-Completed         1 / 18  (6%)
-In progress       M2
+Current task      M3 — Competitor research and design recommendations
+Completed         2 / 18  (11%)
+In progress       M3
 Blocked           none
-Outstanding       M2–M18
-Next action       Run the storefront locally and capture baseline evidence
+Outstanding       M3–M18
+Next action       Study the 5 named competitor sites and record observations
 ```
 
 Status key: `pending` · `in progress` · `complete` · `partial` · `blocked`
@@ -63,14 +63,24 @@ relying on recalled documentation.
   through code.
 - **Outstanding:** none.
 
-#### Milestone 2 — Complete website audit — **in progress**
+#### Milestone 2 — Complete website audit — **complete**
 
-- **Checks:** every page inspected; 8 viewport widths; before screenshots;
-  reported defects re-verified; baseline build/lint/test/performance.
-- **Files:** `WEBSITE_AUDIT.md`, `ISSUES.md`.
+- **Checks:** 22 routes x 8 widths = 176 overflow checks; console errors on all
+  22; axe on 11 key pages; 22 baseline screenshots; Lighthouse median-of-3 on a
+  real local production build; build, lint and unit tests.
+- **Files:** `WEBSITE_AUDIT.md` (new), `ISSUES.md` (+8 issues, 1 closed),
+  `playwright.config.ts` (new), `tests/e2e/` (new), `reports/audit-baseline.json`,
+  `reports/lighthouse-baseline/`, `docs/evidence/m02-baseline/` (22 shots).
 - **Dependencies:** M1.
+- **Evidence:** overflow 66/176 failures at 1280/1363/1440 on all routes;
+  858 axe contrast violations; home LCP 9,382 ms, CLS 0.154; product pages
+  server-render a slug title with no h1 and no JSON-LD; 78% of variant
+  capacities malformed; 0 console errors; 58/58 unit tests pass.
+- **Outstanding:** checkout, bulk enquiry, serviceability beyond one PIN,
+  field CWV and physical-device behaviour could not be tested — see
+  `WEBSITE_AUDIT.md` §3.
 
-#### Milestone 3 — Competitor research and design recommendations — pending
+#### Milestone 3 — Competitor research and design recommendations — **in progress**
 
 - **Checks:** 5 named sites + up to 5 more; 30 observations with sources;
   3 concepts scored 1–5 on 8 criteria; one direction selected.
@@ -176,6 +186,17 @@ relying on recalled documentation.
 
 ## Resume point
 
-Last completed: **Milestone 1**. Resume at **Milestone 2**, step 1 (run the
-unmodified storefront locally and capture baseline evidence). Baseline revision
-`f225f9b`. Do not overwrite baseline screenshots in `docs/evidence/m02-baseline/`.
+Last completed: **Milestone 2**. Resume at **Milestone 3**, step 1 (study the
+five named competitor sites). Baseline revision `f225f9b`.
+
+Do not overwrite: `docs/evidence/m02-baseline/` (22 screenshots),
+`reports/audit-baseline.json`, `reports/lighthouse-baseline/` (9 runs).
+
+To bring the environment back up:
+
+```bash
+npx vite dev --host 127.0.0.1 --port 8080 --strictPort
+```
+```bash
+NITRO_PRESET=node_server npm run build && HOST=127.0.0.1 PORT=4173 node .output/server/index.mjs
+```
